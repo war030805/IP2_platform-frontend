@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html, body{
+    font-family: "Inter", sans-serif;
+}
+
 @theme inline {
     --radius-sm: calc(var(--radius) - 4px);
     --radius-md: calc(var(--radius) - 2px);
@@ -38,7 +42,6 @@
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
 }
-
 
 :root {
     --radius: 0.625rem;
@@ -104,7 +107,7 @@
 
     --destructive: #f87171;
 
-    --border: #1e2535;
+    --border: #1D293D;
     --input: #1f2538;
     --ring: #3d4a73;
 
@@ -114,7 +117,7 @@
     --sidebar-primary-foreground: #ffffff;
     --sidebar-accent: #111827;
     --sidebar-accent-foreground: #eef2ff;
-    --sidebar-border: #1e2535;
+    --sidebar-border: #1D293D;
     --sidebar-ring: #3d4a73;
 }
 
