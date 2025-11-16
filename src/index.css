@@ -84,8 +84,17 @@ html, body{
 }
 
 .dark {
-    --background: #0d1220;
+    --background: #020618;      /* Main content achtergrond */
     --foreground: #eef2ff;
+
+    --sidebar: #050b1e;         /* Sidebar achtergrond */
+    --sidebar-foreground: #eef2ff;
+    --sidebar-primary: #8f4fff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #111827;
+    --sidebar-accent-foreground: #eef2ff;
+    --sidebar-border: #1D293D;
+    --sidebar-ring: #3d4a73;
 
     --card: #111827;
     --card-foreground: #eef2ff;
@@ -110,16 +119,8 @@ html, body{
     --border: #1D293D;
     --input: #1f2538;
     --ring: #3d4a73;
-
-    --sidebar: #0a0f1a;
-    --sidebar-foreground: #eef2ff;
-    --sidebar-primary: #8f4fff;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #111827;
-    --sidebar-accent-foreground: #eef2ff;
-    --sidebar-border: #1D293D;
-    --sidebar-ring: #3d4a73;
 }
+
 
 /* Base Layer */
 @layer base {
