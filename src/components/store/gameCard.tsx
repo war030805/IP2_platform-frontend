@@ -1,0 +1,65 @@
+import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card.tsx";
+import {Badge} from "@/components/ui/badge.tsx";
+import {Button} from "@/components/ui/button.tsx";
+import { motion } from "framer-motion";
+import type {Game} from "@/model/game.ts";
+
+interface GameCardProps {
+    game: Game;
+}
+
+export function GameCard({ game }: GameCardProps) {
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+        >
+            <Card className="rounded-2xl shadow-md overflow-hidden group">
+                {/* Image container */}
+                <div className="overflow-hidden">
+                    <img
+                        src={game.img}
+                        alt={game.title}
+                        className="w-full h-40 object-cover transition-transform duration-300 ease-out group-hover:scale-110"
+                    />
+                </div>
+
+                <CardHeader>
+                    <CardTitle>{game.title}</CardTitle>
+                </CardHeader>
+
+                <CardContent className="space-y-3">
+                    <div className="flex flex-wrap gap-2">
+                        {game.tags.map((tag, t) => (
+                            <Badge key={t} variant="secondary" className="rounded-full px-3 py-1 text-xs">
+                                {tag}
+                            </Badge>
+                        ))}
+                    </div>
+
+                    <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                            {game.reducedPrice ? (
+                                <>
+                                    <p className="text-gray-500 line-through">{game.price}</p>
+                                    <p className="text-green-600 font-semibold">{game.reducedPrice}</p>
+                                </>
+                            ) : (
+                                <p className="text-green-600 font-semibold">{game.price}</p>
+                            )}
+                        </div>
+
+                        {game.owned ? (
+                            <Button disabled className="opacity-70">
+                                ✔ Owned
+                            </Button>
+                        ) : (
+                            <Button>Add To Cart</Button>
+                        )}
+                    </div>
+                </CardContent>
+            </Card>
+        </motion.div>
+    );
+}
