@@ -42,11 +42,11 @@ export function GameCard({ game }: GameCardProps) {
                         <div className="flex items-center gap-2">
                             {game.reducedPrice ? (
                                 <>
-                                    <p className="text-gray-500 line-through">{game.price}</p>
-                                    <p className="text-green-600 font-semibold">{game.reducedPrice}</p>
+                                    <p className="text-gray-500 line-through">€ {game.price}</p>
+                                    <p className="text-green-600 font-semibold">€ {game.reducedPrice}</p>
                                 </>
                             ) : (
-                                <p className="text-green-600 font-semibold">{game.price}</p>
+                                <p className="text-green-600 font-semibold">€ {game.price}</p>
                             )}
                         </div>
 

@@ -1,8 +1,9 @@
 export type Game = {
+    id: number,
     title: string,
     img: string,
     tags: string[],
-    price: string,
-    reducedPrice?: string,
+    price: number,
+    reducedPrice?: number,
     owned: boolean,
 }

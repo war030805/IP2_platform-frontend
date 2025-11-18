@@ -1,5 +1,5 @@
 import type {Game} from "@/model/game.ts";
-import {GameCard} from "@/components/store/gameCard.tsx";
+import {GameCard} from "@/components/store/GameCard.tsx";
 
 interface GameCardProps {
     games: Game[];
