@@ -8,6 +8,8 @@ import keycloak from "@/auth/keycloak.ts";
 import {useAddUser, userUser} from "@/hooks/useUser.ts";
 import {useEffect} from "react";
 import type {User, UserId} from "@/services/userService.ts";
+import { ProfilePage } from "./pages/user/ProfilePage";
+import {ProfileUpdateForm} from "@/pages/user/ProfileUpdateForm.tsx";
 
 
 
@@ -45,11 +47,12 @@ function App() {
                       <Topbar/>
                       <SidebarProvider>
                           <AppSideBar/>
-                          <main className="p-9">
+                          <main className="p-9 w-[100%]">
                               <Routes>
                                   <Route path="/store" element={<h1>Store</h1>}></Route>
                                   <Route path="/library" element={<h1>Library</h1>}></Route>
-                                  <Route path="/profile" element={<h1>Profile</h1>}></Route>
+                                  <Route path="/profile" element={<ProfilePage/>}></Route>
+                                  <Route path="/profile-edit" element={<ProfileUpdateForm user={user!}/>}/>
                                   <Route path="/friends" element={<h1>Friends</h1>}></Route>
                                   <Route path="/chat" element={<h1>Chat</h1>}></Route>
                                   <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
