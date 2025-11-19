@@ -3,27 +3,42 @@ import { Topbar } from "./components/topbar/Topbar";
 import { AppSideBar } from "./components/sidebar/AppSideBar";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
-import {useEffect} from "react";
 import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
-import {useUserById} from "@/hooks/useUser.ts";
-import {useUser} from "@/context/UserContext.tsx";
+import {useAddUser, userUser} from "@/hooks/useUser.ts";
+import {useEffect} from "react";
+import type {User, UserId} from "@/services/userService.ts";
 
 
 
 function App() {
-    const {user} = checkIfUserIsLoggedIn() ? useUserById(keycloak.tokenParsed?.sub ?? "") : {user: undefined}
-    const {setUser} = useUser();
+    const {isLoading,user} = userUser(keycloak.tokenParsed?.sub ?? "")
+    const {addUser} = useAddUser()
+    const isLoggedIn = checkIfUserIsLoggedIn()
 
     useEffect(() => {
-       if(!checkIfUserIsLoggedIn()) keycloak.login()
-    }, [checkIfUserIsLoggedIn()]);
+        if (!isLoggedIn) {
+            keycloak.login().then();
+        }
+    }, [isLoggedIn]);
 
-    if(user != undefined){
-        setUser(user)
-    }
+    useEffect(() => {
+        if (!isLoading && isLoggedIn && !user) {
+            const userId: UserId = { id: keycloak.tokenParsed?.sub!}
+            const newUser: User = {
+                id: userId,
+                username: keycloak.tokenParsed?.preferred_username,
+                displayName: "",
+                email: keycloak.tokenParsed?.email,
+                bio: "Hello I am a new user!"
+            }
 
-  return (
+            addUser(newUser)
+        }
+    }, [isLoading,isLoggedIn,user])
+
+
+    return (
           <BrowserRouter>
               <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
                   <div className="flex flex-col">
