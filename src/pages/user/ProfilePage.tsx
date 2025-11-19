@@ -1,16 +1,13 @@
 import {LibraryBig, Medal, Star, Trophy, Zap} from "lucide-react";
-import {AchievementCard} from "@/components/user/profilepage/AchievementCard.tsx";
-import {userUser} from "@/hooks/useUser.ts";
-import keycloak from "@/auth/keycloak.ts";
-import { ProfileHeader } from "@/components/user/profilepage/ProfileHeader";
+import {AchievementCard} from "@/components/user/AchievementCard.tsx";
+import { ProfileHeader } from "@/components/user/ProfileHeader.tsx";
 
 
 export function ProfilePage(){
-    const {user} = userUser(keycloak.tokenParsed?.sub!)
 
     return (
         <div className="flex flex-col w-[100%]">
-            <ProfileHeader user={user!}/>
+            <ProfileHeader/>
             <div className="mt-8 flex gap-3 font-bold">
                 <Trophy className="text-yellow-500" />
                 Achievements

@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html, body, #root{
+    min-height: 100%;
+}
+
 html, body{
     font-family: "Inter", sans-serif;
 }

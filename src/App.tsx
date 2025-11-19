@@ -5,11 +5,11 @@ import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
-import {useAddUser, userUser} from "@/hooks/useUser.ts";
+import {useAddUser, userUser} from "@/hooks/user/useUser.ts";
 import {useEffect} from "react";
 import type {User, UserId} from "@/services/userService.ts";
 import { ProfilePage } from "./pages/user/ProfilePage";
-import {ProfileUpdateForm} from "@/pages/user/ProfileUpdateForm.tsx";
+import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
 
 
 
@@ -52,7 +52,7 @@ function App() {
                                   <Route path="/store" element={<h1>Store</h1>}></Route>
                                   <Route path="/library" element={<h1>Library</h1>}></Route>
                                   <Route path="/profile" element={<ProfilePage/>}></Route>
-                                  <Route path="/profile-edit" element={<ProfileUpdateForm user={user!}/>}/>
+                                  <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
                                   <Route path="/friends" element={<h1>Friends</h1>}></Route>
                                   <Route path="/chat" element={<h1>Chat</h1>}></Route>
                                   <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>

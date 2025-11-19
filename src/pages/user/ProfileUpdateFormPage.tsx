@@ -1,0 +1,180 @@
+import {ArrowLeft, Save} from "lucide-react";
+import {useNavigate} from "react-router";
+import {z} from "zod";
+import {useForm} from "react-hook-form";
+import {zodResolver} from "@hookform/resolvers/zod";
+import {userUser, useUpdateUser} from "@/hooks/user/useUser.ts";
+import keycloak from "@/auth/keycloak.ts";
+import {
+    Form,
+    FormControl,
+    FormDescription,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from "@/components/ui/form"
+import {
+    Input
+} from "@/components/ui/input"
+import {Button} from "@/components/ui/button.tsx";
+import {Textarea} from "@/components/ui/textarea.tsx";
+import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
+import type {User, UserId} from "@/services/userService.ts";
+
+
+
+const formSchema = z.object({
+    username: z.string().min(1, "Username is required"),
+    displayName: z.string().optional(),
+    email: z.string().min(1, "Email is required"),
+    bio: z.string().optional()
+})
+
+export function ProfileUpdateFormPage(){
+    const navigate = useNavigate()
+    const {user} = userUser(keycloak.tokenParsed?.sub!);
+
+    const form = useForm<z.infer<typeof formSchema>>({
+        resolver: zodResolver(formSchema),
+        defaultValues: {
+            username: user?.username,
+            displayName: user?.displayName,
+            email: user?.email,
+            bio: user?.bio
+        }
+    })
+
+    const {updateUser, isPending, isError, error} = useUpdateUser()
+
+    function onSubmit(values: z.infer<typeof formSchema>){
+        const userId: UserId = {
+            id: keycloak.tokenParsed?.sub!
+        }
+        const userToUpdate: User = {
+            id: userId,
+            username: values.username,
+            displayName: values.displayName ?? "",
+            email: values.email,
+            bio: values.bio ?? ""
+        }
+
+        updateUser(userToUpdate)
+        console.log("UPDATED USER!!!!!")
+    }
+
+    if (isPending) return <p>Loading ...</p>
+
+    if (isError) return <p>Error has occured: {error?.message}</p>
+
+    return (
+        <div className="w-[70%] m-auto">
+            <button
+                className="cursor-pointer"
+                onClick={() => navigate("/profile")}
+            >
+                <p className="text-sm pl-2 font-bold flex gap-2 items-center"> <ArrowLeft size={16} /> Back to profile</p>
+            </button>
+            <h1 className="mt-9 text-2xl font-bold">Edit Profile</h1>
+            <p className="mt-3 text-gray-600">Update your profile information and settings</p>
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className=" mt-8">
+                        <div className="space-y-10 mt-6 bg-card rounded-xl border-1 border-gray-700 p-9">
+                            <p className="font-bold">Profile Picture</p>
+                            <div className="flex items-center gap-6">
+                                <ProfilePicture/>
+                                <div>
+                                    <p>Visit the Customization Shop to unlock new avatars and frames</p>
+                                    <p className="mt-2 text-sm text-gray-600">Current: Default Avatar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="space-y-10 mt-6 bg-card rounded-xl border-1 border-gray-700 p-9">
+                            <p className="font-bold">Basic Information</p>
+
+                            <FormField
+                                control={form.control}
+                                name="username"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Username</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="GameMaster_X"
+                                                type="text"
+                                                {...field} />
+                                        </FormControl>
+                                        <FormDescription>This is your public display name. Choose wisely!</FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+
+                            <FormField
+                                control={form.control}
+                                name="displayName"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Display Name</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="GameMaster_x_67"
+                                                type="text"
+                                                {...field} />
+                                        </FormControl>
+                                        <FormDescription>A friendly name that appears alongside your username</FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+
+                            <FormField
+                                control={form.control}
+                                name="email"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Email Address</FormLabel>
+                                        <FormControl>
+                                            <Input
+                                                placeholder="gamemaste@example.com"
+                                                type="email"
+                                                {...field} />
+                                        </FormControl>
+                                        <FormDescription>Your email is private and used for account notifications</FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+
+                            <FormField
+                                control={form.control}
+                                name="bio"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Bio</FormLabel>
+                                        <FormControl>
+                                            <Textarea
+                                                placeholder="Pro gamer ● Achievement Hunter ● Friend to All"
+                                                {...field}
+                                            />
+                                        </FormControl>
+
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+                        <div className="mt-6 flex justify-end gap-4">
+                            <Button type="button"
+                                    className="font-bold text-black bg-white hover:text-black hover:bg-white hover:scale-105 transition duration-300 cursor-pointer"
+                                    onClick={() => navigate("/profile")}
+                            >
+                                Cancel
+                            </Button>
+                            <Button type="submit" className="font-bold hover:scale-105 transition duration-300 cursor-pointer "><Save /> Save Changes</Button>
+                        </div>
+                    </form>
+                </Form>
+            </div>
+    )
+}

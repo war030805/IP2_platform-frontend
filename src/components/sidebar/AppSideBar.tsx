@@ -13,7 +13,7 @@ import keycloak from "@/auth/keycloak.ts";
 export function AppSideBar(){
     return(
 
-            <Sidebar>
+            <Sidebar className="h-[100%]">
                 <SidebarContent>
                     <SidebarGroup>
                         <SidebarContent>

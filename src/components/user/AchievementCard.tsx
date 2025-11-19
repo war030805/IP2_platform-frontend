@@ -1,6 +1,6 @@
 import {Coins} from "lucide-react";
 import {Progress} from "@/components/ui/progress.tsx";
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils.ts"
 
 
 interface AchievementCardProps{

@@ -1,4 +1,5 @@
 import axios from "axios";
+import keycloak from "@/auth/keycloak.ts";
 
 export interface User{
     id: UserId
@@ -20,4 +21,14 @@ export async function getUserById(id: string){
 export async function postUser(user: User){
     const {data: addedUser} = await axios.post("/users", user);
     return addedUser
+}
+
+export async function putUser(user: User){
+    const {data: updatedUser} = await axios.post(`/users`, user,{
+        headers:{
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
+
+    return updatedUser
 }
