@@ -8,9 +8,13 @@ import { ProfilePicture } from "./ProfilePicture";
 
 
 export function ProfileHeader(){
-    const {user} = userUser(keycloak.tokenParsed?.sub!)
-
+    const {user, isLoading} = userUser(keycloak.tokenParsed?.sub!)
     const navigate = useNavigate()
+
+    if (isLoading || !user) {
+        return <p>Loading profile...</p>;
+    }
+
 
     return (
         <div className="flex gap-4 w-[100%] bg-gradient-to-br from-slate-700 via-slate-800 to-slate-800 border-1 border-slate-700 rounded-xl p-6">

@@ -2,9 +2,9 @@
 import Keycloak from "keycloak-js";
 
 const keycloak = new Keycloak({
-    url:"http://localhost:8181",
-    realm: "integratie_j3",
-    clientId: "frontend-client"
+    url: import.meta.env.VITE_KC_URL,
+    realm: import.meta.env.VITE_KC_REALM,
+    clientId: import.meta.env.VITE_KC_CLIENT_ID
 });
 
 async function initKeycloak(){
