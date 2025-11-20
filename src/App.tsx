@@ -10,6 +10,7 @@ import {useEffect} from "react";
 import type {User, UserId} from "@/services/userService.ts";
 import { ProfilePage } from "./pages/user/ProfilePage";
 import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
+import {Toaster} from "@/components/ui/sonner.tsx";
 
 
 
@@ -60,7 +61,7 @@ function App() {
                               </Routes>
                           </main>
                       </SidebarProvider>
-
+                      <Toaster/>
                   </div>
 
 

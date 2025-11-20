@@ -21,6 +21,8 @@ import {Button} from "@/components/ui/button.tsx";
 import {Textarea} from "@/components/ui/textarea.tsx";
 import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 import type {User, UserId} from "@/services/userService.ts";
+import {toast} from "sonner";
+import {useEffect} from "react";
 
 
 
@@ -45,6 +47,17 @@ export function ProfileUpdateFormPage(){
         }
     })
 
+    useEffect(() => {
+        if(user){
+            form.reset({
+                username: user.username,
+                displayName: user.displayName ?? "",
+                email: user.email,
+                bio: user.bio ?? ""
+            })
+        }
+    }, [user, form])
+
     const {updateUser, isPending, isError, error} = useUpdateUser()
 
     function onSubmit(values: z.infer<typeof formSchema>){
@@ -60,7 +73,8 @@ export function ProfileUpdateFormPage(){
         }
 
         updateUser(userToUpdate)
-        console.log("UPDATED USER!!!!!")
+        toast.success("Updated profile!")
+        navigate("/profile")
     }
 
     if (isPending) return <p>Loading ...</p>
