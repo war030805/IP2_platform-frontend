@@ -3,36 +3,70 @@ import { Topbar } from "./components/topbar/Topbar";
 import { AppSideBar } from "./components/sidebar/AppSideBar";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
+import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
+import keycloak from "@/auth/keycloak.ts";
+import {useAddUser, userUser} from "@/hooks/user/useUser.ts";
+import {useEffect} from "react";
+import type {User, UserId} from "@/services/userService.ts";
+import { ProfilePage } from "./pages/user/ProfilePage";
+import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
+import {Toaster} from "@/components/ui/sonner.tsx";
+
+
 
 function App() {
+    const {isLoading,user} = userUser(keycloak.tokenParsed?.sub ?? "")
+    const {addUser} = useAddUser()
+    const isLoggedIn = checkIfUserIsLoggedIn()
 
-  return (
-      <BrowserRouter>
-          <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-              <div className="flex flex-col">
-                  <Topbar/>
-                  <SidebarProvider>
-                      <AppSideBar/>
-                      <main className="p-9">
-                          <Routes>
-                              <Route path="/store" element={<h1>Store</h1>}></Route>
-                              <Route path="/library" element={<h1>Library</h1>}></Route>
-                              <Route path="/profile" element={<h1>Profile</h1>}></Route>
-                              <Route path="/friends" element={<h1>Friends</h1>}></Route>
-                              <Route path="/chat" element={<h1>Chat</h1>}></Route>
-                              <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
-                              <Route path="/" element={<Navigate to={"/store"}/>}/>
-                          </Routes>
-                      </main>
-                  </SidebarProvider>
+    useEffect(() => {
+        if (!isLoggedIn) {
+            keycloak.login().then();
+        }
+    }, [isLoggedIn]);
 
-              </div>
+    useEffect(() => {
+        if (!isLoading && isLoggedIn && !user) {
+            const userId: UserId = { id: keycloak.tokenParsed?.sub!}
+            const newUser: User = {
+                id: userId,
+                username: keycloak.tokenParsed?.preferred_username,
+                displayName: "",
+                email: keycloak.tokenParsed?.email,
+                bio: "Hello I am a new user!"
+            }
 
-
-          </ThemeProvider>
-      </BrowserRouter>
+            addUser(newUser)
+        }
+    }, [isLoading,isLoggedIn,user])
 
 
+    return (
+          <BrowserRouter>
+              <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+                  <div className="flex flex-col">
+                      <Topbar/>
+                      <SidebarProvider>
+                          <AppSideBar/>
+                          <main className="p-9 w-[100%]">
+                              <Routes>
+                                  <Route path="/store" element={<h1>Store</h1>}></Route>
+                                  <Route path="/library" element={<h1>Library</h1>}></Route>
+                                  <Route path="/profile" element={<ProfilePage/>}></Route>
+                                  <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
+                                  <Route path="/friends" element={<h1>Friends</h1>}></Route>
+                                  <Route path="/chat" element={<h1>Chat</h1>}></Route>
+                                  <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
+                                  <Route path="/" element={<Navigate to={"/store"}/>}/>
+                              </Routes>
+                          </main>
+                      </SidebarProvider>
+                      <Toaster/>
+                  </div>
+
+
+              </ThemeProvider>
+          </BrowserRouter>
 
   )
 }

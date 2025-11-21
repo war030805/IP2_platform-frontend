@@ -1,0 +1,44 @@
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {getUserById, postUser, putUser, type User} from "@/services/userService.ts";
+
+
+export function userUser(id: string){
+    const {isLoading, isError, data: user} = useQuery({
+        queryKey: ['users', id],
+        queryFn: () => getUserById(id),
+        retry: false
+    })
+
+    return{
+        isLoading,
+        isError,
+        user
+    }
+}
+
+export function useAddUser(){
+    const queryClient = useQueryClient()
+
+    const {mutate: addUser, isPending, isError, error} = useMutation({
+        mutationFn: (user: User) => postUser(user),
+        onSuccess: async (user: User) => {
+            await queryClient.invalidateQueries({queryKey: ["users", user.id]})
+        }
+    })
+
+    return {addUser, isPending, isError, error}
+
+}
+
+export function useUpdateUser(){
+    const queryClient = useQueryClient()
+
+    const {mutate: updateUser, isPending, isError, error} = useMutation({
+        mutationFn: (user: User) => putUser(user),
+        onSuccess: async (user: User) => {
+            await queryClient.invalidateQueries({queryKey: ["users", user.id]})
+        }
+    })
+
+    return {updateUser, isPending, isError, error}
+}
