@@ -4,8 +4,43 @@ import { AppSideBar } from "./components/sidebar/AppSideBar";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import {Store} from "@/pages/Store.tsx";
+import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
+import keycloak from "@/auth/keycloak.ts";
+import {useAddUser, userUser} from "@/hooks/user/useUser.ts";
+import {useEffect} from "react";
+import type {User, UserId} from "@/services/userService.ts";
+import { ProfilePage } from "./pages/user/ProfilePage";
+import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
+import {Toaster} from "@/components/ui/sonner.tsx";
+
+
 
 function App() {
+    const {isLoading,user} = userUser(keycloak.tokenParsed?.sub ?? "")
+    const {addUser} = useAddUser()
+    const isLoggedIn = checkIfUserIsLoggedIn()
+
+    useEffect(() => {
+        if (!isLoggedIn) {
+            keycloak.login().then();
+        }
+    }, [isLoggedIn]);
+
+    useEffect(() => {
+        if (!isLoading && isLoggedIn && !user) {
+            const userId: UserId = { id: keycloak.tokenParsed?.sub!}
+            const newUser: User = {
+                id: userId,
+                username: keycloak.tokenParsed?.preferred_username,
+                displayName: "",
+                email: keycloak.tokenParsed?.email,
+                bio: "Hello I am a new user!"
+            }
+
+            addUser(newUser)
+        }
+    }, [isLoading,isLoggedIn,user])
+
 
   return (
       <BrowserRouter>
@@ -17,12 +52,13 @@ function App() {
                           <main className="flex-1 p-9">
                               <Routes>
                                   <Route path="/store" element={<Store />} />
-                                  <Route path="/library" element={<h1>Library</h1>} />
-                                  <Route path="/profile" element={<h1>Profile</h1>} />
-                                  <Route path="/friends" element={<h1>Friends</h1>} />
-                                  <Route path="/chat" element={<h1>Chat</h1>} />
-                                  <Route path="/customization-shop" element={<h1>Customization Shop</h1>} />
-                                  <Route path="/" element={<Navigate to={"/store"} />} />
+                                  <Route path="/library" element={<h1>Library</h1>}></Route>
+                                  <Route path="/profile" element={<ProfilePage/>}></Route>
+                                  <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
+                                  <Route path="/friends" element={<h1>Friends</h1>}></Route>
+                                  <Route path="/chat" element={<h1>Chat</h1>}></Route>
+                                  <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
+                                  <Route path="/" element={<Navigate to={"/store"}/>}/>
                               </Routes>
                           </main>
                   </SidebarProvider>
@@ -30,8 +66,8 @@ function App() {
               </div>
 
 
-          </ThemeProvider>
-      </BrowserRouter>
+              </ThemeProvider>
+          </BrowserRouter>
 
 
 

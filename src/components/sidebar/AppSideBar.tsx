@@ -1,11 +1,19 @@
-import { Sidebar, SidebarContent, SidebarGroup, SidebarMenu} from "@/components/ui/sidebar.tsx";
-import {Coins, Library, MessageSquare, ShoppingBag, User, Users} from "lucide-react";
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarMenu, SidebarMenuButton,
+    SidebarMenuItem
+} from "@/components/ui/sidebar.tsx";
+import {Coins, Library, LogOut, MessageSquare, ShoppingBag, User, Users} from "lucide-react";
 import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
+import keycloak from "@/auth/keycloak.ts";
 
 export function AppSideBar(){
     return(
 
-            <Sidebar>
+            <Sidebar className="h-[100%]">
                 <SidebarContent>
                     <SidebarGroup>
                         <SidebarContent>
@@ -20,6 +28,26 @@ export function AppSideBar(){
                         </SidebarContent>
                     </SidebarGroup>
                 </SidebarContent>
+                <SidebarFooter>
+                    <SidebarGroup>
+                        <SidebarContent>
+                            <SidebarMenu className="p-2 space-y-4">
+                                <SidebarMenuItem>
+                                    <SidebarMenuButton asChild>
+                                        <button
+                                            type="button"
+                                            className="flex items-center gap-2"
+                                            onClick={() => keycloak.logout()}
+                                        >
+                                            {<LogOut />}
+                                            <span className="font-bold">Logout</span>
+                                        </button>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                            </SidebarMenu>
+                        </SidebarContent>
+                    </SidebarGroup>
+                </SidebarFooter>
             </Sidebar>
     )
 }
