@@ -19,23 +19,26 @@ export function GameCard({ game }: GameCardProps) {
                 {/* Image container */}
                 <div className="overflow-hidden">
                     <img
-                        src={game.img}
-                        alt={game.title}
+                        src={game.image}
+                        alt={game.name}
                         className="w-full h-40 object-cover transition-transform duration-300 ease-out group-hover:scale-110"
                     />
                 </div>
 
                 <CardHeader>
-                    <CardTitle>{game.title}</CardTitle>
+                    <CardTitle>{game.name}</CardTitle>
                 </CardHeader>
 
                 <CardContent className="space-y-3">
                     <div className="flex flex-wrap gap-2">
-                        {game.tags.map((tag, t) => (
-                            <Badge key={t} variant="secondary" className="rounded-full px-3 py-1 text-xs">
-                                {tag}
-                            </Badge>
-                        ))}
+                        {/*{game.tags.map((tag, t) => (*/}
+                        {/*    <Badge key={t} variant="secondary" className="rounded-full px-3 py-1 text-xs">*/}
+                        {/*        {tag}*/}
+                        {/*    </Badge>*/}
+                        {/*/!*))}*!/ todo: meerdere genres*/}
+                        <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">
+                                    {game.genre}
+                        </Badge>
                     </div>
 
                     <div className="flex justify-between items-center">
@@ -50,13 +53,14 @@ export function GameCard({ game }: GameCardProps) {
                             )}
                         </div>
 
-                        {game.owned ? (
-                            <Button disabled className="opacity-70">
-                                ✔ Owned
-                            </Button>
-                        ) : (
-                            <Button>Add To Cart</Button>
-                        )}
+                        {/*{game.owned ? (*/}
+                        {/*    <Button disabled className="opacity-70">*/}
+                        {/*        ✔ Owned*/}
+                        {/*    </Button>*/}
+                        {/*) : (*/}
+                        {/*    <Button>Add To Cart</Button>*/}
+                        {/*/!*)}*!/todo: opzoeken in library*/}
+                        <Button>Add To Cart</Button>
                     </div>
                 </CardContent>
             </Card>
