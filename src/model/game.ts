@@ -3,7 +3,7 @@ export type Game = {
     name: string;
     description: string;
     image: string;
-    genre: string;
+    genres: GameGenre[];
     rating: number;
     status: string;
     price: number;
@@ -20,4 +20,6 @@ export const GAME_GENRES = [
     "sports",
     "racing",
     "puzzle",
-] as const; //todo: even overleggen hoe we dit beter kunnen doen?
+] as const;
+
+export type GameGenre = (typeof GAME_GENRES)[number];  //todo: even overleggen hoe we dit beter kunnen doen?

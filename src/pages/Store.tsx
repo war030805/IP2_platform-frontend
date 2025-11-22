@@ -19,21 +19,21 @@ export function Store() {
     const filteredAndSortedGames = useMemo(() => {
         if (!games) return [];
 
-        let filtered = games
-            .filter((g) =>
-                g.name.toLowerCase().includes(search.toLowerCase())
-            )
-            .filter((g) =>
-                genre === "all" ? true : g.genre.toLowerCase() === genre
-            );
+        const filtered = games.filter((g) =>
+            g.name.toLowerCase().includes(search.toLowerCase()) &&
+            (genre.toLowerCase() === "all" || g.genres.some((gen) => gen.toLowerCase() === genre.toLowerCase()))
+        );
 
-        if (sort === "asc") {
-            filtered.sort((a, b) => (a.reducedPrice ?? a.price) - (b.reducedPrice ?? b.price));
-        } else if (sort === "desc") {
-            filtered.sort((a, b) => (b.reducedPrice ?? b.price) - (a.reducedPrice ?? a.price));
-        }
+        const sorted = [...filtered].sort((a, b) => {
+            const priceA = a.reducedPrice ?? a.price;
+            const priceB = b.reducedPrice ?? b.price;
 
-        return filtered;
+            if (sort === "asc") return priceA - priceB;
+            if (sort === "desc") return priceB - priceA;
+            return 0;
+        });
+
+        return sorted;
     }, [games, search, genre, sort]);
 
     if (isLoading) {

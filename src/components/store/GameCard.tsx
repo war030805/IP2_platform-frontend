@@ -3,6 +3,7 @@ import {Badge} from "@/components/ui/badge.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import { motion } from "framer-motion";
 import type {Game} from "@/model/game.ts";
+import { AiFillStar, AiOutlineStar } from "react-icons/ai";
 
 interface GameCardProps {
     game: Game;
@@ -16,7 +17,6 @@ export function GameCard({ game }: GameCardProps) {
             transition={{ duration: 0.3 }}
         >
             <Card className="rounded-2xl shadow-md overflow-hidden group">
-                {/* Image container */}
                 <div className="overflow-hidden">
                     <img
                         src={game.image}
@@ -27,29 +27,35 @@ export function GameCard({ game }: GameCardProps) {
 
                 <CardHeader>
                     <CardTitle>{game.name}</CardTitle>
+
+                    <div className="flex items-center mt-1">
+                        {Array.from({length: 5}).map((_, i) => (
+                            <span key={i} className="text-yellow-400">
+                              {i < game.rating ? <AiFillStar size={16}/> : <AiOutlineStar size={16}/>}
+                            </span>
+                        ))}
+                        <span className="ml-2 text-sm text-gray-500">{game.rating}/5</span>
+                    </div>
                 </CardHeader>
 
                 <CardContent className="space-y-3">
                     <div className="flex flex-wrap gap-2">
-                        {/*{game.tags.map((tag, t) => (*/}
-                        {/*    <Badge key={t} variant="secondary" className="rounded-full px-3 py-1 text-xs">*/}
-                        {/*        {tag}*/}
-                        {/*    </Badge>*/}
-                        {/*/!*))}*!/ todo: meerdere genres*/}
-                        <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">
-                                    {game.genre}
-                        </Badge>
+                        {game.genres.map((genre, g) => (
+                            <Badge key={g} variant="secondary" className="rounded-full px-3 py-1 text-xs">
+                                {genre}
+                            </Badge>
+                        ))}
                     </div>
 
                     <div className="flex justify-between items-center">
                         <div className="flex items-center gap-2">
                             {game.reducedPrice ? (
                                 <>
-                                    <p className="text-gray-500 line-through">€ {game.price}</p>
-                                    <p className="text-green-600 font-semibold">€ {game.reducedPrice}</p>
+                                    <p className="text-gray-500 line-through">€ {formatPrice(game.price)}</p>
+                                    <p className="text-green-600 font-semibold">€ {formatPrice(game.reducedPrice)}</p>
                                 </>
                             ) : (
-                                <p className="text-green-600 font-semibold">€ {game.price}</p>
+                                <p className="text-green-600 font-semibold">€ {formatPrice(game.price)}</p>
                             )}
                         </div>
 
@@ -66,4 +72,8 @@ export function GameCard({ game }: GameCardProps) {
             </Card>
         </motion.div>
     );
+}
+
+function formatPrice(price: number) {
+    return price % 1 === 0 ? `${price}.-` : price.toFixed(2);
 }
