@@ -10,6 +10,12 @@ export type Game = {
     reducedPrice: number;
 }
 
+export type UserFavorite = {
+    userFavoriteId: { id: string };
+    gameId: { id: string };
+    userId: { id: string };
+}
+
 export const GAME_GENRES = [
     "action",
     "adventure",

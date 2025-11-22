@@ -3,13 +3,15 @@ import {Badge} from "@/components/ui/badge.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import { motion } from "framer-motion";
 import type {Game} from "@/model/game.ts";
-import { AiFillStar, AiOutlineStar } from "react-icons/ai";
+import {AiFillHeart, AiFillStar, AiOutlineHeart, AiOutlineStar} from "react-icons/ai";
 
 interface GameCardProps {
     game: Game;
+    isFavorite: boolean;
+    //onToggleFavorite: (gameId: string) => void;
 }
 
-export function GameCard({ game }: GameCardProps) {
+export function GameCard({ game, isFavorite}: GameCardProps) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -18,11 +20,24 @@ export function GameCard({ game }: GameCardProps) {
         >
             <Card className="rounded-2xl shadow-md overflow-hidden group">
                 <div className="overflow-hidden">
-                    <img
-                        src={game.image}
-                        alt={game.name}
-                        className="w-full h-40 object-cover transition-transform duration-300 ease-out group-hover:scale-110"
-                    />
+                    <div className="relative">
+                        <img
+                            src={game.image}
+                            alt={game.name}
+                            className="w-full h-40 object-cover transition-transform duration-300 ease-out group-hover:scale-110"
+                        />
+
+                        <button
+                            className="absolute top-2 right-2 text-3xl transition transform hover:scale-110"
+                            // onClick={() => onToggleFavorite(game.gameId)}
+                        >
+                            {isFavorite ? (
+                                <AiFillHeart className="text-red-500 drop-shadow-md" />
+                            ) : (
+                                <AiOutlineHeart className="text-white drop-shadow-md" />
+                            )}
+                        </button>
+                    </div>
                 </div>
 
                 <CardHeader>
@@ -31,8 +46,8 @@ export function GameCard({ game }: GameCardProps) {
                     <div className="flex items-center mt-1 gap-2">
                         {Array.from({ length: 5 }).map((_, i) => (
                             <span key={i} className="text-yellow-400">
-                {i < game.rating ? <AiFillStar size={16} /> : <AiOutlineStar size={16} />}
-            </span>
+                                {i < game.rating ? <AiFillStar size={16} /> : <AiOutlineStar size={16} />}
+                            </span>
                         ))}
                         <span className="ml-2 text-sm text-gray-500">{game.rating}/5</span>
 
