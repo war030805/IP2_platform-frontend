@@ -28,13 +28,23 @@ export function GameCard({ game }: GameCardProps) {
                 <CardHeader>
                     <CardTitle>{game.name}</CardTitle>
 
-                    <div className="flex items-center mt-1">
-                        {Array.from({length: 5}).map((_, i) => (
+                    <div className="flex items-center mt-1 gap-2">
+                        {Array.from({ length: 5 }).map((_, i) => (
                             <span key={i} className="text-yellow-400">
-                              {i < game.rating ? <AiFillStar size={16}/> : <AiOutlineStar size={16}/>}
-                            </span>
+                {i < game.rating ? <AiFillStar size={16} /> : <AiOutlineStar size={16} />}
+            </span>
                         ))}
                         <span className="ml-2 text-sm text-gray-500">{game.rating}/5</span>
+
+                        <span className={`ml-2 px-2 py-0.5 rounded-full text-xs font-semibold ${
+                            game.status === "AVAILABLE"
+                                ? "bg-green-100 text-green-800"
+                                : game.status === "COMING_SOON"
+                                    ? "bg-yellow-100 text-yellow-800"
+                                    : "bg-gray-100 text-gray-800"
+                        }`}>
+                            {game.status.replace("_", " ")}
+                        </span>
                     </div>
                 </CardHeader>
 

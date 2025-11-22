@@ -5,7 +5,7 @@ export type Game = {
     image: string;
     genres: GameGenre[];
     rating: number;
-    status: string;
+    status: GameStatus;
     price: number;
     reducedPrice: number;
 }
@@ -23,3 +23,5 @@ export const GAME_GENRES = [
 ] as const;
 
 export type GameGenre = (typeof GAME_GENRES)[number];  //todo: even overleggen hoe we dit beter kunnen doen?
+
+export type GameStatus = "AVAILABLE" | "COMING_SOON" | "UNREGISTERED";
