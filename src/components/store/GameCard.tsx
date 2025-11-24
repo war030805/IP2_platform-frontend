@@ -8,10 +8,10 @@ import {AiFillHeart, AiFillStar, AiOutlineHeart, AiOutlineStar} from "react-icon
 interface GameCardProps {
     game: Game;
     isFavorite: boolean;
-    //onToggleFavorite: (gameId: string) => void;
+    onToggleFavorite: (gameId: string) => void;
 }
 
-export function GameCard({ game, isFavorite}: GameCardProps) {
+export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -29,7 +29,7 @@ export function GameCard({ game, isFavorite}: GameCardProps) {
 
                         <button
                             className="absolute top-2 right-2 text-3xl transition transform hover:scale-110"
-                            // onClick={() => onToggleFavorite(game.gameId)}
+                            onClick={() => onToggleFavorite(game.gameId)}
                         >
                             {isFavorite ? (
                                 <AiFillHeart className="text-red-500 drop-shadow-md" />

@@ -7,14 +7,13 @@ interface GameCardProps {
 }
 
 export function GameGrid({games}: GameCardProps) {
-    // opvragen favorites van aangelogde user
-    const { isFavorite } = useFavorites();
+    const { isFavorite, toggleFavorite } = useFavorites();
 
 
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {games.map((game, idx) => (
-                <GameCard key={idx} game={game} isFavorite={isFavorite(game.gameId)} />
+                <GameCard key={idx} game={game} isFavorite={isFavorite(game.gameId)} onToggleFavorite={toggleFavorite} />
             ))}
         </div>
     )

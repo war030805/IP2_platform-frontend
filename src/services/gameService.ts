@@ -14,3 +14,28 @@ export async function getFavoritesFromUser(){
         }})
     return favorites;
 }
+
+export async function postFavorite(gameId: string) {
+    const { data } = await axios.post(
+        `/games/${gameId}/favorites`,
+        {},   // lege body
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return data;
+}
+
+export async function deleteFavorite(gameId: string) {
+    const { data } = await axios.delete(
+        `/games/${gameId}/favorites`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return data;
+}
