@@ -3,6 +3,7 @@ import { Topbar } from "./components/topbar/Topbar";
 import { AppSideBar } from "./components/sidebar/AppSideBar";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
+import {Store} from "@/pages/Store.tsx";
 import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {useAddUser, userUser} from "@/hooks/user/useUser.ts";
@@ -10,7 +11,6 @@ import {useEffect} from "react";
 import type {User, UserId} from "@/services/userService.ts";
 import { ProfilePage } from "./pages/user/ProfilePage";
 import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
-import {Toaster} from "@/components/ui/sonner.tsx";
 
 
 
@@ -41,16 +41,16 @@ function App() {
     }, [isLoading,isLoggedIn,user])
 
 
-    return (
-          <BrowserRouter>
-              <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-                  <div className="flex flex-col">
-                      <Topbar/>
-                      <SidebarProvider>
-                          <AppSideBar/>
-                          <main className="p-9 w-[100%]">
+  return (
+      <BrowserRouter>
+          <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+              <div className="flex flex-col">
+                  <Topbar/>
+                  <SidebarProvider>
+                          <AppSideBar />
+                          <main className="flex-1 p-9">
                               <Routes>
-                                  <Route path="/store" element={<h1>Store</h1>}></Route>
+                                  <Route path="/store" element={<Store />} />
                                   <Route path="/library" element={<h1>Library</h1>}></Route>
                                   <Route path="/profile" element={<ProfilePage/>}></Route>
                                   <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
@@ -60,13 +60,15 @@ function App() {
                                   <Route path="/" element={<Navigate to={"/store"}/>}/>
                               </Routes>
                           </main>
-                      </SidebarProvider>
-                      <Toaster/>
-                  </div>
+                  </SidebarProvider>
+
+              </div>
 
 
               </ThemeProvider>
           </BrowserRouter>
+
+
 
   )
 }

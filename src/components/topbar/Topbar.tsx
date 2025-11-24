@@ -1,5 +1,6 @@
 import {Coins, Gamepad2,} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
+import {Cart} from "@/components/store/cart/Cart.tsx";
 
 
 export function Topbar(){
@@ -14,7 +15,7 @@ export function Topbar(){
                 <Button className="bg-[#1f1f1f] text-[#f0b100] border-1 border-[#a87e0a]">
                     <Coins/> 2.450
                 </Button>
-                <Button className="bg-white text-black font-bold">Cart</Button>
+                <Cart/>
             </div>
 
         </header>
