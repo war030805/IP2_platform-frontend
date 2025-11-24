@@ -4,6 +4,7 @@ import {Button} from "@/components/ui/button.tsx";
 import { motion } from "framer-motion";
 import type {Game} from "@/model/game.ts";
 import {AiFillHeart, AiFillStar, AiOutlineHeart, AiOutlineStar} from "react-icons/ai";
+import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 
 interface GameCardProps {
     game: Game;
@@ -12,6 +13,9 @@ interface GameCardProps {
 }
 
 export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
+    const {ownedGames} = useLibrary()
+    const owned = ownedGames?.some(ownedGame => ownedGame.gameDto.gameId === game.gameId) ?? false;
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -74,14 +78,21 @@ export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
 
                     <div className="flex justify-between items-center">
                         <div className="flex items-center gap-2">
-                            {game.reducedPrice ? (
+                            { !owned ? (
                                 <>
-                                    <p className="text-gray-500 line-through">€ {formatPrice(game.price)}</p>
-                                    <p className="text-green-600 font-semibold">€ {formatPrice(game.reducedPrice)}</p>
+                                    {game.reducedPrice ? (
+                                        <>
+                                            <p className="text-gray-500 line-through">€ {formatPrice(game.price)}</p>
+                                            <p className="text-green-600 font-semibold">€ {formatPrice(game.reducedPrice)}</p>
+                                        </>
+                                    ) : (
+                                        <p className="text-green-600 font-semibold">€ {formatPrice(game.price)}</p>
+                                    )}
                                 </>
                             ) : (
-                                <p className="text-green-600 font-semibold">€ {formatPrice(game.price)}</p>
-                            )}
+                                <p className="text-gray-500">OWNED</p>
+                            ) }
+
                         </div>
 
                         {/*{game.owned ? (*/}
@@ -91,7 +102,9 @@ export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
                         {/*) : (*/}
                         {/*    <Button>Add To Cart</Button>*/}
                         {/*/!*)}*!/todo: opzoeken in library*/}
-                        <Button>Add To Cart</Button>
+                        { !owned &&
+                            <Button>Add To Cart</Button>
+                        }
                     </div>
                 </CardContent>
             </Card>

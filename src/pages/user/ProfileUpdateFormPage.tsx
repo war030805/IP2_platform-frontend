@@ -20,9 +20,9 @@ import {
 import {Button} from "@/components/ui/button.tsx";
 import {Textarea} from "@/components/ui/textarea.tsx";
 import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
-import type {User, UserId} from "@/services/userService.ts";
 import {toast} from "sonner";
 import {useEffect} from "react";
+import type {User, UserId} from "@/model/user.ts";
 
 
 

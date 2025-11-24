@@ -1,5 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getUserById, postUser, putUser, type User} from "@/services/userService.ts";
+import {getUserById, postUser, putUser} from "@/services/userService.ts";
+import type {User} from "@/model/user.ts";
 
 
 export function userUser(id: string){

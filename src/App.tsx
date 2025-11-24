@@ -8,12 +8,12 @@ import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {useAddUser, userUser} from "@/hooks/user/useUser.ts";
 import {useEffect} from "react";
-import type {User, UserId} from "@/services/userService.ts";
 import { ProfilePage } from "./pages/user/ProfilePage";
 import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
 import {Toaster} from "@/components/ui/sonner.tsx";
 import {LibraryPage} from "@/pages/library/LibraryPage.tsx";
 import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
+import type {User, UserId} from "@/model/user.ts";
 
 
 

@@ -1,10 +1,23 @@
 import {ArrowLeft, Clock, Cross, Play, Star, Trophy, User, Users} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
-import {useNavigate} from "react-router";
+import {useNavigate, useSearchParams} from "react-router";
+import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 
 
 export function GameDetailPage(){
     const navigate = useNavigate()
+    const [searchParams] = useSearchParams();
+    const {ownedGames} = useLibrary();
+
+    const gameId = searchParams.get("id")
+    const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0]
+
+    if(game == undefined) {
+        return (
+            <div>Error</div>
+        )
+    }
+
     return(
         <div>
             <div
@@ -16,14 +29,14 @@ export function GameDetailPage(){
             </div>
             <div className="relative mt-7 w-full h-[25em] rounded-md overflow-hidden">
                 <div className="absolute z-100 bottom-0 p-5 flex gap-3 flex-col">
-                    <p className="font-bold text-md">Cyber Legends</p>
+                    <p className="font-bold text-md">{game.gameDto.name}</p>
                     <div className="mt-2 flex items-center gap-2">
                         <div className="flex items-center justify-center border-1 border-purple-700 px-1 py-[0.1em] rounded-sm text-xs text-purple-400 font-bold">
                             Action RPG
                         </div>
                         <div className="flex items-bottom gap-1 text-sm">
                             <Star size={16}/>
-                            <p>4.8</p>
+                            <p>{game.gameDto.rating}</p>
                         </div>
                     </div>
                     <Button className="bg-green-500">
@@ -32,7 +45,7 @@ export function GameDetailPage(){
                 </div>
                 <img
                     className="w-full h-full object-cover"
-                    src="https://eu-images.contentstack.com/v3/assets/bltabaa95ef14172c61/blt04906700859246e0/672b24c1a6e7a862c7fba77d/future-ready-cities-promo.jpg?width=1280&auto=webp&quality=80&format=jpg&disable=upscale"
+                    src={game.gameDto.image}
                     alt="game banner"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--background)]"></div>
@@ -44,7 +57,7 @@ export function GameDetailPage(){
                         <Clock size={16} className="text-blue-400"/>
                         <p className="text-sm text-gray-400">Hours Played</p>
                     </div>
-                    <p className="mt-6 text-sm">42.5</p>
+                    <p className="mt-6 text-sm">{game.hoursPlayed}</p>
                 </div>
                 <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
                     <div className="flex gap-4">
@@ -65,7 +78,7 @@ export function GameDetailPage(){
                         <Play size={16} className="text-green-400"/>
                         <p className="text-sm text-gray-400">Last Played</p>
                     </div>
-                    <p className="mt-6 text-sm">42.5</p>
+                    <p className="mt-6 text-sm">Today</p>
                 </div>
             </div>
 

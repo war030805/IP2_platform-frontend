@@ -1,6 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {Game} from "@/model/game.ts";
-import {deleteFavorite, getFavoritesFromUser, getGames, postFavorite} from "@/services/gameService.ts";
+import {deleteFavorite, getFavoritesFromUser, getGame, getGames, postFavorite} from "@/services/gameService.ts";
 
 export function useGames(){
     const {isLoading, isError, data: games} = useQuery<Game[]>({
@@ -12,6 +12,19 @@ export function useGames(){
         isLoading,
         isError,
         games,
+    }
+}
+
+export function useGame(gameId: string){
+    const {isLoading, isError, data: game} = useQuery<Game>({
+        queryKey:["games", gameId],
+        queryFn: () => getGame(gameId),
+    });
+
+    return {
+        isLoading,
+        isError,
+        game,
     }
 }
 

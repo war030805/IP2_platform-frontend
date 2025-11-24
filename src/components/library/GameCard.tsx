@@ -1,6 +1,8 @@
 import {Clock, Star, Trophy} from "lucide-react";
+import {useNavigate} from "react-router";
 
 interface GameCardProps{
+    gameId: string
     rating: string
     name: string
     imageUrl: string
@@ -12,9 +14,14 @@ interface GameCardProps{
     lastPlayed: string
 }
 
-export function GameCard({rating,imageUrl,  name, genre, percentageComplete, hoursPlayed, achievementMax, achievementDone, lastPlayed}: GameCardProps){
+export function GameCard({gameId, rating,imageUrl,  name, genre, percentageComplete, hoursPlayed, achievementMax, achievementDone, lastPlayed}: GameCardProps){
+    const navigate = useNavigate()
+
     return(
-        <div className="relative bg-[var(--card)] border-1 border-slate-700 rounded-lg cursor-pointer hover:scale-101 hover:border-purple-900 transition">
+        <div
+            className="relative bg-[var(--card)] border-1 border-slate-700 rounded-lg cursor-pointer hover:scale-101 hover:border-purple-900 transition"
+            onClick={() => navigate(`/game-detail?id=${gameId}`)}
+        >
             <span className="absolute flex items-center gap-1 bg-[rgb(0,0,0,0.5)] p-1 text-xs font-bold rounded-sm right-2 top-2"><Star size={16}/> {rating}</span>
             <img className="img img-fluid rounded-t-lg max-h-[10em]  w-100 object-cover" src={imageUrl} alt=""/>
             <div className="mt-6 p-6">
