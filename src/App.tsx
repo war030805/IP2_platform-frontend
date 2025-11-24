@@ -44,14 +44,14 @@ function App() {
     }, [isLoading,isLoggedIn,user])
 
 
-  return (
-      <BrowserRouter>
-          <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-              <div className="flex flex-col">
-                  <Topbar/>
-                  <SidebarProvider>
-                          <AppSideBar />
-                          <main className="flex-1 p-9">
+    return (
+          <BrowserRouter>
+              <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+                  <div className="flex flex-col">
+                      <Topbar/>
+                      <SidebarProvider>
+                          <AppSideBar/>
+                          <main className="p-9 w-[100%]">
                               <Routes>
                                   <Route path="/store" element={<Store />}></Route>
                                   <Route path="/library" element={<LibraryPage/>}></Route>
