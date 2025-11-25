@@ -19,6 +19,17 @@ interface ConfirmDialogProps {
 }
 
 export function ConfirmDialog({ open, setOpen, title, description, onConfirm, trigger }: ConfirmDialogProps) {
+    const handleConfirm = async () => {
+        try {
+            await onConfirm(); // voer async actie uit als dat nodig is
+        } catch (err) {
+            console.error("Error during confirm action", err);
+        } finally {
+            setOpen(false); // sluit altijd de dialog
+        }
+    };
+
+
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>{trigger}</DialogTrigger>
@@ -30,7 +41,7 @@ export function ConfirmDialog({ open, setOpen, title, description, onConfirm, tr
                     </DialogHeader>
                     <DialogFooter className="flex justify-end gap-2">
                         <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-                        <Button onClick={() => { onConfirm(); setOpen(false); }}>Confirm</Button>
+                        <Button onClick={handleConfirm}>Confirm</Button>
                     </DialogFooter>
                 </DialogContent>
             </Portal>
