@@ -8,9 +8,12 @@ import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {useAddUser, userUser} from "@/hooks/user/useUser.ts";
 import {useEffect} from "react";
-import type {User, UserId} from "@/services/userService.ts";
 import { ProfilePage } from "./pages/user/ProfilePage";
 import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
+import {Toaster} from "@/components/ui/sonner.tsx";
+import {LibraryPage} from "@/pages/library/LibraryPage.tsx";
+import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
+import type {User, UserId} from "@/model/user.ts";
 
 
 
@@ -41,34 +44,33 @@ function App() {
     }, [isLoading,isLoggedIn,user])
 
 
-  return (
-      <BrowserRouter>
-          <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-              <div className="flex flex-col">
-                  <Topbar/>
-                  <SidebarProvider>
-                          <AppSideBar />
-                          <main className="flex-1 p-9">
+    return (
+          <BrowserRouter>
+              <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+                  <div className="flex flex-col">
+                      <Topbar/>
+                      <SidebarProvider>
+                          <AppSideBar/>
+                          <main className="p-9 w-[100%]">
                               <Routes>
-                                  <Route path="/store" element={<Store />} />
-                                  <Route path="/library" element={<h1>Library</h1>}></Route>
+                                  <Route path="/store" element={<Store />}></Route>
+                                  <Route path="/library" element={<LibraryPage/>}></Route>
                                   <Route path="/profile" element={<ProfilePage/>}></Route>
                                   <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
                                   <Route path="/friends" element={<h1>Friends</h1>}></Route>
                                   <Route path="/chat" element={<h1>Chat</h1>}></Route>
                                   <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
+                                  <Route path="/game-detail" element={<GameDetailPage/>} />
                                   <Route path="/" element={<Navigate to={"/store"}/>}/>
                               </Routes>
                           </main>
-                  </SidebarProvider>
-
-              </div>
+                      </SidebarProvider>
+                      <Toaster/>
+                  </div>
 
 
               </ThemeProvider>
           </BrowserRouter>
-
-
 
   )
 }

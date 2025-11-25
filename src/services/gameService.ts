@@ -3,12 +3,17 @@ import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
 
 export async function getGames(){
-    const {data: games} = await axios.get<Game[]>(`/games`)
+    const {data: games} = await axios.get<Game[]>(`/api/games`)
     return games
 }
 
+export async function getGame(gameId: string){
+    const {data: game} = await axios.get<Game>(`/api/games/${gameId}`)
+    return game
+}
+
 export async function getFavoritesFromUser(){
-    const {data: favorites} = await axios.get<UserFavorite[]>(`/games/favorites`, {
+    const {data: favorites} = await axios.get<UserFavorite[]>(`/api/games/favorites`, {
         headers:{
             Authorization: `Bearer ${keycloak.token}`
         }})
@@ -17,7 +22,7 @@ export async function getFavoritesFromUser(){
 
 export async function postFavorite(gameId: string) {
     const { data } = await axios.post(
-        `/games/${gameId}/favorites`,
+        `/api/games/${gameId}/favorites`,
         {},   // lege body
         {
             headers: {
@@ -30,7 +35,7 @@ export async function postFavorite(gameId: string) {
 
 export async function deleteFavorite(gameId: string) {
     const { data } = await axios.delete(
-        `/games/${gameId}/favorites`,
+        `/api/games/${gameId}/favorites`,
         {
             headers: {
                 Authorization: `Bearer ${keycloak.token}`
