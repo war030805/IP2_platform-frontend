@@ -3,7 +3,7 @@ import {getUserById, postUser, putUser} from "@/services/userService.ts";
 import type {User} from "@/model/user.ts";
 
 
-export function userUser(id: string){
+export function useUser(id: string){
     const {isLoading, isError, data: user} = useQuery({
         queryKey: ['users', id],
         queryFn: () => getUserById(id),
@@ -23,7 +23,7 @@ export function useAddUser(){
     const {mutate: addUser, isPending, isError, error} = useMutation({
         mutationFn: (user: User) => postUser(user),
         onSuccess: async (user: User) => {
-            await queryClient.invalidateQueries({queryKey: ["users", user.id]})
+            await queryClient.invalidateQueries({queryKey: ["users", user.id.id]})
         }
     })
 
@@ -37,7 +37,7 @@ export function useUpdateUser(){
     const {mutate: updateUser, isPending, isError, error} = useMutation({
         mutationFn: (user: User) => putUser(user),
         onSuccess: async (user: User) => {
-            await queryClient.invalidateQueries({queryKey: ["users", user.id]})
+            await queryClient.invalidateQueries({queryKey: ["users", user.id.id]})
         }
     })
 

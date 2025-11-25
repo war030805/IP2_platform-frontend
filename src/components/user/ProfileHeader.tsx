@@ -2,13 +2,13 @@ import {Button} from "@/components/ui/button.tsx";
 import {Settings} from "lucide-react";
 import {Progress} from "@/components/ui/progress.tsx";
 import {useNavigate} from "react-router";
-import {userUser} from "@/hooks/user/useUser.ts";
+import {useUser} from "@/hooks/user/useUser.ts";
 import keycloak from "@/auth/keycloak.ts";
 import { ProfilePicture } from "./ProfilePicture";
 
 
 export function ProfileHeader(){
-    const {user, isLoading} = userUser(keycloak.tokenParsed?.sub!)
+    const {user, isLoading} = useUser(keycloak.tokenParsed?.sub!)
     const navigate = useNavigate()
 
     if (isLoading || !user) {
