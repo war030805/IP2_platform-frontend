@@ -3,7 +3,7 @@ import {useNavigate} from "react-router";
 import {z} from "zod";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {userUser, useUpdateUser} from "@/hooks/user/useUser.ts";
+import {useUser, useUpdateUser} from "@/hooks/user/useUser.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {
     Form,
@@ -35,7 +35,7 @@ const formSchema = z.object({
 
 export function ProfileUpdateFormPage(){
     const navigate = useNavigate()
-    const {user} = userUser(keycloak.tokenParsed?.sub!);
+    const {user} = useUser(keycloak.tokenParsed?.sub!);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),

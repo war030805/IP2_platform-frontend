@@ -6,7 +6,7 @@ import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import {Store} from "@/pages/Store.tsx";
 import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
-import {useAddUser, userUser} from "@/hooks/user/useUser.ts";
+import {useAddUser, useUser} from "@/hooks/user/useUser.ts";
 import {useEffect} from "react";
 import { ProfilePage } from "./pages/user/ProfilePage";
 import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
@@ -18,7 +18,7 @@ import type {User, UserId} from "@/model/user.ts";
 
 
 function App() {
-    const {isLoading,user} = userUser(keycloak.tokenParsed?.sub ?? "")
+    const {isLoading,user} = useUser(keycloak.tokenParsed?.sub ?? "")
     const {addUser} = useAddUser()
     const isLoggedIn = checkIfUserIsLoggedIn()
 
