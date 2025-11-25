@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import type {Game} from "@/model/game.ts";
 import {AiFillHeart, AiFillStar, AiOutlineHeart, AiOutlineStar} from "react-icons/ai";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
+import {useCart} from "@/context/useCart.ts";
 
 interface GameCardProps {
     game: Game;
@@ -15,6 +16,9 @@ interface GameCardProps {
 export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
     const {ownedGames} = useLibrary()
     const owned = ownedGames?.some(ownedGame => ownedGame.gameDto.gameId === game.gameId) ?? false;
+
+    const { addToCart, cart } = useCart();
+    const inCart = cart.includes(game.gameId);
 
     return (
         <motion.div
@@ -77,34 +81,30 @@ export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
                     </div>
 
                     <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-2">
-                            { !owned ? (
-                                <>
-                                    {game.reducedPrice ? (
-                                        <>
-                                            <p className="text-gray-500 line-through">€ {formatPrice(game.price)}</p>
-                                            <p className="text-green-600 font-semibold">€ {formatPrice(game.reducedPrice)}</p>
-                                        </>
-                                    ) : (
-                                        <p className="text-green-600 font-semibold">€ {formatPrice(game.price)}</p>
-                                    )}
-                                </>
+                        { !owned ? (
+                            game.reducedPrice ? (
+                                <div className="flex">
+                                    <p className="text-gray-500 line-through">€ {formatPrice(game.price)}</p>
+                                    <p className="text-green-600 font-semibold pl-1">€ {formatPrice(game.reducedPrice)}</p>
+                                </div>
                             ) : (
-                                <p className="text-gray-500">OWNED</p>
-                            ) }
+                                <p className="text-green-600 font-semibold">€ {formatPrice(game.price)}</p>
+                            )
+                        ) : (
+                            <p className="text-gray-500">OWNED</p>
+                        )}
 
-                        </div>
+                        {!owned && !inCart && (
+                            <Button onClick={() => addToCart(game.gameId)}>
+                                Add To Cart
+                            </Button>
+                        )}
 
-                        {/*{game.owned ? (*/}
-                        {/*    <Button disabled className="opacity-70">*/}
-                        {/*        ✔ Owned*/}
-                        {/*    </Button>*/}
-                        {/*) : (*/}
-                        {/*    <Button>Add To Cart</Button>*/}
-                        {/*/!*)}*!/todo: opzoeken in library*/}
-                        { !owned &&
-                            <Button>Add To Cart</Button>
-                        }
+                        {!owned && inCart && (
+                            <Button disabled className="opacity-50">
+                                In Cart
+                            </Button>
+                        )}
                     </div>
                 </CardContent>
             </Card>

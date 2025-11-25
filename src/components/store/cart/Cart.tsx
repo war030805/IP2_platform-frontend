@@ -11,30 +11,26 @@ import {
 import { ShoppingCart } from "lucide-react";
 import { Separator } from "@radix-ui/react-separator";
 import type { Game } from "@/model/game.ts";
-import {CartItem} from "@/components/store/cart/CartItem.tsx";
-import {CartSummary} from "@/components/store/cart/CartSummary.tsx";
-import {ConfirmDialog} from "@/components/store/cart/ConfirmDialog.tsx";
+import { CartItem } from "@/components/store/cart/CartItem.tsx";
+import { CartSummary } from "@/components/store/cart/CartSummary.tsx";
+import { ConfirmDialog } from "@/components/store/cart/ConfirmDialog.tsx";
+import { useGames } from "@/hooks/game/useGame.ts";
+import {useCart} from "@/context/useCart.ts";
 
 export function Cart() {
     const [open, setOpen] = useState(false);
     const [openClear, setOpenClear] = useState(false);
     const [openComplete, setOpenComplete] = useState(false);
 
-    const [cartItems, setCartItems] = useState<Game[]>([
-        {
-            id: 1,
-            title: "Elden Quest",
-            img: "https://www.historyhit.com/app/uploads/2021/10/Stronghold-750px.jpg",
-            tags: ["Action RPG", "Multiplayer"],
-            price: 39.99,
-            reducedPrice: 29.99,
-            owned: false,
-        },
-    ]);
+    const { cart, removeFromCart, clearCart } = useCart();
+    const { games } = useGames();
 
-    const subtotal = cartItems.reduce((acc, item) => acc + (item.reducedPrice ?? item.price), 0);
+    const cartItems: Game[] = games?.filter(game => cart.includes(game.gameId)) ?? [];
 
-    const clearCart = () => setCartItems([]);
+    const subtotal = cartItems.reduce(
+        (acc, item) => acc + (item.reducedPrice ?? item.price),
+        0
+    );
 
     return (
         <>
@@ -62,7 +58,12 @@ export function Cart() {
                             </div>
                         ) : (
                             <div className="flex flex-col gap-4">
-                                {cartItems.map(item => <CartItem key={item.id} item={item} />)}
+                                {cartItems.map(game => (
+                                    <CartItem
+                                        item={game}
+                                        onRemove={() => removeFromCart(game.gameId)}
+                                    />
+                                ))}
                             </div>
                         )}
                     </div>
@@ -78,7 +79,7 @@ export function Cart() {
                                     setOpen={setOpenComplete}
                                     title="Complete Purchase"
                                     description="Are you sure you want to complete the purchase? This action cannot be undone."
-                                    onConfirm={() => setCartItems([])}
+                                    onConfirm={() => clearCart()}
                                     trigger={
                                         <Button className="flex items-center justify-center gap-2 text-white hover:bg-white hover:text-primary border border-green-600 transition-colors">
                                             <ShoppingCart /> Complete Purchase
