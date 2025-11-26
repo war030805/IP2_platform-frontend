@@ -8,6 +8,8 @@ import {useMemo, useState} from "react";
 import {Input} from "@/components/ui/input.tsx";
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select";
 import {GAME_GENRES} from "@/model/game.ts";
+import {useSearchParams} from "react-router";
+import {PurchaseOverlay} from "@/components/store/PurchaseOverlay.tsx";
 
 
 export function Store() {
@@ -15,6 +17,16 @@ export function Store() {
     const [search, setSearch] = useState("");
     const [genre, setGenre] = useState("all");
     const [sort, setSort] = useState<"none" | "asc" | "desc">("none");
+
+    const [searchParams] = useSearchParams();
+
+    const failed = searchParams.get("failed");
+
+    const [closed, setClosed] = useState(false);
+
+    const showOverlay = failed !== null && !closed;
+
+    const success = failed == "false";
 
     const filteredAndSortedGames = useMemo(() => {
         if (!games) return [];
@@ -56,8 +68,11 @@ export function Store() {
 
     return (
         <div className="w-full px-4">
-            <GamePageHeader />
+            <div>
+                {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)} />}
+            </div>
 
+            <GamePageHeader />
             <div className="flex flex-col sm:flex-row gap-4 mt-4 mb-6">
 
                 <Input

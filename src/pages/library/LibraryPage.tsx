@@ -1,12 +1,26 @@
 import {Clock, Play, Trophy} from "lucide-react";
 import {GameCard} from "@/components/library/GameCard.tsx";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
+import {useSearchParams} from "react-router";
+import {PurchaseOverlay} from "@/components/store/PurchaseOverlay.tsx";
+import {useState} from "react";
 
 export function LibraryPage(){
-    const {ownedGames} = useLibrary();
+    const { ownedGames } = useLibrary();
+
+    const [searchParams] = useSearchParams();
+    const orderId = searchParams.get("orderId");
+
+    const [closed, setClosed] = useState(false);
+
+    const showOverlay = orderId !== null && !closed;
+    const success = orderId !== null;
+
 
     return (
         <div>
+            {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)} />}
+
             <h1 className="text-2xl font-bold">
                 My Library
             </h1>
