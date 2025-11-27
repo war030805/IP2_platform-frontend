@@ -2,13 +2,14 @@ import type {Game} from "@/model/game.ts";
 
 interface CartItemProps{
     item: Game;
+    onRemove: () => void;
 }
 
-export function CartItem({item}: CartItemProps){
+export function CartItem({ item, onRemove }: CartItemProps) {
     return (
         <div className="flex justify-between items-center">
             <div>
-                <p className="font-semibold">{item.title}</p>
+                <p className="font-semibold">{item.name}</p>
                 <div className="flex items-center gap-2">
                     {item.reducedPrice ? (
                         <>
@@ -20,7 +21,16 @@ export function CartItem({item}: CartItemProps){
                     )}
                 </div>
             </div>
-            <p className="font-semibold">€ {(item.reducedPrice ?? item.price).toFixed(2)}</p>
+
+            <div className="flex items-center gap-4">
+                <p className="font-semibold">€ {(item.reducedPrice ?? item.price).toFixed(2)}</p>
+                <button
+                    className="text-red-500 hover:text-red-700 font-bold"
+                    onClick={() => onRemove()}
+                >
+                    Remove
+                </button>
+            </div>
         </div>
     );
 }
