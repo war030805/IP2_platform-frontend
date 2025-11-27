@@ -14,17 +14,22 @@ import {Toaster} from "@/components/ui/sonner.tsx";
 import {LibraryPage} from "@/pages/library/LibraryPage.tsx";
 import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
 import type {User, UserId} from "@/model/user.ts";
+import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
+import createUserActivity from "@/model/userActivityDto.ts";
 
 
 
 function App() {
     const {isLoading,user} = useUser(keycloak.tokenParsed?.sub ?? "")
     const {addUser} = useAddUser()
+    const {postUserAnalytic} = usePostUserAnalytic()
     const isLoggedIn = checkIfUserIsLoggedIn()
 
     useEffect(() => {
         if (!isLoggedIn) {
             keycloak.login().then();
+        } else{
+            postUserAnalytic(createUserActivity(keycloak.tokenParsed?.sub!))
         }
     }, [isLoggedIn]);
 
