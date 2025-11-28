@@ -2,6 +2,7 @@ import {ArrowLeft, Clock, Cross, Play, Star, Trophy, User, Users} from "lucide-r
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
+import {useStartGame} from "@/hooks/game/useStartGame.ts";
 
 
 export function GameDetailPage(){
@@ -12,10 +13,17 @@ export function GameDetailPage(){
     const gameId = searchParams.get("id")
     const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0]
 
+    const {startGame, isError, error, isPending}=useStartGame()
+
     if(game == undefined) {
         return (
             <div>Error</div>
         )
+    }
+
+    if(isError){
+
+        return (<div>Error: {error?.message}</div>)
     }
 
     return(
@@ -39,7 +47,13 @@ export function GameDetailPage(){
                             <p>{game.gameDto.rating}</p>
                         </div>
                     </div>
-                    <Button className="bg-green-500">
+                    <Button
+                        disabled={isPending || isError}
+                        className="bg-green-500"
+                        onClick={() => {
+                            startGame(gameId)
+                        }}
+                    >
                         <Play/> Play Now
                     </Button>
                 </div>
