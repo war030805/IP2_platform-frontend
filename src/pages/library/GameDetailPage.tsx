@@ -16,7 +16,7 @@ export function GameDetailPage(){
     const gameId = searchParams.get("id")
     const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0]
 
-    const {isErrorAchievements, userAchievements,isLoading} = useUserAchievements(gameId);
+    const {isError: isErrorAchievements, userAchievements,isLoading} = useUserAchievements(gameId);
 
 
     const {startGame, isError, error, isPending}=useStartGame()
