@@ -3,6 +3,8 @@ import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {useStartGame} from "@/hooks/game/useStartGame.ts";
+import {UserAchievementList} from "@/components/achievement/UserAchievementList.tsx";
+import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
 
 
 export function GameDetailPage(){
@@ -10,20 +12,27 @@ export function GameDetailPage(){
     const [searchParams] = useSearchParams();
     const {ownedGames} = useLibrary();
 
+
     const gameId = searchParams.get("id")
     const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0]
 
+    const {isErrorAchievements, userAchievements,isLoading} = useUserAchievements(gameId);
+
+
     const {startGame, isError, error, isPending}=useStartGame()
 
-    if(game == undefined) {
+    if(game == undefined || isErrorAchievements || userAchievements == undefined) {
         return (
             <div>Error</div>
         )
     }
 
     if(isError){
-
         return (<div>Error: {error?.message}</div>)
+    }
+
+    if(isLoading) {
+        return (<div>Loading...</div>)
     }
 
     return(
@@ -147,7 +156,7 @@ export function GameDetailPage(){
                     </Button>
                 </div>
             </div>
-
+            <UserAchievementList achievements={userAchievements}/>
         </div>
     )
 }

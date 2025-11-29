@@ -1,6 +1,7 @@
 import type {Game, UserFavorite} from "@/model/game.ts";
 import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
+import type {UserAchievementDto} from "@/model/UserAchievementDto.ts";
 
 export async function getGames(){
     const {data: games} = await axios.get<Game[]>(`/api/games`)
@@ -36,6 +37,19 @@ export async function postFavorite(gameId: string) {
 export async function deleteFavorite(gameId: string) {
     const { data } = await axios.delete(
         `/api/games/${gameId}/favorites`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return data;
+}
+
+
+export async function getUserAchievements(gameId: string | null) {
+    const {data} = await axios.get<UserAchievementDto[]>(
+        `/api/games/${gameId}/userAchievements`,
         {
             headers: {
                 Authorization: `Bearer ${keycloak.token}`
