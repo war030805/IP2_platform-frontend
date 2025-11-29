@@ -58,3 +58,15 @@ export async function getUserAchievements(gameId: string | null) {
     );
     return data;
 }
+
+export async function startGamePost(gameId: string | null) {
+    const {data: url} = await axios.post<string>(
+        `/api/owned-games/${gameId}/start`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        });
+    return url;
+}
