@@ -2,6 +2,8 @@ import {ArrowLeft, Clock, Cross, Play, Star, Trophy, User, Users} from "lucide-r
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
+import {AchievementList} from "@/components/achievement/AchievementList.tsx";
+import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
 
 
 export function GameDetailPage(){
@@ -9,13 +11,20 @@ export function GameDetailPage(){
     const [searchParams] = useSearchParams();
     const {ownedGames} = useLibrary();
 
+
     const gameId = searchParams.get("id")
     const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0]
 
-    if(game == undefined) {
+    const {isError, userAchievements,isLoading} = useUserAchievements(gameId);
+
+    if(game == undefined || isError || userAchievements == undefined) {
         return (
             <div>Error</div>
         )
+    }
+
+    if(isLoading) {
+        return (<div>Loading...</div>)
     }
 
     return(
@@ -133,7 +142,7 @@ export function GameDetailPage(){
                     </Button>
                 </div>
             </div>
-
+            <AchievementList achievements={userAchievements}/>
         </div>
     )
 }
