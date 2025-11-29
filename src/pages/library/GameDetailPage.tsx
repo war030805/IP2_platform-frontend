@@ -2,7 +2,7 @@ import {ArrowLeft, Clock, Cross, Play, Star, Trophy, User, Users} from "lucide-r
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
-import {AchievementList} from "@/components/achievement/AchievementList.tsx";
+import {UserAchievementList} from "@/components/achievement/UserAchievementList.tsx";
 import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
 
 
@@ -142,7 +142,7 @@ export function GameDetailPage(){
                     </Button>
                 </div>
             </div>
-            <AchievementList achievements={userAchievements}/>
+            <UserAchievementList achievements={userAchievements}/>
         </div>
     )
 }
