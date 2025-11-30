@@ -24,7 +24,10 @@ test:
   image: $DEFAULT_IMAGE
   script:
     - npm ci
-    - npm run lint
+    - npm npm run lint -- --format node_modules/eslint-formatter-codeframe/index.js -o gl-code-quality-report.json
+  artifacts:
+    reports:
+      codequality: gl-code-quality-report.json
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
