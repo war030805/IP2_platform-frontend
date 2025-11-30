@@ -24,7 +24,7 @@ test:
   image: $DEFAULT_IMAGE
   script:
     - npm ci
-    - npm run lint -- --format node_modules/eslint-formatter-codeframe/index.js -o gl-code-quality-report.json
+    - npm run lint -- --format json -o gl-code-quality-report.json
   artifacts:
     reports:
       codequality: gl-code-quality-report.json

@@ -29,17 +29,15 @@ function App() {
         if (!isLoggedIn) {
             keycloak.login().then();
         } else{
-            if (keycloak.tokenParsed?.sub) {
-                postUserAnalytic(createUserActivity(keycloak.tokenParsed.sub));
-            }
+            postUserAnalytic(createUserActivity(keycloak.tokenParsed?.sub!))
         }
     }, [isLoggedIn, postUserAnalytic]);
 
     useEffect(() => {
         if (!isLoading && isLoggedIn && !user) {
+
             const token = keycloak.tokenParsed;
             if (!token || !token.sub) return;
-
             const newUser: User = {
                 id: { id: token.sub },
                 username: token.preferred_username ?? "",
