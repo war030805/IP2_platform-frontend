@@ -24,7 +24,7 @@ test:
   image: $DEFAULT_IMAGE
   script:
     - npm ci
-    - npm run lint -- --format node_modules/eslint-formatter-gitlab -o gl-code-quality-report.json
+    - npm run lint:gitlab
   artifacts:
     reports:
       codequality: gl-code-quality-report.json

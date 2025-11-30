@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint:gitlab": "eslint . --format node_modules/eslint-formatter-gitlab/lib/eslint-formatter-gitlab.js -o gl-code-quality-report.json"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
