@@ -10,6 +10,7 @@ build:
   stage: build
   image: $DEFAULT_IMAGE
   script:
+    - npm ci
     - npm run build
   artifacts:
     paths:
@@ -22,6 +23,7 @@ test:
   stage: test
   image: $DEFAULT_IMAGE
   script:
+    - npm ci
     - npm run lint
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
