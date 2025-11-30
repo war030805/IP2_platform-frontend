@@ -29,7 +29,9 @@ function App() {
         if (!isLoggedIn) {
             keycloak.login().then();
         } else{
-            postUserAnalytic(createUserActivity(keycloak.tokenParsed?.sub!))
+            if (keycloak.tokenParsed?.sub) {
+                postUserAnalytic(createUserActivity(keycloak.tokenParsed.sub));
+            }
         }
     }, [isLoggedIn, postUserAnalytic]);
 
