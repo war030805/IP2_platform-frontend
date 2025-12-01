@@ -4,6 +4,8 @@ import {AppSideBar} from "./components/sidebar/AppSideBar";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
 import {Store} from "@/pages/Store.tsx";
+import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
+import keycloak from "@/auth/keycloak.ts";
 import {useAddUser, useUser} from "@/hooks/user/useUser.ts";
 import {useEffect} from "react";
 import {ProfilePage} from "./pages/user/ProfilePage";
@@ -13,10 +15,9 @@ import {LibraryPage} from "@/pages/library/LibraryPage.tsx";
 import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
 import type {User} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
-import createUserActivity from "@/model/userActivity.ts";
-import {useAuth} from "@/hooks/auth/useAuth.ts";
-import {LobbyPage} from "@/pages/lobby/LobbyPage.tsx";
-import {AuthProvider} from "@/context/AuthProvider.tsx";
+import createUserActivity from "@/model/userActivityDto.ts";
+import {FriendsPage} from "@/pages/friends/FriendsPage.tsx";
+
 
 function AppContent() {
     const {userId, userEmail, username, isAuthenticated} = useAuth();
@@ -58,7 +59,7 @@ function AppContent() {
                             <Route path="/library" element={<LibraryPage/>}></Route>
                             <Route path="/profile/:id" element={<ProfilePage />} />
                             <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
-                            <Route path="/friends" element={<h1>Friends</h1>}></Route>
+                            <Route path="/friends" element={<FriendsPage/>}></Route>
                             <Route path="/chat" element={<h1>Chat</h1>}></Route>
                             <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
