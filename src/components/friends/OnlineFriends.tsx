@@ -1,0 +1,68 @@
+import type {Friend} from "@/pages/friends/FriendsPage.tsx";
+import {Card} from "@/components/ui/card.tsx";
+import {Avatar, AvatarFallback} from "@/components/ui/avatar.tsx";
+import {Button} from "@/components/ui/button.tsx";
+import {Badge} from "@/components/ui/badge.tsx";
+import {Gamepad2, MessageSquare} from "lucide-react";
+
+interface OnlineFriendsProps {
+    friends: Friend[];
+}
+
+const getStatusColor = (status: string) => {
+    switch (status) {
+        case "online":
+            return "bg-green-500";
+        case "playing":
+            return "bg-blue-500";
+        case "offline":
+            return "bg-slate-500";
+        default:
+            return "bg-slate-500";
+    }
+};
+
+export function OnlineFriends({friends}: OnlineFriendsProps) {
+    return (<div className="space-y-3">
+        <h2>Online ({friends.length})</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {friends
+                .filter(f => f.status === "online" || f.status === "playing")
+                .map((friend) => (
+                    <Card key={friend.id} className="bg-slate-900 border-slate-800 p-4 hover:border-slate-700 transition-colors">
+                        <div className="space-y-3">
+                            <div className="flex items-start gap-3">
+                                <div className="relative">
+                                    <Avatar className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500">
+                                        <AvatarFallback className="bg-transparent text-white">
+                                            {friend.avatar}
+                                        </AvatarFallback>
+                                    </Avatar>
+                                    <div className={`absolute bottom-0 right-0 w-3 h-3 ${getStatusColor(friend.status)} rounded-full border-2 border-slate-900`} />
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                    <p className="truncate">{friend.name}</p>
+                                    <Badge variant="outline" className="text-xs mt-1">Level {friend.level}</Badge>
+                                </div>
+                            </div>
+                            {friend.currentGame && (
+                                <div className="flex items-center gap-2 text-sm text-slate-400 bg-slate-800/50 rounded p-2">
+                                    <Gamepad2 className="w-4 h-4 text-blue-500 flex-shrink-0" />
+                                    <span className="truncate">{friend.currentGame}</span>
+                                </div>
+                            )}
+                            <div className="flex gap-2">
+                                <Button size="sm" variant="outline" className="flex-1">
+                                    <MessageSquare className="w-4 h-4 mr-1" />
+                                    Message
+                                </Button>
+                                <Button size="sm" variant="outline" className="flex-1">
+                                    Join
+                                </Button>
+                            </div>
+                        </div>
+                    </Card>
+                ))}
+        </div>
+    </div>)
+}

@@ -3,7 +3,7 @@ import { Topbar } from "./components/topbar/Topbar";
 import { AppSideBar } from "./components/sidebar/AppSideBar";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
-import {Store} from "@/pages/Store.tsx";
+import {StorePage} from "@/pages/store/StorePage.tsx";
 import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {useAddUser, useUser} from "@/hooks/user/useUser.ts";
@@ -16,6 +16,7 @@ import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
 import type {User, UserId} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
 import createUserActivity from "@/model/userActivityDto.ts";
+import {FriendsPage} from "@/pages/friends/FriendsPage.tsx";
 
 
 
@@ -58,11 +59,11 @@ function App() {
                           <AppSideBar/>
                           <main className="p-9 w-[100%]">
                               <Routes>
-                                  <Route path="/store" element={<Store />}></Route>
+                                  <Route path="/store" element={<StorePage />}></Route>
                                   <Route path="/library" element={<LibraryPage/>}></Route>
                                   <Route path="/profile" element={<ProfilePage/>}></Route>
                                   <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
-                                  <Route path="/friends" element={<h1>Friends</h1>}></Route>
+                                  <Route path="/friends" element={<FriendsPage/>}></Route>
                                   <Route path="/chat" element={<h1>Chat</h1>}></Route>
                                   <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
                                   <Route path="/game-detail" element={<GameDetailPage/>} />
