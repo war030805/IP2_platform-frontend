@@ -14,7 +14,7 @@ export async function getGame(gameId: string){
 }
 
 export async function getFavoritesFromUser(){
-    const {data: favorites} = await axios.get<UserFavorite[]>(`/api/games/favorites`, {
+    const {data: favorites} = await axios.get<UserFavorite[]>(`/api/users/favorites`, {
         headers:{
             Authorization: `Bearer ${keycloak.token}`
         }})
@@ -23,7 +23,7 @@ export async function getFavoritesFromUser(){
 
 export async function postFavorite(gameId: string) {
     const { data } = await axios.post(
-        `/api/games/${gameId}/favorites`,
+        `/api/users/${gameId}/favorites`,
         {},   // lege body
         {
             headers: {
@@ -36,7 +36,7 @@ export async function postFavorite(gameId: string) {
 
 export async function deleteFavorite(gameId: string) {
     const { data } = await axios.delete(
-        `/api/games/${gameId}/favorites`,
+        `/api/users/${gameId}/favorites`,
         {
             headers: {
                 Authorization: `Bearer ${keycloak.token}`
