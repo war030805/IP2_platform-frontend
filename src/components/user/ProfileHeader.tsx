@@ -8,7 +8,9 @@ import { ProfilePicture } from "./ProfilePicture";
 
 
 export function ProfileHeader(){
-    const {user, isLoading} = useUser(keycloak.tokenParsed?.sub!)
+    const sub = keycloak.tokenParsed?.sub;
+
+    const { user, isLoading } = useUser(sub ?? "");
     const navigate = useNavigate()
 
     if (isLoading || !user) {

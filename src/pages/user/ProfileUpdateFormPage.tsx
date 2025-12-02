@@ -35,7 +35,8 @@ const formSchema = z.object({
 
 export function ProfileUpdateFormPage(){
     const navigate = useNavigate()
-    const {user} = useUser(keycloak.tokenParsed?.sub!);
+    const sub = keycloak.tokenParsed?.sub ?? "";
+    const { user } = useUser(sub);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -61,8 +62,13 @@ export function ProfileUpdateFormPage(){
     const {updateUser, isPending, isError, error} = useUpdateUser()
 
     function onSubmit(values: z.infer<typeof formSchema>){
+        const sub = keycloak.tokenParsed?.sub;
+        if (!sub) {
+            return;
+        }
+
         const userId: UserId = {
-            id: keycloak.tokenParsed?.sub!
+            id: sub
         }
         const userToUpdate: User = {
             id: userId,

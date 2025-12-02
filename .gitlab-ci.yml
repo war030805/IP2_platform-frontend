@@ -1,12 +1,46 @@
 stages:
   - build
+  - test
+  - package
 
 variables:
+  DEFAULT_IMAGE: node:22-alpine
+  AST_ENABLE_MR_PIPELINES: "true"
   DOCKER_DRIVER: overlay2
   IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
 
-build-image:
+
+build:
   stage: build
+  image: $DEFAULT_IMAGE
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+test:
+  stage: test
+  image: $DEFAULT_IMAGE
+  script:
+    - npm ci
+    - npm run lint:gitlab
+  artifacts:
+    reports:
+      codequality: gl-code-quality-report.json
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+include:
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+
+package:
+  stage: package
   image: docker:24
   services:
     - docker:24-dind

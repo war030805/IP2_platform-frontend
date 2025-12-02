@@ -13,7 +13,7 @@ import {ProfileUpdateFormPage} from "@/pages/user/ProfileUpdateFormPage.tsx";
 import {Toaster} from "@/components/ui/sonner.tsx";
 import {LibraryPage} from "@/pages/library/LibraryPage.tsx";
 import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
-import type {User, UserId} from "@/model/user.ts";
+import type {User} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
 import createUserActivity from "@/model/userActivityDto.ts";
 
@@ -29,24 +29,28 @@ function App() {
         if (!isLoggedIn) {
             keycloak.login().then();
         } else{
-            postUserAnalytic(createUserActivity(keycloak.tokenParsed?.sub!))
+            if (keycloak.tokenParsed?.sub) {
+                postUserAnalytic(createUserActivity(keycloak.tokenParsed.sub));
+            }
         }
-    }, [isLoggedIn]);
+    }, [isLoggedIn, postUserAnalytic]);
 
     useEffect(() => {
         if (!isLoading && isLoggedIn && !user) {
-            const userId: UserId = { id: keycloak.tokenParsed?.sub!}
+
+            const token = keycloak.tokenParsed;
+            if (!token || !token.sub) return;
             const newUser: User = {
-                id: userId,
-                username: keycloak.tokenParsed?.preferred_username,
+                id: { id: token.sub },
+                username: token.preferred_username ?? "",
                 displayName: "",
-                email: keycloak.tokenParsed?.email,
+                email: token.email ?? "",
                 bio: "Hello I am a new user!"
             }
 
             addUser(newUser)
         }
-    }, [isLoading,isLoggedIn,user])
+    }, [addUser, isLoading, isLoggedIn, user])
 
 
     return (
