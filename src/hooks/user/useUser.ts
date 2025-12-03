@@ -1,5 +1,5 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getUserById, postUser, putUser} from "@/services/userService.ts";
+import {getAllUsers, getUserById, postUser, putUser} from "@/services/userService.ts";
 import type {User} from "@/model/user.ts";
 
 
@@ -14,6 +14,20 @@ export function useUser(id: string){
         isLoading,
         isError,
         user
+    }
+}
+
+export function useUsers(){
+    const {isLoading, isError, data: users} = useQuery<User[]>({
+        queryKey: ['users'],
+        queryFn: () => getAllUsers(),
+        retry: false
+    })
+
+    return{
+        isLoading,
+        isError,
+        users
     }
 }
 
