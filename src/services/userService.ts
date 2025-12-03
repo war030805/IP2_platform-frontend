@@ -7,6 +7,15 @@ export async function getUserById(id: string){
     return user
 }
 
+export async function getAllUsers(){
+    const {data: user} = await axios.get<User[]>(`/api/users`,{
+        headers:{
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    });
+    return user
+}
+
 export async function postUser(user: User){
     const {data: addedUser} = await axios.post("/api/users", user);
     return addedUser
