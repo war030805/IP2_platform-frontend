@@ -1,7 +1,7 @@
 import {Card} from "@/components/ui/card.tsx";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {Button} from "@/components/ui/button.tsx";
-import {useCancelFriendRequest, useFriendRequests} from "@/hooks/friends/useFriendRequests.ts";
+import {useAcceptFriendRequest, useCancelFriendRequest, useFriendRequests} from "@/hooks/friends/useFriendRequests.ts";
 import {useState} from "react";
 import type {FriendRequestId} from "@/model/friend.ts";
 import {ConfirmDialog} from "@/components/store/cart/ConfirmDialog.tsx";
@@ -10,6 +10,7 @@ import {ConfirmDialog} from "@/components/store/cart/ConfirmDialog.tsx";
 export function FriendRequests(){
     const { friendRequests, isLoading, isError } = useFriendRequests();
     const cancelRequest = useCancelFriendRequest();
+    const acceptRequest = useAcceptFriendRequest();
 
 
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -29,7 +30,9 @@ export function FriendRequests(){
             cancelRequest.mutate(selectedRequestId);
         }
 
-        // TODO: acceptRequest.mutate(selectedRequestId) voor Accept knop
+        if (selectedAction === "accept") {
+            acceptRequest.mutate(selectedRequestId);
+        }
     };
 
     if(!friendRequests) return <p>No friendRequests</p>;
@@ -62,7 +65,8 @@ export function FriendRequests(){
                                         </p>
                                     </div>
                                     <div className="flex gap-2">
-                                        <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                                        <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openConfirm("accept", request.id)}
+                                        >
                                             Accept
                                         </Button>
                                         <Button

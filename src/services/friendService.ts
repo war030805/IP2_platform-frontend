@@ -18,10 +18,36 @@ export async function getFriendRequestsForUser(){
     return friendRequests;
 }
 
-export function deleteFriendRequest(friendRequestId: FriendRequestId) {
-    return axios.delete(`/api/friendship/deleteRequest/${friendRequestId}`, {
+export async function addFriendRequest(friendsUserId: string){
+    const { data: friendRequest } = await axios.post(
+        `/api/friendship/sendFriendRequest/${friendsUserId}`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return friendRequest;
+}
+
+export async function deleteFriendRequest(friendRequestId: FriendRequestId) {
+    return await axios.delete(`/api/friendship/deleteRequest/${friendRequestId}`, {
         headers: {
             Authorization: `Bearer ${keycloak.token}`
         }
     });
+}
+
+export async function acceptFriendRequest(friendRequestId: FriendRequestId) {
+    const { data: friendship } = await axios.post(
+        `/api/friendship/acceptRequest/${friendRequestId}`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return friendship;
 }
