@@ -1,30 +1,39 @@
 import {Card} from "@/components/ui/card.tsx";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {Button} from "@/components/ui/button.tsx";
-import type {FriendRequest} from "@/pages/friends/FriendsPage.tsx";
+import {useFriendRequests} from "@/hooks/friends/useFriends.ts";
 
-interface FriendRequestsProps {
-    requests: FriendRequest[];
-}
-export function FriendRequests({requests}: FriendRequestsProps) {
+
+export function FriendRequests(){
+    const { friendRequests, isLoading, isError } = useFriendRequests();
+
+    if(!friendRequests) return <p>No friendRequests</p>;
+    if (isLoading) return <p>Loading requests...</p>;
+    if (isError) return <p>Failed to load requests</p>;
+
+
     return (
         <>
-            {requests.length > 0 && (
+            {friendRequests.length > 0 && (
                 <div className="space-y-3">
-                    <h2>Friend Requests ({requests.length})</h2>
+                    <h2>Friend Requests ({friendRequests.length})</h2>
                     <div className="grid grid-cols-1 md:grid-cols-1 gap-3">
-                        {requests.map((request) => (
-                            <Card key={request.friend.id} className="bg-slate-900 border-slate-800 p-4">
+                        {friendRequests.map((request) => (
+                            <Card key={request.sender.id.id} className="bg-slate-900 border-slate-800 p-4">
                                 <div className="flex items-center gap-3">
                                     <Avatar className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500">
                                         <AvatarFallback className="bg-transparent text-white">
-                                            {request.friend.avatar}
+                                            {(request.sender.displayName ?? request.sender.username)
+                                                .trim()
+                                                .slice(0, 2)
+                                                .toUpperCase()}
                                         </AvatarFallback>
                                     </Avatar>
                                     <div className="flex-1">
-                                        <p>{request.friend.name}</p>
+                                        <p>{request.sender.displayName ?? request.sender.username}</p>
                                         <p className="text-slate-400 text-sm">
-                                            Level {request.friend.level} • {request.mutualFriends} mutual friends
+                                            {/*todo level*/}
+                                            Level 1 • {request.mutualFriends} mutual friends
                                         </p>
                                     </div>
                                     <div className="flex gap-2">

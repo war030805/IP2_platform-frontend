@@ -2,38 +2,10 @@ import {Button} from "@/components/ui/button.tsx";
 import { UserPlus } from "lucide-react";
 import {OnlineFriends} from "@/components/friends/OnlineFriends.tsx";
 import {OfflineFriends} from "@/components/friends/OfflineFriends.tsx";
-import type {Friend} from "@/model/friend.ts";
 import {useFriends} from "@/hooks/friends/useFriends.ts";
 import {useState} from "react";
 import {AddFriendModal} from "@/components/friends/AddFriendModal.tsx";
-
-export interface FriendRequest {
-    friend: Friend;
-    mutualFriends: number;
-}
-
-// const friendRequests: FriendRequest[] = [
-//     {
-//         friend: {
-//             id: "req1",
-//             name: "EpicGamer99",
-//             status:"offline",
-//             level: 15,
-//             avatar: "EG",
-//         },
-//         mutualFriends: 3,
-//     },
-//     {
-//         friend: {
-//             id: "req2",
-//             name: "StarChaser",
-//             status:"online",
-//             level: 27,
-//             avatar: "SC",
-//         },
-//         mutualFriends: 5,
-//     },
-// ];
+import {FriendRequests} from "@/components/friends/FriendRequests.tsx";
 
 export function FriendsPage(){
     const { friends, isLoading, isError } = useFriends();
@@ -63,7 +35,7 @@ export function FriendsPage(){
                 </Button>
             </div>
 
-            {/*<FriendRequests requests={friendRequests}/>*/}
+            <FriendRequests/>
 
             <OnlineFriends friends={onlineFriends}/>
 

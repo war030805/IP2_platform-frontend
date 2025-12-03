@@ -14,3 +14,10 @@ export interface Friend {
     level: number;
     avatar: string;
 }
+
+export interface FriendRequest {
+    sender: User;
+    receiver: User;
+    createdAt: Date;
+    mutualFriends:number;
+}
