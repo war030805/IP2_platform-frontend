@@ -1,11 +1,36 @@
 import {Card} from "@/components/ui/card.tsx";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {Button} from "@/components/ui/button.tsx";
-import {useFriendRequests} from "@/hooks/friends/useFriends.ts";
+import {useCancelFriendRequest, useFriendRequests} from "@/hooks/friends/useFriendRequests.ts";
+import {useState} from "react";
+import type {FriendRequestId} from "@/model/friend.ts";
+import {ConfirmDialog} from "@/components/store/cart/ConfirmDialog.tsx";
 
 
 export function FriendRequests(){
     const { friendRequests, isLoading, isError } = useFriendRequests();
+    const cancelRequest = useCancelFriendRequest();
+
+
+    const [confirmOpen, setConfirmOpen] = useState(false);
+    const [selectedRequestId, setSelectedRequestId] = useState<FriendRequestId | null>(null);
+    const [selectedAction, setSelectedAction] = useState<"accept" | "decline" | null>(null);
+
+    const openConfirm = (action: "accept" | "decline", requestId: FriendRequestId) => {
+        setSelectedAction(action);
+        setSelectedRequestId(requestId);
+        setConfirmOpen(true);
+    };
+
+    const handleConfirm = async () => {
+        if (!selectedRequestId || !selectedAction) return;
+
+        if (selectedAction === "decline") {
+            cancelRequest.mutate(selectedRequestId);
+        }
+
+        // TODO: acceptRequest.mutate(selectedRequestId) voor Accept knop
+    };
 
     if(!friendRequests) return <p>No friendRequests</p>;
     if (isLoading) return <p>Loading requests...</p>;
@@ -40,9 +65,24 @@ export function FriendRequests(){
                                         <Button size="sm" className="bg-green-600 hover:bg-green-700">
                                             Accept
                                         </Button>
-                                        <Button size="sm" variant="destructive">
+                                        <Button
+                                            size="sm"
+                                            variant="destructive"
+                                            onClick={() => openConfirm("decline", request.id)}
+                                        >
                                             Decline
                                         </Button>
+
+                                        <ConfirmDialog
+                                            open={confirmOpen}
+                                            setOpen={setConfirmOpen}
+                                            title={selectedAction === "accept" ? "Accept Friend Request?" : "Decline Friend Request?"}
+                                            description={selectedAction === "accept"
+                                                ? "Are you sure you want to accept this friend request?"
+                                                : "Are you sure you want to decline this friend request?"}
+                                            onConfirm={handleConfirm}
+                                            trigger={<></>}
+                                        />
                                     </div>
                                 </div>
                             </Card>

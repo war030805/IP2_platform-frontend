@@ -16,8 +16,13 @@ export interface Friend {
 }
 
 export interface FriendRequest {
+    id: FriendRequestId,
     sender: User;
     receiver: User;
     createdAt: Date;
     mutualFriends:number;
+}
+
+export interface FriendRequestId{
+    id: string;
 }

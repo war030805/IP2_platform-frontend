@@ -1,6 +1,6 @@
 import {useQuery} from "@tanstack/react-query";
-import type {Friend, FriendRequest, Friendship} from "@/model/friend.ts";
-import {getFriendRequestsForUser, getFriendshipsFromUser} from "@/services/friendService.ts";
+import type {Friend, Friendship} from "@/model/friend.ts";
+import {getFriendshipsFromUser} from "@/services/friendService.ts";
 import keycloak from "@/auth/keycloak.ts";
 
 export function useFriends() {
@@ -19,19 +19,6 @@ export function useFriends() {
         isLoading,
         isError,
         friends,
-    };
-}
-
-export function useFriendRequests(){
-    const { isLoading, isError, data: friendRequests } = useQuery<FriendRequest[]>({
-        queryKey: ["friendRequests"],
-        queryFn: () => getFriendRequestsForUser(),
-    });
-
-    return {
-        isLoading,
-        isError,
-        friendRequests,
     };
 }
 
