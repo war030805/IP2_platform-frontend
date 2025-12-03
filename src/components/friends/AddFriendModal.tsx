@@ -5,14 +5,18 @@ import { Button } from "@/components/ui/button";
 import {useUsers} from "@/hooks/user/useUser.ts";
 import {useFriends} from "@/hooks/friends/useFriends.ts";
 import keycloak from "@/auth/keycloak.ts";
+import {useSendFriendRequest} from "@/hooks/friends/useFriendRequests.ts";
+import axios from "axios";
 
 
 export function AddFriendModal({ open, onClose }: { open: boolean; onClose: () => void }) {
     const { users, isLoading } = useUsers();
     const { friends } = useFriends();
+    const sendRequest  = useSendFriendRequest();
 
     const currentUserId = keycloak.tokenParsed?.sub;
     const [search, setSearch] = useState("");
+    const [alreadySentIds, setAlreadySentIds] = useState<string[]>([]);
 
     if (!open) return null;
 
@@ -25,6 +29,16 @@ export function AddFriendModal({ open, onClose }: { open: boolean; onClose: () =
                 u.displayName.toLowerCase().includes(search.toLowerCase())
             )
         ?? [];
+
+    const handleSendRequest = (userId: string) => {
+        sendRequest.mutate(userId, {
+            onError: (error) => {
+                if (axios.isAxiosError(error) && error.response?.status === 400) {
+                    setAlreadySentIds(prev => [...prev, userId]);
+                }
+            }
+        });
+    };
 
     return (
         <Dialog open={open} onOpenChange={onClose}>
@@ -55,9 +69,17 @@ export function AddFriendModal({ open, onClose }: { open: boolean; onClose: () =
                                 <p className="font-semibold">{u.displayName}</p>
                                 <p className="text-sm text-gray-500">{u.email}</p>
                             </div>
-                            <Button variant="secondary">
-                                Add
-                            </Button>
+                            {alreadySentIds.includes(u.id.id) ? (
+                                <span className="text-gray-400 italic">Request Sent!</span>
+                            ) : (
+                                <Button
+                                    variant="secondary"
+                                    onClick={() => handleSendRequest(u.id.id)}
+                                    disabled={sendRequest.isPending}
+                                >
+                                    {sendRequest.isPending ? "Sending..." : "Add"}
+                                </Button>
+                            )}
                         </div>
                     ))}
 
