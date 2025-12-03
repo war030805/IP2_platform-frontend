@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {useUsers} from "@/hooks/user/useUser.ts";
@@ -31,6 +31,9 @@ export function AddFriendModal({ open, onClose }: { open: boolean; onClose: () =
             <DialogContent className="max-w-md">
                 <DialogHeader>
                     <DialogTitle>Add a Friend</DialogTitle>
+                    <DialogDescription>
+                        Search for users to add as friends.
+                    </DialogDescription>
                 </DialogHeader>
 
                 <Input
