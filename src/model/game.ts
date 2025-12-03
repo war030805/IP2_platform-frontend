@@ -11,9 +11,8 @@ export type Game = {
 }
 
 export type UserFavorite = {
-    userFavoriteId: { id: string };
-    gameId: { id: string };
-    userId: { id: string };
+    gameId: string
+    userId: string
 }
 
 export const GAME_GENRES = [
