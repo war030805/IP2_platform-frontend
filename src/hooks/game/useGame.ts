@@ -51,7 +51,7 @@ export function useFavorites() {
 
     function isFavorite(gameId: string) {
         for (const fav of favorites) {
-            if (fav.gameId.id === gameId) {
+            if (fav.gameId === gameId) {
                 return true;
             }
         }
