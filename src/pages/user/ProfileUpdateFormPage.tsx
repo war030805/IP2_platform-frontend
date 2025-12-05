@@ -75,7 +75,11 @@ export function ProfileUpdateFormPage(){
             username: values.username,
             displayName: values.displayName ?? "",
             email: values.email,
-            bio: values.bio ?? ""
+            bio: values.bio ?? "",
+            //TODO: aanpassen zodat dit werkt zoals het hoort
+            statistics: "PRIVATE",
+            achievements: "PRIVATE",
+            progress: "PRIVATE"
         }
 
         updateUser(userToUpdate)

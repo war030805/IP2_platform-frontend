@@ -1,13 +1,21 @@
 import {LibraryBig, Medal, Star, Trophy, Zap} from "lucide-react";
 import {AchievementCard} from "@/components/user/AchievementCard.tsx";
 import { ProfileHeader } from "@/components/user/ProfileHeader.tsx";
+import {useParams} from "react-router";
+import {useUser} from "@/hooks/user/useUser.ts";
 
 
 export function ProfilePage(){
 
+    const { id } = useParams<{ id: string }>();
+    const safeId = id ?? "";
+    const { user } = useUser(safeId);
+
+    if (!id || !user) return <p>Loading...</p>;
+
     return (
         <div className="flex flex-col w-[100%]">
-            <ProfileHeader/>
+            <ProfileHeader userId={id}/>
             <div className="mt-8 flex gap-3 font-bold">
                 <Trophy className="text-yellow-500" />
                 Achievements

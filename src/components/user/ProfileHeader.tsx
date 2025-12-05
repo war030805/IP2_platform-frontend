@@ -7,16 +7,16 @@ import keycloak from "@/auth/keycloak.ts";
 import { ProfilePicture } from "./ProfilePicture";
 
 
-export function ProfileHeader(){
-    const sub = keycloak.tokenParsed?.sub;
+export function ProfileHeader({ userId }: { userId: string }){
+    const loggedInUserId = keycloak.tokenParsed?.sub;
+    const { user, isLoading } = useUser(userId);
+    const navigate = useNavigate();
 
-    const { user, isLoading } = useUser(sub ?? "");
-    const navigate = useNavigate()
+    const isOwnProfile = loggedInUserId === userId;
 
     if (isLoading || !user) {
         return <p>Loading profile...</p>;
     }
-
 
     return (
         <div className="flex gap-4 w-[100%] bg-gradient-to-br from-slate-700 via-slate-800 to-slate-800 border-1 border-slate-700 rounded-xl p-6">
@@ -24,13 +24,15 @@ export function ProfileHeader(){
             <div className="flex flex-col w-[100%]">
                 <div className="flex items-center justify-between">
                     <div className="font-bold">{user?.username} <span className="text-gray-800">- {user?.displayName.toLowerCase()}</span></div>
-                    <Button
-                        className="font-bold bg-transparent border-1 border-white hover:bg-transparent hover:scale-102 cursor-pointer"
-                        onClick={() => navigate("/profile-edit")}
-                    >
-                        <Settings />
-                        Edit Profile
-                    </Button>
+                    {isOwnProfile && (
+                        <Button
+                            className="font-bold bg-transparent border-1 border-white hover:bg-transparent hover:scale-102 cursor-pointer"
+                            onClick={() => navigate("/profile-edit")}
+                        >
+                            <Settings />
+                            Edit Profile
+                        </Button>
+                    )}
                 </div>
                 <div className="mt-3">
                     <p className="text-sm text-zinc-900">{user?.bio}</p>
