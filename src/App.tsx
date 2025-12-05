@@ -15,7 +15,7 @@ import {LibraryPage} from "@/pages/library/LibraryPage.tsx";
 import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
 import type {User} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
-import createUserActivity from "@/model/userActivityDto.ts";
+import createUserActivity from "@/model/userActivity.ts";
 
 
 
