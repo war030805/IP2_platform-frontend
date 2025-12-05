@@ -1,4 +1,4 @@
-export interface UserAchievement {
+export interface userAchievement {
     id: string;
     name: string
     description: string

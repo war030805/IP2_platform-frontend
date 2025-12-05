@@ -1,8 +1,8 @@
-import type {UserAchievement} from "@/model/userAchievement.ts";
+import type {userAchievement} from "@/model/userAchievement.ts";
 import {UserAchievement} from "@/components/achievement/UserAchievement.tsx";
 
 interface AchievementListProps {
-    achievements: UserAchievement[];
+    achievements: userAchievement[];
 }
 
 export function UserAchievementList({ achievements }: AchievementListProps) {
