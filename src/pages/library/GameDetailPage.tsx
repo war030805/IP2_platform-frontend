@@ -1,8 +1,7 @@
-import {ArrowLeft, Clock, Cross, Play, Star, Trophy, User, Users} from "lucide-react";
+import {ArrowLeft, Clock, Cross, Play, Star, Trophy} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
-import {useStartGame} from "@/hooks/game/useStartGame.ts";
 import {UserAchievementList} from "@/components/achievement/UserAchievementList.tsx";
 import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
 import {LobbyList} from "@/components/lobby/LobbyList.tsx";
@@ -24,16 +23,10 @@ export function GameDetailPage(){
     const {isError: isErrorAchievements, userAchievements,isLoading} = useUserAchievements(gameId);
 
 
-    const {startGame, isError, error, isPending}=useStartGame()
-
-    if(game == undefined || isErrorAchievements || userAchievements == undefined || isError || isErrorLobby) {
+    if(game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby) {
         return (
             <div>Error</div>
         )
-    }
-
-    if(isError){
-        return (<div>Error: {error?.message}</div>)
     }
 
     if(isLoading || isLoadingLobbies) {
@@ -61,15 +54,6 @@ export function GameDetailPage(){
                             <p>{game.gameDto.rating}</p>
                         </div>
                     </div>
-                    <Button
-                        disabled={isPending || isError}
-                        className="bg-green-500"
-                        onClick={() => {
-                            startGame(gameId)
-                        }}
-                    >
-                        <Play/> Play Now
-                    </Button>
                 </div>
                 <img
                     className="w-full h-full object-cover"

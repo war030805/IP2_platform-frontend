@@ -11,7 +11,7 @@ export interface LobbyProps {
 
 export function LobbyCard({ lobby }: LobbyProps) {
     const {isLoading: isLoadingGame, isError: isErrorGame, game} = useGame(lobby.gameId);
-    const {isLoading: isLoadingUser, isError: isErrorUser, user} = useUser(lobby.gameId);
+    const {isLoading: isLoadingUser, isError: isErrorUser, user} = useUser(lobby.hostId);
     const {join: joinLobby, isError:isErrorJoinLobby, isPending } = useJoinLobby()
 
     const isLoading = isLoadingGame || isLoadingUser || isPending;
@@ -30,7 +30,7 @@ export function LobbyCard({ lobby }: LobbyProps) {
                 <h2 className="text-lg">{game?.name}</h2>
                 <div className="flex gap-5 text-sm text-gray-500  ">
                     <div className="flex gap-1 items-center"><User size={16}/> Host: {user?.displayName}</div>
-                    <div className="flex gap-1 items-center"><Users size={16} /> {lobby.members.length}/{lobby.maxPlayers} players</div>
+                    <div className="flex gap-1 items-center"><Users size={16} /> {lobby.members.length+1}/{lobby.maxPlayers} players</div>
                 </div>
             </div>
             <Button

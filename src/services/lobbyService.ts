@@ -12,7 +12,17 @@ export async function getAllLobbiesByGameId(gameId: string | null) {
 }
 
 export async function joinLobby(lobbyId: string) {
-    const {data: lobby} = await axios.get<Lobby>(`/api/lobby/${lobbyId}/join`, {
+    const {data: lobby} = await axios.post<Lobby>(`/api/lobby/${lobbyId}/join`, {}, {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
+    return lobby
+}
+
+
+export async function getLobbyById(lobbyId: string) {
+    const {data: lobby} = await axios.get<Lobby>(`/api/lobby/${lobbyId}`, {
         headers: {
             Authorization: `Bearer ${keycloak.token}`
         }

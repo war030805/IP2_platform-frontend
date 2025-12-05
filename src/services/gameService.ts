@@ -61,7 +61,7 @@ export async function getUserAchievements(gameId: string | null) {
 
 export async function startGamePost(gameId: string | null) {
     const {data: url} = await axios.post<string>(
-        `/api/owned-games/${gameId}/start`,
+        `/api/lobby/${gameId}/start`,
         {},
         {
             headers: {

@@ -6,4 +6,5 @@ export default interface Lobby {
     maxPlayers: number;
     minPlayers: number;
     members: string[];
+    toGameUrl: string;
 }
