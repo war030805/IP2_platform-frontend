@@ -5,6 +5,8 @@ import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {useStartGame} from "@/hooks/game/useStartGame.ts";
 import {UserAchievementList} from "@/components/achievement/UserAchievementList.tsx";
 import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
+import {LobbyList} from "@/components/lobby/LobbyList.tsx";
+import {useLobbyByGameId} from "@/hooks/lobby/useLobby.ts";
 
 
 export function GameDetailPage(){
@@ -14,14 +16,17 @@ export function GameDetailPage(){
 
 
     const gameId = searchParams.get("id")
-    const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0]
+    const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0];
+
+
+    const {lobbies, isError: isErrorLobby, isLoading: isLoadingLobbies} = useLobbyByGameId(gameId)
 
     const {isError: isErrorAchievements, userAchievements,isLoading} = useUserAchievements(gameId);
 
 
     const {startGame, isError, error, isPending}=useStartGame()
 
-    if(game == undefined || isErrorAchievements || userAchievements == undefined) {
+    if(game == undefined || isErrorAchievements || userAchievements == undefined || isError || isErrorLobby) {
         return (
             <div>Error</div>
         )
@@ -31,7 +36,7 @@ export function GameDetailPage(){
         return (<div>Error: {error?.message}</div>)
     }
 
-    if(isLoading) {
+    if(isLoading || isLoadingLobbies) {
         return (<div>Loading...</div>)
     }
 
@@ -115,47 +120,7 @@ export function GameDetailPage(){
                 </Button>
             </div>
 
-            <div className="mt-5 gap-4 flex flex-col">
-                <div className="flex items-center justify-between p-5 bg-[var(--card)] border-1 border-slate-700 rounded-lg">
-                    <div className="flex flex-col">
-                        <h2 className="text-lg">Cyber Warriors Unite</h2>
-                        <div className="flex gap-5 text-sm text-gray-500  ">
-                            <div className="flex gap-1 items-center"><User size={16}/> Host: xX_ProGrammer_Xx</div>
-                            <div className="flex gap-1 items-center"><Users size={16} /> 3/4 players</div>
-                            <p>NA East</p>
-                        </div>
-                    </div>
-                    <Button>
-                        Join
-                    </Button>
-                </div>
-                <div className="flex items-center justify-between p-5 bg-[var(--card)] border-1 border-slate-700 rounded-lg">
-                    <div className="flex flex-col">
-                        <h2 className="text-lg">Cyber Warriors Unite</h2>
-                        <div className="flex gap-5 text-sm text-gray-500  ">
-                            <div className="flex gap-1 items-center"><User size={16}/> Host: xX_ProGrammer_Xx</div>
-                            <div className="flex gap-1 items-center"><Users size={16} /> 3/4 players</div>
-                            <p>NA East</p>
-                        </div>
-                    </div>
-                    <Button>
-                        Join
-                    </Button>
-                </div>
-                <div className="flex items-center justify-between p-5 bg-[var(--card)] border-1 border-slate-700 rounded-lg">
-                    <div className="flex flex-col">
-                        <h2 className="text-lg">Cyber Warriors Unite</h2>
-                        <div className="flex gap-5 text-sm text-gray-500  ">
-                            <div className="flex gap-1 items-center"><User size={16}/> Host: xX_ProGrammer_Xx</div>
-                            <div className="flex gap-1 items-center"><Users size={16} /> 3/4 players</div>
-                            <p>NA East</p>
-                        </div>
-                    </div>
-                    <Button>
-                        Join
-                    </Button>
-                </div>
-            </div>
+            <LobbyList lobbies={lobbies}/>
             <UserAchievementList achievements={userAchievements}/>
         </div>
     )
