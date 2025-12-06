@@ -14,7 +14,7 @@ export function ProfileHeader({ userId }: { userId: string }){
     const navigate = useNavigate();
 
     const isOwnProfile = loggedInUserId === userId;
-    const canViewProgress = canViewSection(isOwnProfile, user?.progress);
+    const canViewProgress = canViewSection(isOwnProfile, user?.profileVisibilitySettings?.progress);
 
     if (isLoading || !user) {
         return <p>Loading profile...</p>;
