@@ -8,9 +8,12 @@ import {
 } from "@/components/ui/sidebar.tsx";
 import {Coins, Library, LogOut, MessageSquare, ShoppingBag, User, Users} from "lucide-react";
 import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
-import keycloak from "@/auth/keycloak.ts";
+import {useAuth} from "@/context/AuthContext.tsx";
 
 export function AppSideBar(){
+
+    const {logout} = useAuth()
+
     return(
 
             <Sidebar className="h-[100%]">
@@ -37,7 +40,7 @@ export function AppSideBar(){
                                         <button
                                             type="button"
                                             className="flex items-center gap-2"
-                                            onClick={() => keycloak.logout()}
+                                            onClick={logout}
                                         >
                                             {<LogOut />}
                                             <span className="font-bold">Logout</span>
