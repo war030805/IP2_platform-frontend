@@ -3,7 +3,7 @@ import {useNavigate} from "react-router";
 import {z} from "zod";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {useUser, useUpdateUser} from "@/hooks/user/useUser.ts";
+import {useUser, useUpdateUser, useUpdateProfileVisibility} from "@/hooks/user/useUser.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {
     Form,
@@ -22,7 +22,7 @@ import {Textarea} from "@/components/ui/textarea.tsx";
 import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 import {toast} from "sonner";
 import {useEffect} from "react";
-import type {User, UserId} from "@/model/user.ts";
+import type {ProfileVisibility, User, UserId} from "@/model/user.ts";
 
 
 
@@ -30,13 +30,17 @@ const formSchema = z.object({
     username: z.string().min(1, "Username is required"),
     displayName: z.string().optional(),
     email: z.string().min(1, "Email is required"),
-    bio: z.string().optional()
+    bio: z.string().optional(),
+    statistics: z.enum(["PRIVATE", "PUBLIC"] as ProfileVisibility[]),
+    achievements: z.enum(["PRIVATE", "PUBLIC"] as ProfileVisibility[]),
+    progress: z.enum(["PRIVATE", "PUBLIC"] as ProfileVisibility[]),
 })
 
 export function ProfileUpdateFormPage(){
     const navigate = useNavigate()
     const sub = keycloak.tokenParsed?.sub ?? "";
     const { user } = useUser(sub);
+    const { updateProfileVisibility, isPending: isPendingUpdatingProfileVisibility, isError: isErrorUpdatingProfileVisibility, error: errorUpdatingProfileVisibility } = useUpdateProfileVisibility(sub);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -44,7 +48,10 @@ export function ProfileUpdateFormPage(){
             username: user?.username,
             displayName: user?.displayName,
             email: user?.email,
-            bio: user?.bio
+            bio: user?.bio,
+            statistics: user?.profileVisibilitySettings?.statistics ?? "PRIVATE",
+            achievements: user?.profileVisibilitySettings?.achievements ?? "PRIVATE",
+            progress: user?.profileVisibilitySettings?.progress ?? "PRIVATE",
         }
     })
 
@@ -54,7 +61,10 @@ export function ProfileUpdateFormPage(){
                 username: user.username,
                 displayName: user.displayName ?? "",
                 email: user.email,
-                bio: user.bio ?? ""
+                bio: user.bio ?? "",
+                statistics: user.profileVisibilitySettings?.statistics ?? "PRIVATE",
+                achievements: user.profileVisibilitySettings?.achievements ?? "PRIVATE",
+                progress: user.profileVisibilitySettings?.progress ?? "PRIVATE",
             })
         }
     }, [user, form])
@@ -75,21 +85,25 @@ export function ProfileUpdateFormPage(){
             username: values.username,
             displayName: values.displayName ?? "",
             email: values.email,
-            bio: values.bio ?? "",
-            //TODO: aanpassen zodat dit werkt zoals het hoort
-            statistics: "PRIVATE",
-            achievements: "PRIVATE",
-            progress: "PRIVATE"
+            bio: values.bio ?? ""
         }
 
         updateUser(userToUpdate)
+
+        updateProfileVisibility({
+            statistics: values.statistics,
+            achievements: values.achievements,
+            progress: values.progress
+        });
+
+
         toast.success("Updated profile!")
         navigate("/profile")
     }
 
-    if (isPending) return <p>Loading ...</p>
+    if (isPending || isPendingUpdatingProfileVisibility) return <p>Loading ...</p>
 
-    if (isError) return <p>Error has occured: {error?.message}</p>
+    if (isError || isErrorUpdatingProfileVisibility) return <p>Error has occured: {error?.message || errorUpdatingProfileVisibility?.message}</p>
 
     return (
         <div className="w-[70%] m-auto">
@@ -183,6 +197,75 @@ export function ProfileUpdateFormPage(){
                                             />
                                         </FormControl>
 
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+                        <div className="space-y-10 mt-6 bg-card rounded-xl border-1 border-gray-700 p-9">
+                            <p className="font-bold">Profile Visibility</p>
+                            <FormField
+                                control={form.control}
+                                name="statistics"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Statistics</FormLabel>
+                                        <FormControl>
+                                            <select
+                                                className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                                {...field}
+                                            >
+                                                <option value="PUBLIC">Public</option>
+                                                <option value="PRIVATE">Private</option>
+                                            </select>
+                                        </FormControl>
+                                        <FormDescription>
+                                            Who can see your statistics.
+                                        </FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="achievements"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Achievements</FormLabel>
+                                        <FormControl>
+                                            <select
+                                                className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                                {...field}
+                                            >
+                                                <option value="PUBLIC">Public</option>
+                                                <option value="PRIVATE">Private</option>
+                                            </select>
+                                        </FormControl>
+                                        <FormDescription>
+                                            Who can see your achievements.
+                                        </FormDescription>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="progress"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Progress</FormLabel>
+                                        <FormControl>
+                                            <select
+                                                className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                                {...field}
+                                            >
+                                                <option value="PUBLIC">Public</option>
+                                                <option value="PRIVATE">Private</option>
+                                            </select>
+                                        </FormControl>
+                                        <FormDescription>
+                                            Who can see your profile progress & level.
+                                        </FormDescription>
                                         <FormMessage />
                                     </FormItem>
                                 )}
