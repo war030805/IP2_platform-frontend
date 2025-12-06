@@ -98,7 +98,7 @@ export function ProfileUpdateFormPage(){
 
 
         toast.success("Updated profile!")
-        navigate("/profile")
+        navigate(`/profile/${sub}`)
     }
 
     if (isPending || isPendingUpdatingProfileVisibility) return <p>Loading ...</p>
@@ -109,7 +109,7 @@ export function ProfileUpdateFormPage(){
         <div className="w-[70%] m-auto">
             <button
                 className="cursor-pointer"
-                onClick={() => navigate("/profile")}
+                onClick={() => navigate(`/profile/${sub}`)}
             >
                 <p className="text-sm pl-2 font-bold flex gap-2 items-center"> <ArrowLeft size={16} /> Back to profile</p>
             </button>
@@ -274,7 +274,7 @@ export function ProfileUpdateFormPage(){
                         <div className="mt-6 flex justify-end gap-4">
                             <Button type="button"
                                     className="font-bold text-black bg-white hover:text-black hover:bg-white hover:scale-105 transition duration-300 cursor-pointer"
-                                    onClick={() => navigate("/profile")}
+                                    onClick={() => navigate("/profile/${sub}")}
                             >
                                 Cancel
                             </Button>

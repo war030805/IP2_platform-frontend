@@ -11,6 +11,8 @@ import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
 import keycloak from "@/auth/keycloak.ts";
 
 export function AppSideBar(){
+    const sub = keycloak.tokenParsed?.sub ?? "";
+
     return(
 
             <Sidebar className="h-[100%]">
@@ -20,7 +22,7 @@ export function AppSideBar(){
                             <SidebarMenu className="p-2 space-y-4">
                                 <SidebarItem icon={<ShoppingBag />} title="Store" navigateTo="/store"/>
                                 <SidebarItem icon={<Library />} title="Library" navigateTo="/library"/>
-                                <SidebarItem icon={<User />} title="Profile" navigateTo="/profile"/>
+                                <SidebarItem icon={<User />} title="Profile" navigateTo={`/profile/${sub}`}/>
                                 <SidebarItem icon={<Users />} title="Friends" navigateTo="/friends"/>
                                 <SidebarItem icon={<MessageSquare />} title="Chat" navigateTo="/chat"/>
                                 <SidebarItem icon={<Coins/>} title="Customization Shop" navigateTo="/customization-shop"/>

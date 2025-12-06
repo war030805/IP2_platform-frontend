@@ -64,7 +64,6 @@ function App() {
                               <Routes>
                                   <Route path="/store" element={<Store />}></Route>
                                   <Route path="/library" element={<LibraryPage/>}></Route>
-                                  <Route path="/profile" element={<Navigate to={`/profile/${keycloak.tokenParsed?.sub}`} />} />
                                   <Route path="/profile/:id" element={<ProfilePage />} />
                                   <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
                                   <Route path="/friends" element={<h1>Friends</h1>}></Route>
