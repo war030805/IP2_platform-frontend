@@ -1,6 +1,6 @@
 import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
-import type {User} from "@/model/user.ts";
+import type {ProfileVisibility, User} from "@/model/user.ts";
 
 export async function getUserById(id: string){
     const {data: user} = await axios.get<User>(`/api/users/${id}`);
@@ -13,11 +13,24 @@ export async function postUser(user: User){
 }
 
 export async function putUser(user: User){
-    const {data: updatedUser} = await axios.post(`/api/users`, user,{
+    const {data: updatedUser} = await axios.put(`/api/users`, user,{
         headers:{
             Authorization: `Bearer ${keycloak.token}`
         }
     })
 
+    return updatedUser
+}
+
+export async function patchProfileVisibility(userId: string, visibility: {
+    statistics: ProfileVisibility;
+    achievements: ProfileVisibility;
+    progress: ProfileVisibility;
+}) {
+    const {data: updatedUser} = await axios.patch(`/api/users/${userId}/visibility`, visibility, {
+        headers:{
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
     return updatedUser
 }
