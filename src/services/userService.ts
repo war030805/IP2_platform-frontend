@@ -1,6 +1,7 @@
 import axios from "axios";
-import keycloak from "@/auth/keycloak.ts";
 import type {User} from "@/model/user.ts";
+import {useAuth} from "@/context/AuthContext.tsx";
+
 
 export async function getUserById(id: string){
     const {data: user} = await axios.get<User>(`/api/users/${id}`);
@@ -13,9 +14,12 @@ export async function postUser(user: User){
 }
 
 export async function putUser(user: User){
+    const {token} = useAuth()
+
+
     const {data: updatedUser} = await axios.post(`/api/users`, user,{
         headers:{
-            Authorization: `Bearer ${keycloak.token}`
+            Authorization: `Bearer ${token}`
         }
     })
 

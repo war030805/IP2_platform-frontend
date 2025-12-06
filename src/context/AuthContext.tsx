@@ -8,6 +8,7 @@ interface AuthContextType {
     userId: string | null;
     userEmail: string | null;
     username: string | null;
+    token: string | null;
     login: () => Promise<void>;
     logout: () => Promise<void>;
 }
@@ -46,12 +47,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
         await keycloak.logout();
     };
 
+
     const value: AuthContextType = {
         isAuthenticated,
         isLoading,
         userId: keycloak.tokenParsed?.sub ?? null,
         userEmail: keycloak.tokenParsed?.email ?? null,
         username: keycloak.tokenParsed?.preferred_username ?? null,
+        token: keycloak.token ?? null,
         login,
         logout,
     };
