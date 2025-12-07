@@ -7,9 +7,6 @@ export function useStartGame() {
         mutationFn: (lobbyId:string | null) => {
             return startGamePost(lobbyId)
         },
-        // onSuccess: (url) => {
-        //     window.open(url);
-        // }
     })
 
     return {startGame, isPending, isError, error}

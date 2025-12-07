@@ -2,7 +2,7 @@ import type Lobby from "@/model/lobby.ts";
 import {LobbyCard} from "@/components/lobby/LobbyCard.tsx";
 
 export interface LobbyListProps {
-    lobbies: Lobby[] | null | undefined;
+    lobbies: Lobby[] | undefined;
 }
 
 export function LobbyList({lobbies}: LobbyListProps) {
