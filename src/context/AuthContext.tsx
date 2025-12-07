@@ -1,5 +1,5 @@
-import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import { checkIfUserIsLoggedIn } from "@/auth/authUtils.ts";
+import {createContext, type ReactNode, useEffect, useState} from "react";
+import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
 
 interface AuthContextType {
@@ -17,7 +17,7 @@ interface AuthProviderProps {
     children: ReactNode;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: AuthProviderProps) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -68,12 +68,4 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-    const context = useContext(AuthContext);
-    if (context === undefined) {
-        throw new Error('useAuth must be used within an AuthProvider');
-    }
-    return context;
 }

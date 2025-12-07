@@ -22,7 +22,8 @@ import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 import {toast} from "sonner";
 import {useEffect} from "react";
 import type {User} from "@/model/user.ts";
-import {useAuth} from "@/context/AuthContext.tsx";
+
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 
 

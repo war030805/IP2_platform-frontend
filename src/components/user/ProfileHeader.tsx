@@ -4,7 +4,8 @@ import {Progress} from "@/components/ui/progress.tsx";
 import {useNavigate} from "react-router";
 import {useUser} from "@/hooks/user/useUser.ts";
 import { ProfilePicture } from "./ProfilePicture";
-import {useAuth} from "@/context/AuthContext.tsx";
+
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 
 export function ProfileHeader(){

@@ -1,5 +1,6 @@
 import {useUser} from "@/hooks/user/useUser.ts";
-import {useAuth} from "@/context/AuthContext.tsx";
+
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 export function ProfilePicture(){
     const {userId} = useAuth()

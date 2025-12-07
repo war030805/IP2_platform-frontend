@@ -8,7 +8,8 @@ import {
 } from "@/components/ui/sidebar.tsx";
 import {Coins, Library, LogOut, MessageSquare, ShoppingBag, User, Users} from "lucide-react";
 import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
-import {useAuth} from "@/context/AuthContext.tsx";
+
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 export function AppSideBar(){
 
