@@ -14,8 +14,8 @@ import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
 import type {User} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
 import createUserActivity from "@/model/userActivity.ts";
-import {AuthProvider} from "@/context/AuthContext.tsx";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {AuthProvider} from "@/context/AuthProvider.tsx";
 
 function AppContent() {
     const {userId, userEmail, username, isAuthenticated} = useAuth();
