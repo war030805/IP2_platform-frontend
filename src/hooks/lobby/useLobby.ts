@@ -1,0 +1,59 @@
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import type Lobby from "@/model/lobby.ts";
+import {getAllLobbiesByGameId, getLobbyById, joinLobby} from "@/services/lobbyService.ts";
+import {useNavigate} from "react-router";
+
+export function useLobbyByGameId(gameId: string | null) {
+    const {isLoading, isError, data: lobbies} = useQuery<Lobby[]>({
+        queryKey:["lobby", gameId],
+        queryFn: () => getAllLobbiesByGameId(gameId),
+    });
+
+    return {
+        isLoading,
+        isError,
+        lobbies
+    }
+}
+
+export function useJoinLobby() {
+    const queryClient = useQueryClient()
+
+    const navigate = useNavigate();
+
+    const {mutate: join, isPending, isError, error} = useMutation({
+        mutationFn: (lobbyId: string) => joinLobby(lobbyId),
+        onSuccess: (data) => {
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby", data.gameId]}
+            )
+            navigate(`/lobby/${data.id}`)
+        },
+    });
+
+    return {
+        join,
+        isPending,
+        isError,
+        error,
+    }
+}
+
+export function useLobbyGetLobby(lobbyId: string) {
+    const {isLoading, isError, data: lobby} = useQuery<Lobby>({
+        queryKey:["lobby", lobbyId],
+        queryFn: () => getLobbyById(lobbyId),
+        refetchInterval: (lobby) => {
+            // als we nog niet spelen, blijven poll’en
+            if (!lobby) return 1000;
+            return lobby.state.data?.lobbyStatus === "PLAYING" ? false : 1000;
+        },
+    });
+
+    return {
+        isLoading,
+        isError,
+        lobby
+    }
+}
+

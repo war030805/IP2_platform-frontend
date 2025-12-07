@@ -16,6 +16,7 @@ import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
 import type {User} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
 import createUserActivity from "@/model/userActivityDto.ts";
+import {LobbyPage} from "@/pages/lobby/LobbyPage.tsx";
 
 
 
@@ -70,6 +71,7 @@ function App() {
                                   <Route path="/chat" element={<h1>Chat</h1>}></Route>
                                   <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
                                   <Route path="/game-detail" element={<GameDetailPage/>} />
+                                  <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />
                                   <Route path="/" element={<Navigate to={"/store"}/>}/>
                               </Routes>
                           </main>
