@@ -1,7 +1,7 @@
 import { useState } from "react";
-import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {useUsers} from "@/hooks/user/useUser.ts";
 import {useFriends} from "@/hooks/friends/useFriends.ts";
 import keycloak from "@/auth/keycloak.ts";

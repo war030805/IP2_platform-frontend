@@ -4,7 +4,7 @@ import {OnlineFriends} from "@/components/friends/OnlineFriends.tsx";
 import {OfflineFriends} from "@/components/friends/OfflineFriends.tsx";
 import {useFriends} from "@/hooks/friends/useFriends.ts";
 import {useState} from "react";
-import {AddFriendModal} from "@/components/friends/AddFriendModal.tsx";
+import {AddFriendModal} from "@/components/friends/modal/AddFriendModal.tsx";
 import {FriendRequests} from "@/components/friends/FriendRequests.tsx";
 
 export function FriendsPage(){

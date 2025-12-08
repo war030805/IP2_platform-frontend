@@ -46,14 +46,14 @@ export function useCancelFriendRequest(){
     });
 }
 
-export function useAcceptFriendRequest(){
+export function useAcceptFriendRequest() {
     const queryClient = useQueryClient()
 
     return useMutation({
         mutationFn: (friendRequestId: FriendRequestId) => acceptFriendRequest(friendRequestId),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["friendRequests"] });
-            queryClient.invalidateQueries({ queryKey: ["friendships"] });
+            queryClient.invalidateQueries({queryKey: ["friendRequests"]});
+            queryClient.invalidateQueries({queryKey: ["friendships"]});
         }
     });
 }
