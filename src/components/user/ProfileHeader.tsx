@@ -3,16 +3,21 @@ import {Settings} from "lucide-react";
 import {Progress} from "@/components/ui/progress.tsx";
 import {useNavigate} from "react-router";
 import {useUser} from "@/hooks/user/useUser.ts";
-import keycloak from "@/auth/keycloak.ts";
 import { ProfilePicture } from "./ProfilePicture";
 import {canViewSection} from "@/model/user.ts";
 
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
+
+export function ProfileHeader(){
+    const {userId} = useAuth()
 export function ProfileHeader({ userId }: { userId: string }){
     const loggedInUserId = keycloak.tokenParsed?.sub;
     const { user, isLoading } = useUser(userId);
     const navigate = useNavigate();
 
+    const { user, isLoading } = useUser(userId ?? "");
+    const navigate = useNavigate()
     const isOwnProfile = loggedInUserId === userId;
     const canViewProgress = canViewSection(isOwnProfile, user?.profileVisibilitySettings?.progress);
 

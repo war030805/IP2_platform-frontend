@@ -4,7 +4,6 @@ import {z} from "zod";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useUser, useUpdateUser, useUpdateProfileVisibility} from "@/hooks/user/useUser.ts";
-import keycloak from "@/auth/keycloak.ts";
 import {
     Form,
     FormControl,
@@ -23,7 +22,7 @@ import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 import {toast} from "sonner";
 import {useEffect} from "react";
 import type {ProfileVisibility, User, UserId} from "@/model/user.ts";
-
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 
 const formSchema = z.object({
@@ -37,6 +36,8 @@ const formSchema = z.object({
 })
 
 export function ProfileUpdateFormPage(){
+    const {userId} = useAuth()
+    const { user } = useUser(userId!);
     const navigate = useNavigate()
     const sub = keycloak.tokenParsed?.sub ?? "";
     const { user } = useUser(sub);
@@ -72,16 +73,14 @@ export function ProfileUpdateFormPage(){
     const {updateUser, isPending, isError, error} = useUpdateUser()
 
     function onSubmit(values: z.infer<typeof formSchema>){
-        const sub = keycloak.tokenParsed?.sub;
-        if (!sub) {
+        if (!userId) {
             return;
         }
 
-        const userId: UserId = {
-            id: sub
-        }
         const userToUpdate: User = {
-            id: userId,
+            id: {
+                id: userId
+            },
             username: values.username,
             displayName: values.displayName ?? "",
             email: values.email,

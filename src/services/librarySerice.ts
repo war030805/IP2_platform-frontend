@@ -1,6 +1,6 @@
 import axios from "axios";
-import keycloak from "@/auth/keycloak.ts";
 import type OwnedGameViewModel from "@/model/library.ts";
+import keycloak from "@/auth/keycloak.ts";
 
 
 export async function getOwnedGamesByUserId(){

@@ -1,9 +1,10 @@
 import {useUser} from "@/hooks/user/useUser.ts";
-import keycloak from "@/auth/keycloak.ts";
+
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 export function ProfilePicture(){
-    const sub = keycloak.tokenParsed?.sub ?? "";
-    const { user } = useUser(sub);
+    const {userId} = useAuth()
+    const { user } = useUser(userId!);
 
     return(
         <div className="flex items-center justify-center size-[6em] rounded-full grow-0 shrink-0 bg-gradient-to-br from-sky-400 to-purple-700">
