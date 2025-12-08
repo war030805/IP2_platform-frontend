@@ -16,6 +16,7 @@ import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
 import createUserActivity from "@/model/userActivity.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {LobbyPage} from "@/pages/lobby/LobbyPage.tsx";
+import {AuthProvider} from "@/context/AuthProvider.tsx";
 
 function AppContent() {
     const {userId, userEmail, username, isAuthenticated} = useAuth();
