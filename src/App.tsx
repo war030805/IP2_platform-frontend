@@ -18,6 +18,7 @@ import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
 import createUserActivity from "@/model/userActivityDto.ts";
 import {FriendsPage} from "@/pages/friends/FriendsPage.tsx";
 import {useUserStatusPing} from "@/hooks/user/useUserStatusPing.ts";
+import {StorePage} from "@/pages/store/StorePage.tsx";
 import {AuthProvider} from "@/context/AuthProvider.tsx";
 
 
@@ -37,6 +38,7 @@ function AppContent() {
     useEffect(() => {
         if (!isLoading && isAuthenticated && userId && !user) {
             const newUser: User = {
+                lastSeen: "0001-01-01 00:00:00.000000", level: 1, status: "OFFLINE",
                 id: {id: userId},
                 username: username ?? "",
                 displayName: "",
@@ -58,7 +60,7 @@ function AppContent() {
                     <AppSideBar/>
                     <main className="p-9 w-[100%]">
                         <Routes>
-                            <Route path="/store" element={<Store/>}></Route>
+                            <Route path="/store" element={<StorePage/>}></Route>
                             <Route path="/library" element={<LibraryPage/>}></Route>
                             <Route path="/profile/:id" element={<ProfilePage />} />
                             <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
