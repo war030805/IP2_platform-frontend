@@ -1,4 +1,4 @@
-import type {User, UserId} from "@/model/user.ts";
+import type {User, UserId, UserStatus} from "@/model/user.ts";
 
 export interface Friendship {
     friendshipId: FriendshipId
@@ -15,7 +15,8 @@ export interface Friend {
     id: UserId;
     friendShipId: FriendshipId;
     name: string;
-    status: "online" | "offline" | "playing";
+    status: UserStatus;
+    lastSeen: string;
     currentGame?: string;
     level: number;
     avatar: string;
@@ -32,3 +33,16 @@ export interface FriendRequest {
 export interface FriendRequestId{
     id: string;
 }
+
+export const getStatusColor = (status: string) => {
+    switch (status) {
+        case "ONLINE":
+            return "bg-green-500";
+        case "PLAYING":
+            return "bg-blue-500";
+        case "OFFLINE":
+            return "bg-slate-500";
+        default:
+            return "bg-slate-500";
+    }
+};

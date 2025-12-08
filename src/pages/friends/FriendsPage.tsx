@@ -15,10 +15,10 @@ export function FriendsPage(){
     if (isError) return <p>Failed to load friends</p>;
 
     const onlineFriends = friends.filter(
-        f => f.status === "online" || f.status === "playing"
+        f => f.status === "ONLINE"
     );
     const offlineFriends = friends.filter(
-        f => f.status === "offline"
+        f => f.status === "OFFLINE"
     );
     return (
         <div className="space-y-6">

@@ -3,26 +3,13 @@ import {Avatar, AvatarFallback} from "@/components/ui/avatar.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {Badge} from "@/components/ui/badge.tsx";
 import {Gamepad2, MessageSquare, Trash2} from "lucide-react";
-import type {Friend} from "@/model/friend.ts";
+import {type Friend, getStatusColor} from "@/model/friend.ts";
 import {ConfirmRemoveFriendModal} from "@/components/friends/modal/RemoveFriendModal.tsx";
 import {useRemoveFriendModal} from "@/hooks/friends/useRemoveFriendModal.ts";
 
 interface OnlineFriendsProps {
     friends: Friend[];
 }
-
-const getStatusColor = (status: string) => {
-    switch (status) {
-        case "online":
-            return "bg-green-500";
-        case "playing":
-            return "bg-blue-500";
-        case "offline":
-            return "bg-slate-500";
-        default:
-            return "bg-slate-500";
-    }
-};
 
 export function OnlineFriends({friends}: OnlineFriendsProps) {
     const {
@@ -41,7 +28,6 @@ export function OnlineFriends({friends}: OnlineFriendsProps) {
             )}
 
             {friends
-                .filter(f => f.status === "online" || f.status === "playing")
                 .map((friend) => (
                     <Card key={friend.id.id}
                           className="relative bg-slate-900 border-slate-800 p-4 hover:border-slate-700 transition-colors">

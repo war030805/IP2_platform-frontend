@@ -2,26 +2,13 @@ import {Card} from "@/components/ui/card.tsx";
 import {Avatar, AvatarFallback} from "@/components/ui/avatar.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {MessageSquare, Trash2} from "lucide-react";
-import type {Friend} from "@/model/friend.ts";
+import {type Friend, getStatusColor} from "@/model/friend.ts";
 import {ConfirmRemoveFriendModal} from "@/components/friends/modal/RemoveFriendModal.tsx";
 import {useRemoveFriendModal} from "@/hooks/friends/useRemoveFriendModal.ts";
 
 interface OfflineFriendsProps {
     friends: Friend[];
 }
-
-const getStatusColor = (status: string) => {
-    switch (status) {
-        case "online":
-            return "bg-green-500";
-        case "playing":
-            return "bg-blue-500";
-        case "offline":
-            return "bg-slate-500";
-        default:
-            return "bg-slate-500";
-    }
-};
 
 export function OfflineFriends({friends}: OfflineFriendsProps) {
     const {
@@ -40,31 +27,33 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
                 <p className="text-md font-medium text-gray-400">No friends offline at the moment!</p>
             )}
 
-            <div className="grid grid-cols-1 gap-2">
+            <div className="flex flex-col gap-2">
                 {friends.map((friend) => (
                     <Card
                         key={friend.id.id}
-                        className="bg-slate-900/50 border-slate-800 p-3 flex justify-between items-center"
+                        className="bg-slate-900/50 border-slate-800 p-3 flex flex-row items-start gap-4"
                     >
-                        <div className="flex items-center gap-3">
-                            <div className="relative">
-                                <Avatar className="w-10 h-10 bg-gradient-to-br from-slate-600 to-slate-700">
-                                    <AvatarFallback className="bg-transparent text-white">
-                                        {friend.avatar}
-                                    </AvatarFallback>
-                                </Avatar>
-                                <div
-                                    className={`absolute bottom-0 right-0 w-3 h-3 ${getStatusColor(friend.status)} rounded-full border-2 border-slate-900`}
-                                />
-                            </div>
-
-                            <div>
-                                <p className="text-slate-400">{friend.name}</p>
-                                <p className="text-slate-500 text-sm">Level {friend.level}</p>
-                            </div>
+                        <div className="relative">
+                            <Avatar className="w-10 h-10 bg-gradient-to-br from-slate-600 to-slate-700">
+                                <AvatarFallback className="bg-transparent text-white">
+                                    {friend.avatar}
+                                </AvatarFallback>
+                            </Avatar>
+                            <div
+                                className={`absolute bottom-0 right-0 w-3 h-3 ${getStatusColor(friend.status)} rounded-full border-2 border-slate-900`}
+                            />
                         </div>
 
-                        <div className="flex gap-2">
+                        <div className="flex flex-col justify-start">
+                            <p className="text-slate-400 font-medium">{friend.name}</p>
+                            <p className="text-slate-500 text-sm">Level {friend.level}</p>
+                            <p className="text-slate-500 text-xs">
+                                Last seen: {new Date(friend.lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} on{" "}
+                                {new Date(friend.lastSeen).toLocaleDateString()}
+                            </p>
+                        </div>
+
+                        <div className="ml-auto flex gap-2">
                             <Button size="sm" variant="ghost">
                                 <MessageSquare className="w-4 h-4" />
                             </Button>
@@ -79,17 +68,19 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
                             </Button>
                         </div>
                     </Card>
+
                 ))}
 
                 {selectedFriend && (
                     <ConfirmRemoveFriendModal
                         open={removeOpen}
                         onClose={closeRemoveModal}
-                        onConfirm={() => {handleRemoveFriend()}}
+                        onConfirm={() => handleRemoveFriend()}
                         friendName={selectedFriend.name}
                     />
                 )}
             </div>
         </div>
+
     );
 }

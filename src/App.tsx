@@ -17,6 +17,8 @@ import type {User} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
 import createUserActivity from "@/model/userActivityDto.ts";
 import {FriendsPage} from "@/pages/friends/FriendsPage.tsx";
+import {useUserStatusPing} from "@/hooks/user/useUserStatusPing.ts";
+import {AuthProvider} from "@/context/AuthProvider.tsx";
 
 
 function AppContent() {
@@ -46,6 +48,7 @@ function AppContent() {
         }
     }, [addUser, isLoading, isAuthenticated, userId, user, username, userEmail]);
 
+    useUserStatusPing();
 
     return (
         <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">

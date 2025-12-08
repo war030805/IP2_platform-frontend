@@ -41,7 +41,8 @@ function mapFriendshipToFriend(friendship: Friendship, currentUserId: string): F
         id: friend.id,
         friendShipId: friendship.friendshipId,
         name: friend.displayName,
-        status: "online", //friend.status ?? "offline",todo: implementeren
+        status: friend.status,
+        lastSeen: friend.lastSeen,
         level: 1, //friend.level ?? 1, todo: implementeren
         avatar: (friend.displayName ?? friend.username)
             .trim()

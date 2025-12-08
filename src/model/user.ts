@@ -4,12 +4,17 @@ export interface User {
     displayName: string
     email: string
     bio: string
+    status: UserStatus
+    lastSeen: string;
     profileVisibilitySettings?: {
         statistics: ProfileVisibility;
         achievements: ProfileVisibility;
         progress: ProfileVisibility;
     }
 }
+
+export type UserStatus = "ONLINE" | "OFFLINE";
+
 
 export interface UserId {
     id: string

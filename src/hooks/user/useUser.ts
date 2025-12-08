@@ -1,7 +1,7 @@
-import type {ProfileVisibility, User} from "@/model/user"
-import {getUserById, patchProfileVisibility, postUser, putUser} from "@/services/userService"
-import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query"
-
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {getAllUsers, getUserById, postUser, putUser, updateUserStatus} from "@/services/userService.ts";
+import type {User, UserStatus} from "@/model/user.ts";
+import {useCallback} from "react";
 
 
 export function useUser(id: string){
@@ -44,6 +44,18 @@ export function useAddUser(){
 
     return {addUser, isPending, isError, error}
 
+}
+
+export function useSetUserStatus() {
+    const setStatus = useCallback(async (status:UserStatus ) => {
+        try {
+            await updateUserStatus(status);
+        } catch (err) {
+            console.error("Failed to set user status", err);
+        }
+    }, []);
+
+    return { setStatus };
 }
 
 export function useUpdateUser(){
