@@ -60,8 +60,7 @@ export function FriendRequests(){
                                     <div className="flex-1">
                                         <p>{request.sender.displayName ?? request.sender.username}</p>
                                         <p className="text-slate-400 text-sm">
-                                            {/*todo level*/}
-                                            Level 1 • {request.mutualFriends} mutual friends
+                                            Level {request.sender.level} • {request.mutualFriends} mutual friends
                                         </p>
                                     </div>
                                     <div className="flex gap-2">

@@ -43,7 +43,7 @@ function mapFriendshipToFriend(friendship: Friendship, currentUserId: string): F
         name: friend.displayName,
         status: friend.status,
         lastSeen: friend.lastSeen,
-        level: 1, //friend.level ?? 1, todo: implementeren
+        level: friend.level,
         avatar: (friend.displayName ?? friend.username)
             .trim()
             .slice(0, 2)
