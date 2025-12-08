@@ -36,6 +36,10 @@ export function OnlineFriends({friends}: OnlineFriendsProps) {
     return (<div className="space-y-3">
         <h2>Online ({friends.length})</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {friends.length === 0 && (
+                    <p className="text-md font-medium text-gray-400">No friends online at the moment!</p>
+            )}
+
             {friends
                 .filter(f => f.status === "online" || f.status === "playing")
                 .map((friend) => (

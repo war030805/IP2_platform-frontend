@@ -37,9 +37,17 @@ export function FriendsPage(){
 
             <FriendRequests/>
 
-            <OnlineFriends friends={onlineFriends}/>
-
-            <OfflineFriends friends={offlineFriends}/>
+            {(friends.length === 0) ? (
+                <div className="flex flex-col items-center justify-center py-10 text-center text-gray-400">
+                    <p className="text-lg font-medium">No friends at the moment!</p>
+                    <p className="text-sm mt-1">Check back later for requests or add some friends!</p>
+                </div>
+            ) : (
+                <div className="space-y-6">
+                    <OnlineFriends friends={onlineFriends} />
+                    <OfflineFriends friends={offlineFriends} />
+                </div>
+            )}
 
             <AddFriendModal open={open} onClose={() => setOpen(false)} />
         </div>

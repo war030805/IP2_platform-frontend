@@ -35,8 +35,12 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
     return (
         <div className="space-y-3">
             <h2>Offline ({friends.length})</h2>
-            <div className="grid grid-cols-1 gap-2">
 
+            {friends.length === 0 && (
+                <p className="text-md font-medium text-gray-400">No friends offline at the moment!</p>
+            )}
+
+            <div className="grid grid-cols-1 gap-2">
                 {friends.map((friend) => (
                     <Card
                         key={friend.id.id}
