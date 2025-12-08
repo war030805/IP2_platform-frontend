@@ -1,9 +1,9 @@
-import type {UserAchievementDto} from "@/model/UserAchievementDto.ts";
+import type {userAchievement} from "@/model/userAchievement.ts";
 import {CheckCircle, Circle} from "lucide-react";
 
 
 export interface UserAchievementProps {
-    achievement: UserAchievementDto;
+    achievement: userAchievement;
 }
 
 export function UserAchievement({achievement}: UserAchievementProps) {
@@ -51,7 +51,7 @@ export function UserAchievement({achievement}: UserAchievementProps) {
 }
 
 interface ProgressBarProps {
-    achievement: UserAchievementDto,
+    achievement: userAchievement,
     percentage: number
 }
 

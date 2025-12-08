@@ -1,6 +1,6 @@
 import axios from "axios";
-import keycloak from "@/auth/keycloak.ts";
 import type {User} from "@/model/user.ts";
+import keycloak from "@/auth/keycloak.ts";
 
 export async function getUserById(id: string){
     const {data: user} = await axios.get<User>(`/api/users/${id}`);
