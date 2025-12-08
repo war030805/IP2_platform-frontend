@@ -13,7 +13,7 @@ import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 export function AppSideBar(){
 
-    const {logout} = useAuth()
+    const {logout, userId} = useAuth()
 
     return(
 
@@ -24,7 +24,7 @@ export function AppSideBar(){
                             <SidebarMenu className="p-2 space-y-4">
                                 <SidebarItem icon={<ShoppingBag />} title="Store" navigateTo="/store"/>
                                 <SidebarItem icon={<Library />} title="Library" navigateTo="/library"/>
-                                <SidebarItem icon={<User />} title="Profile" navigateTo="/profile"/>
+                                <SidebarItem icon={<User />} title="Profile" navigateTo={`/profile/${userId}`}/>
                                 <SidebarItem icon={<Users />} title="Friends" navigateTo="/friends"/>
                                 <SidebarItem icon={<MessageSquare />} title="Chat" navigateTo="/chat"/>
                                 <SidebarItem icon={<Coins/>} title="Customization Shop" navigateTo="/customization-shop"/>

@@ -1,6 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getUserById, postUser, putUser} from "@/services/userService.ts";
-import type {User} from "@/model/user.ts";
+import {getUserById, patchProfileVisibility, postUser, putUser} from "@/services/userService.ts";
+import type {ProfileVisibility, User} from "@/model/user.ts";
 
 
 export function useUser(id: string){
@@ -33,7 +33,6 @@ export function useAddUser(){
 
 export function useUpdateUser(){
     const queryClient = useQueryClient()
-
     const {mutate: updateUser, isPending, isError, error} = useMutation({
         mutationFn: (user: User) => putUser(user),
         onSuccess: async (user: User) => {
@@ -42,4 +41,21 @@ export function useUpdateUser(){
     })
 
     return {updateUser, isPending, isError, error}
+}
+
+export function useUpdateProfileVisibility(userId: string) {
+    const queryClient = useQueryClient();
+
+    const { mutate: updateProfileVisibility, isPending, isError, error } = useMutation({
+        mutationFn: (visibility: {
+            statistics: ProfileVisibility;
+            achievements: ProfileVisibility;
+            progress: ProfileVisibility;
+        }) => patchProfileVisibility(userId, visibility),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ["users", userId] });
+        }
+    });
+
+    return { updateProfileVisibility, isPending, isError, error };
 }
