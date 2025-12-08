@@ -21,7 +21,7 @@ import {Textarea} from "@/components/ui/textarea.tsx";
 import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 import {toast} from "sonner";
 import {useEffect} from "react";
-import type {ProfileVisibility, User, UserId} from "@/model/user.ts";
+import type {ProfileVisibility, User} from "@/model/user.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 
@@ -39,9 +39,7 @@ export function ProfileUpdateFormPage(){
     const {userId} = useAuth()
     const { user } = useUser(userId!);
     const navigate = useNavigate()
-    const sub = keycloak.tokenParsed?.sub ?? "";
-    const { user } = useUser(sub);
-    const { updateProfileVisibility, isPending: isPendingUpdatingProfileVisibility, isError: isErrorUpdatingProfileVisibility, error: errorUpdatingProfileVisibility } = useUpdateProfileVisibility(sub);
+    const { updateProfileVisibility, isPending: isPendingUpdatingProfileVisibility, isError: isErrorUpdatingProfileVisibility, error: errorUpdatingProfileVisibility } = useUpdateProfileVisibility(userId!);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -97,7 +95,7 @@ export function ProfileUpdateFormPage(){
 
 
         toast.success("Updated profile!")
-        navigate(`/profile/${sub}`)
+        navigate(`/profile/${userId}`)
     }
 
     if (isPending || isPendingUpdatingProfileVisibility) return <p>Loading ...</p>
@@ -108,7 +106,7 @@ export function ProfileUpdateFormPage(){
         <div className="w-[70%] m-auto">
             <button
                 className="cursor-pointer"
-                onClick={() => navigate(`/profile/${sub}`)}
+                onClick={() => navigate(`/profile/${userId}`)}
             >
                 <p className="text-sm pl-2 font-bold flex gap-2 items-center"> <ArrowLeft size={16} /> Back to profile</p>
             </button>
