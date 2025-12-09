@@ -80,7 +80,5 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
                     />
                 )}
             </div>
-        </div>
-
-    );
+        </div>)
 }

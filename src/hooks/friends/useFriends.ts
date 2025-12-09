@@ -1,7 +1,7 @@
+import keycloak from "@/auth/keycloak.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {Friend, Friendship, FriendshipId} from "@/model/friend.ts";
 import {getFriendshipsFromUser, stopFriendship} from "@/services/friendService.ts";
-import keycloak from "@/auth/keycloak.ts";
 
 export function useFriends() {
     const { isLoading, isError, data } = useQuery<Friendship[]>({
