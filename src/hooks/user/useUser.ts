@@ -1,6 +1,13 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getAllUsers, getUserById, postUser, putUser, updateUserStatus} from "@/services/userService.ts";
-import type {User, UserStatus} from "@/model/user.ts";
+import {
+    getAllUsers,
+    getUserById,
+    patchProfileVisibility,
+    postUser,
+    putUser,
+    updateUserStatus
+} from "@/services/userService.ts";
+import type {ProfileVisibility, User, UserStatus} from "@/model/user.ts";
 import {useCallback} from "react";
 
 

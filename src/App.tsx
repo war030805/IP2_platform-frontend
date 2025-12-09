@@ -3,9 +3,6 @@ import {Topbar} from "./components/topbar/Topbar";
 import {AppSideBar} from "./components/sidebar/AppSideBar";
 import {SidebarProvider} from "@/components/ui/sidebar.tsx";
 import {BrowserRouter, Navigate, Route, Routes} from "react-router";
-import {Store} from "@/pages/Store.tsx";
-import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
-import keycloak from "@/auth/keycloak.ts";
 import {useAddUser, useUser} from "@/hooks/user/useUser.ts";
 import {useEffect} from "react";
 import {ProfilePage} from "./pages/user/ProfilePage";
@@ -15,11 +12,13 @@ import {LibraryPage} from "@/pages/library/LibraryPage.tsx";
 import {GameDetailPage} from "@/pages/library/GameDetailPage.tsx";
 import type {User} from "@/model/user.ts";
 import {usePostUserAnalytic} from "@/hooks/analytics/useAnalytics.ts";
-import createUserActivity from "@/model/userActivityDto.ts";
 import {FriendsPage} from "@/pages/friends/FriendsPage.tsx";
 import {useUserStatusPing} from "@/hooks/user/useUserStatusPing.ts";
 import {StorePage} from "@/pages/store/StorePage.tsx";
 import {AuthProvider} from "@/context/AuthProvider.tsx";
+import {LobbyPage} from "@/pages/lobby/LobbyPage.tsx";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
+import createUserActivity from "@/model/userActivity.ts";
 
 
 function AppContent() {
