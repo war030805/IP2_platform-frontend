@@ -1,0 +1,93 @@
+import { useState } from "react";
+import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import {useUsers} from "@/hooks/user/useUser.ts";
+import {useFriends} from "@/hooks/friends/useFriends.ts";
+import keycloak from "@/auth/keycloak.ts";
+import {useSendFriendRequest} from "@/hooks/friends/useFriendRequests.ts";
+import axios from "axios";
+
+
+export function AddFriendModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+    const { users, isLoading } = useUsers();
+    const { friends } = useFriends();
+    const sendRequest  = useSendFriendRequest();
+
+    const currentUserId = keycloak.tokenParsed?.sub;
+    const [search, setSearch] = useState("");
+    const [alreadySentIds, setAlreadySentIds] = useState<string[]>([]);
+
+    if (!open) return null;
+
+    const filteredUsers = users
+            ?.filter(u => u.id.id !== currentUserId)
+            ?.filter(u =>
+                !friends.some(f => f.id.id === u.id.id)
+            )
+            ?.filter(u =>
+                u.displayName.toLowerCase().includes(search.toLowerCase())
+            )
+        ?? [];
+
+    const handleSendRequest = (userId: string) => {
+        sendRequest.mutate(userId, {
+            onError: (error) => {
+                if (axios.isAxiosError(error) && error.response?.status === 400) {
+                    setAlreadySentIds(prev => [...prev, userId]);
+                }
+            }
+        });
+    };
+
+    return (
+        <Dialog open={open} onOpenChange={onClose}>
+            <DialogContent className="max-w-md">
+                <DialogHeader>
+                    <DialogTitle>Add a Friend</DialogTitle>
+                    <DialogDescription>
+                        Search for users to add as friends.
+                    </DialogDescription>
+                </DialogHeader>
+
+                <Input
+                    placeholder="Search users..."
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                    className="mt-2"
+                />
+
+                <div className="mt-4 space-y-3 max-h-80 overflow-y-auto">
+                    {isLoading && <p>Loading users...</p>}
+
+                    {filteredUsers.map(u => (
+                        <div
+                            key={u.id.id}
+                            className="flex items-center justify-between p-2 border rounded-lg"
+                        >
+                            <div>
+                                <p className="font-semibold">{u.displayName}</p>
+                                <p className="text-sm text-gray-500">{u.email}</p>
+                            </div>
+                            {alreadySentIds.includes(u.id.id) ? (
+                                <span className="text-gray-400 italic">Request Sent!</span>
+                            ) : (
+                                <Button
+                                    variant="secondary"
+                                    onClick={() => handleSendRequest(u.id.id)}
+                                    disabled={sendRequest.isPending}
+                                >
+                                    {sendRequest.isPending ? "Sending..." : "Add"}
+                                </Button>
+                            )}
+                        </div>
+                    ))}
+
+                    {filteredUsers.length === 0 && !isLoading && (
+                        <p className="text-center text-gray-400">No users found</p>
+                    )}
+                </div>
+            </DialogContent>
+        </Dialog>
+    );
+}

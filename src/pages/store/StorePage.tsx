@@ -6,13 +6,13 @@ import {Error} from "@/components/shared/Error.tsx";
 import {NotFound} from "@/components/shared/NotFound.tsx";
 import {useMemo, useState} from "react";
 import {Input} from "@/components/ui/input.tsx";
-import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select";
+import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select.tsx";
 import {GAME_GENRES} from "@/model/game.ts";
 import {useSearchParams} from "react-router";
 import {PurchaseOverlay} from "@/components/store/PurchaseOverlay.tsx";
 
 
-export function Store() {
+export function StorePage() {
     const { isLoading, isError, games } = useGames();
     const [search, setSearch] = useState("");
     const [genre, setGenre] = useState("all");

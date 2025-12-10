@@ -1,15 +1,44 @@
 import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
-import type {ProfileVisibility, User} from "@/model/user.ts";
+import type {User, UserStatus,ProfileVisibility} from "@/model/user.ts";
 
 export async function getUserById(id: string){
     const {data: user} = await axios.get<User>(`/api/users/${id}`);
     return user
 }
 
+export async function getAllUsers(){
+    const {data: user} = await axios.get<User[]>(`/api/users`,{
+        headers:{
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    });
+    return user
+}
+
 export async function postUser(user: User){
     const {data: addedUser} = await axios.post("/api/users", user);
     return addedUser
+}
+
+export async function updateUserStatus(status: UserStatus) {
+    try {
+        const response = await fetch(`/api/users/${status}`, {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to update user status");
+        }
+
+        return true;
+    } catch (error) {
+        console.error(error);
+        throw error;
+    }
 }
 
 export async function putUser(user: User){
