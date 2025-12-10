@@ -1,7 +1,7 @@
 import keycloak from "@/auth/keycloak.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import type {Friend, Friendship, FriendshipId} from "@/model/friend.ts";
-import {getFriendshipsFromUser, stopFriendship} from "@/services/friendService.ts";
+import {getFriendshipById, getFriendshipsFromUser, stopFriendship} from "@/services/friendService.ts";
 
 export function useFriends() {
     const { isLoading, isError, data } = useQuery<Friendship[]>({
@@ -49,4 +49,17 @@ function mapFriendshipToFriend(friendship: Friendship, currentUserId: string): F
             .slice(0, 2)
             .toUpperCase()
     };
+}
+
+export function useIsFriendship(id: string) {
+    const {isLoading, isError, data: isFriend} = useQuery({
+        queryKey: ['isFriend', id],
+        queryFn: () => getFriendshipById(id)
+    })
+
+    return{
+        isLoading,
+        isError,
+        isFriend
+    }
 }

@@ -1,30 +1,52 @@
 import {Button} from "@/components/ui/button.tsx";
-import {Settings} from "lucide-react";
+import {Settings, UserPlus} from "lucide-react";
 import {Progress} from "@/components/ui/progress.tsx";
 import {useNavigate} from "react-router";
 import {useUser} from "@/hooks/user/useUser.ts";
 import {ProfilePicture} from "./ProfilePicture";
 import {canViewSection} from "@/model/user.ts";
-
 import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {useIsFriendship} from "@/hooks/friends/useFriends.ts";
+import {useFriendRequests, useSendFriendRequest} from "@/hooks/friends/useFriendRequests.ts";
 
 export function ProfileHeader({userId: profileOwnerId}: { userId: string }) {
-    const {userId: authUserId} = useAuth();
+    const { userId: authUserId } = useAuth();
     const navigate = useNavigate();
-    const {user, isLoading} = useUser(profileOwnerId);
-    if (!authUserId) {
-        return <p>Loading...</p>;
-    }
+    const { user, isLoading: isUserLoading } = useUser(profileOwnerId);
+    const { isFriend, isLoading: isLoadingFriend } = useIsFriendship(profileOwnerId);
+    const { friendRequests } = useFriendRequests();
+    const sendRequest = useSendFriendRequest();
+
+    if (!authUserId) return <p>Loading...</p>;
 
     const isOwnProfile = authUserId === profileOwnerId;
+
+    const requestPending = friendRequests?.some((r) => {
+        const senderId = r.sender.id.id;
+        const receiverId = r.receiver.id.id;
+
+        const sentByMe = senderId === authUserId && receiverId === profileOwnerId;
+
+        const receivedByMe = senderId === profileOwnerId && receiverId === authUserId;
+
+        return sentByMe || receivedByMe;
+    });
+
     const canViewProgress = canViewSection(
         isOwnProfile,
+        isFriend,
         user?.profileVisibilitySettings?.progress
     );
 
-    if (isLoading || !user) {
-        return <p>Loading profile...</p>;
-    }
+    if (isUserLoading || !user || isLoadingFriend) return <p>Loading profile...</p>;
+
+    const handleAddFriend = () => {
+        if (!requestPending) {
+            sendRequest.mutate(profileOwnerId);
+        }
+    };
+
+
     return (
         <div
             className="flex gap-4 w-[100%] bg-gradient-to-br from-slate-700 via-slate-800 to-slate-800 border-1 border-slate-700 rounded-xl p-6">
@@ -40,6 +62,19 @@ export function ProfileHeader({userId: profileOwnerId}: { userId: string }) {
                         >
                             <Settings/>
                             Edit Profile
+                        </Button>
+                    )}
+
+                    {!isOwnProfile && !isFriend && (
+                        <Button
+                            className={`font-bold flex items-center gap-1 ${
+                                requestPending ? "bg-gray-500 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-500 text-white"
+                            }`}
+                            onClick={handleAddFriend}
+                            disabled={sendRequest.isPending || requestPending}
+                        >
+                            <UserPlus className="w-4 h-4" />
+                            {sendRequest.isPending ? "Sending..." : requestPending ? "Pending" : "Add Friend"}
                         </Button>
                     )}
                 </div>

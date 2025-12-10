@@ -1,10 +1,11 @@
 import {Card} from "@/components/ui/card.tsx";
 import {Avatar, AvatarFallback} from "@/components/ui/avatar.tsx";
 import {Button} from "@/components/ui/button.tsx";
-import {MessageSquare, Trash2} from "lucide-react";
+import {MessageSquare, Trash2, User} from "lucide-react";
 import {type Friend, getStatusColor} from "@/model/friend.ts";
 import {ConfirmRemoveFriendModal} from "@/components/friends/modal/RemoveFriendModal.tsx";
 import {useRemoveFriendModal} from "@/hooks/friends/useRemoveFriendModal.ts";
+import {useNavigate} from "react-router";
 
 interface OfflineFriendsProps {
     friends: Friend[];
@@ -18,6 +19,7 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
         closeRemoveModal,
         handleRemoveFriend
     } = useRemoveFriendModal();
+    const navigate = useNavigate();
 
     return (
         <div className="space-y-3">
@@ -54,6 +56,14 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
                         </div>
 
                         <div className="ml-auto flex gap-2">
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => navigate(`/profile/${friend.id.id}`)}
+                                title="View Profile"
+                            >
+                                <User className="w-4 h-4" />
+                            </Button>
                             <Button size="sm" variant="ghost">
                                 <MessageSquare className="w-4 h-4" />
                             </Button>

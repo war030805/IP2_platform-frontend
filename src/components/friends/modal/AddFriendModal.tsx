@@ -1,20 +1,23 @@
-import { useState } from "react";
+import {useState} from "react";
 import {Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
-import { Input } from "@/components/ui/input.tsx";
-import { Button } from "@/components/ui/button.tsx";
+import {Input} from "@/components/ui/input.tsx";
+import {Button} from "@/components/ui/button.tsx";
 import {useUsers} from "@/hooks/user/useUser.ts";
 import {useFriends} from "@/hooks/friends/useFriends.ts";
-import keycloak from "@/auth/keycloak.ts";
 import {useSendFriendRequest} from "@/hooks/friends/useFriendRequests.ts";
 import axios from "axios";
+import {useNavigate} from "react-router";
+import {User} from "lucide-react";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 
-export function AddFriendModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-    const { users, isLoading } = useUsers();
-    const { friends } = useFriends();
-    const sendRequest  = useSendFriendRequest();
+export function AddFriendModal({open, onClose}: { open: boolean; onClose: () => void }) {
+    const {users, isLoading} = useUsers();
+    const {friends} = useFriends();
+    const sendRequest = useSendFriendRequest();
+    const navigate = useNavigate();
 
-    const currentUserId = keycloak.tokenParsed?.sub;
+    const {userId: currentUserId} = useAuth();
     const [search, setSearch] = useState("");
     const [alreadySentIds, setAlreadySentIds] = useState<string[]>([]);
 
@@ -69,17 +72,25 @@ export function AddFriendModal({ open, onClose }: { open: boolean; onClose: () =
                                 <p className="font-semibold">{u.displayName}</p>
                                 <p className="text-sm text-gray-500">{u.email}</p>
                             </div>
-                            {alreadySentIds.includes(u.id.id) ? (
-                                <span className="text-gray-400 italic">Request Sent!</span>
-                            ) : (
+                            <div className="flex gap-2">
                                 <Button
-                                    variant="secondary"
-                                    onClick={() => handleSendRequest(u.id.id)}
-                                    disabled={sendRequest.isPending}
+                                    variant="outline"
+                                    onClick={() => navigate(`/profile/${u.id.id}`)}
                                 >
-                                    {sendRequest.isPending ? "Sending..." : "Add"}
+                                    <User className="w-4 h-4"/>
                                 </Button>
-                            )}
+                                {alreadySentIds.includes(u.id.id) ? (
+                                    <span className="text-gray-400 italic">Request Sent!</span>
+                                ) : (
+                                    <Button
+                                        variant="secondary"
+                                        onClick={() => handleSendRequest(u.id.id)}
+                                        disabled={sendRequest.isPending}
+                                    >
+                                        {sendRequest.isPending ? "Sending..." : "Add"}
+                                    </Button>
+                                )}
+                            </div>
                         </div>
                     ))}
 

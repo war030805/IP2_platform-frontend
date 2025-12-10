@@ -2,10 +2,11 @@ import {Card} from "@/components/ui/card.tsx";
 import {Avatar, AvatarFallback} from "@/components/ui/avatar.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {Badge} from "@/components/ui/badge.tsx";
-import {Gamepad2, MessageSquare, Trash2} from "lucide-react";
+import {Gamepad2, MessageSquare, Trash2, User} from "lucide-react";
 import {type Friend, getStatusColor} from "@/model/friend.ts";
 import {ConfirmRemoveFriendModal} from "@/components/friends/modal/RemoveFriendModal.tsx";
 import {useRemoveFriendModal} from "@/hooks/friends/useRemoveFriendModal.ts";
+import {useNavigate} from "react-router";
 
 interface OnlineFriendsProps {
     friends: Friend[];
@@ -19,6 +20,7 @@ export function OnlineFriends({friends}: OnlineFriendsProps) {
         closeRemoveModal,
         handleRemoveFriend
     } = useRemoveFriendModal();
+    const navigate = useNavigate();
 
     return (<div className="space-y-3">
         <h2>Online ({friends.length})</h2>
@@ -69,6 +71,14 @@ export function OnlineFriends({friends}: OnlineFriendsProps) {
                             )}
 
                             <div className="flex gap-2">
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => navigate(`/profile/${friend.id.id}`)}
+                                    title="View Profile"
+                                >
+                                    <User className="w-4 h-4" />
+                                </Button>
                                 <Button size="sm" variant="outline" className="flex-1">
                                     <MessageSquare className="w-4 h-4 mr-1"/>
                                     Message
