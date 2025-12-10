@@ -21,7 +21,7 @@ import {Textarea} from "@/components/ui/textarea.tsx";
 import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 import {toast} from "sonner";
 import {useEffect} from "react";
-import type {ProfileVisibility, User} from "@/model/user.ts";
+import type {ProfileVisibility, User, UserStatus} from "@/model/user.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 
@@ -30,6 +30,9 @@ const formSchema = z.object({
     displayName: z.string().optional(),
     email: z.string().min(1, "Email is required"),
     bio: z.string().optional(),
+    level: z.number(),
+    status:  z.enum(["ONLINE", "OFFLINE"] as UserStatus[]),
+    lastSeen: z.string(),
     statistics: z.enum(["PRIVATE", "PUBLIC"] as ProfileVisibility[]),
     achievements: z.enum(["PRIVATE", "PUBLIC"] as ProfileVisibility[]),
     progress: z.enum(["PRIVATE", "PUBLIC"] as ProfileVisibility[]),
@@ -48,6 +51,9 @@ export function ProfileUpdateFormPage(){
             displayName: user?.displayName,
             email: user?.email,
             bio: user?.bio,
+            level: user?.level,
+            status:user?.status,
+            lastSeen: user?.lastSeen,
             statistics: user?.profileVisibilitySettings?.statistics ?? "PRIVATE",
             achievements: user?.profileVisibilitySettings?.achievements ?? "PRIVATE",
             progress: user?.profileVisibilitySettings?.progress ?? "PRIVATE",
@@ -82,7 +88,10 @@ export function ProfileUpdateFormPage(){
             username: values.username,
             displayName: values.displayName ?? "",
             email: values.email,
-            bio: values.bio ?? ""
+            bio: values.bio ?? "",
+            level: values.level,
+            status: values.status,
+            lastSeen: values.lastSeen
         }
 
         updateUser(userToUpdate)
