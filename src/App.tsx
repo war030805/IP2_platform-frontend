@@ -19,6 +19,7 @@ import {AuthProvider} from "@/context/AuthProvider.tsx";
 import {LobbyPage} from "@/pages/lobby/LobbyPage.tsx";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import createUserActivity from "@/model/userActivity.ts";
+import {LobbyAcceptLobbyInviteRedirectPage} from "@/pages/lobby/LobbyAcceptLobbyInviteRedirectPage.tsx";
 
 
 function AppContent() {
@@ -68,6 +69,7 @@ function AppContent() {
                             <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />
+                            <Route path="/lobby/invite/:lobbyId" element={<LobbyAcceptLobbyInviteRedirectPage/>} />
                             <Route path="/" element={<Navigate to={"/store"}/>}/>
                         </Routes>
                     </main>

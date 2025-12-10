@@ -29,3 +29,12 @@ export async function getLobbyById(lobbyId: string) {
     })
     return lobby
 }
+
+
+export async function sendLobbyInvite(lobbyId: string, invitedId: string) {
+    const {data: lobby} = await axios.post<Lobby>(`/api/lobby/${lobbyId}/join`, {}, {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
+}
