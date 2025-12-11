@@ -37,7 +37,7 @@ function AppContent() {
     useEffect(() => {
         if (!isLoading && isAuthenticated && userId && !user) {
             const newUser: User = {
-                lastSeen: "0001-01-01 00:00:00.000000", level: 1, status: "OFFLINE",
+                lastSeen: new Date().toISOString(), level: 1, status: "OFFLINE",
                 id: {id: userId},
                 username: username ?? "",
                 displayName: "",
