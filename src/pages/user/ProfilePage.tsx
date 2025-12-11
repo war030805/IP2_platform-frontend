@@ -3,23 +3,34 @@ import {AchievementCard} from "@/components/user/AchievementCard.tsx";
 import { ProfileHeader } from "@/components/user/ProfileHeader.tsx";
 import {useParams} from "react-router";
 import {useUser} from "@/hooks/user/useUser.ts";
-import keycloak from "@/auth/keycloak.ts";
 import {PrivateNotice} from "@/components/user/PrivateNotice.tsx";
-
+import {useIsFriendship} from "@/hooks/friends/useFriends.ts";
+import {canViewSection} from "@/model/user.ts";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 export function ProfilePage(){
-
     const { id } = useParams<{ id: string }>();
     const safeId = id ?? "";
-    const { user } = useUser(safeId);
-    const isOwnProfile = id === keycloak.tokenParsed?.sub;
-    const canViewSection = isOwnProfile && isOwnProfile;
-    if (!id || !user) return <p>Loading...</p>;
+
+    const { user, isLoading: userLoading } = useUser(safeId);
+    const {userId} = useAuth()
+
+    const isOwnProfile = safeId === userId;
+
+    const { isFriend = false, isLoading: friendLoading } = useIsFriendship(safeId);
+
+    if (!id || userLoading || friendLoading || !user) return <p>Loading...</p>;
+
+    const canViewAchievements = canViewSection(
+        isOwnProfile,
+        isFriend,
+        user?.profileVisibilitySettings?.achievements
+    );
 
     return (
         <div className="flex flex-col w-[100%]">
             <ProfileHeader userId={id}/>
-            {canViewSection && (
+            {canViewAchievements && (
                 <>
                     <div className="mt-8 flex gap-3 font-bold">
                         <Trophy className="text-yellow-500" />
@@ -36,7 +47,7 @@ export function ProfilePage(){
                     </div>
                 </>
             )}
-            {!canViewSection && (
+            {!canViewAchievements  && (
                 <PrivateNotice text="This user's achievements are private" />
             )}
         </div>

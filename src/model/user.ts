@@ -21,12 +21,16 @@ export interface UserId {
     id: string
 }
 
-export type ProfileVisibility = "PRIVATE" | "PUBLIC";
+export type ProfileVisibility = "PRIVATE" | "FRIENDS_ONLY" | "PUBLIC";
 
 export function canViewSection(
     isOwnProfile: boolean,
-    visibility?: "PRIVATE" | "FRIENDS" | "PUBLIC"
+    isFriend: boolean,
+    visibility?: "PRIVATE" | "FRIENDS_ONLY" | "PUBLIC"
 ) {
     if (isOwnProfile) return true;
-    return visibility === "PUBLIC";
+
+    if (visibility === "PUBLIC") return true;
+
+    return visibility === "FRIENDS_ONLY" && isFriend;
 }

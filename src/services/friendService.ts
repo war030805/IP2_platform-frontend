@@ -59,3 +59,12 @@ export async function acceptFriendRequest(friendRequestId: FriendRequestId) {
     );
     return friendship;
 }
+
+export async function getFriendshipById(id: string){
+    const {data: isFriend} = await axios.get(`/api/friendship/isFriend/${id}`, {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
+    return isFriend;
+}
