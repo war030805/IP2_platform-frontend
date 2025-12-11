@@ -54,7 +54,7 @@ export function ProfileHeader({userId: profileOwnerId}: { userId: string }) {
             <div className="flex flex-col w-[100%]">
                 <div className="flex items-center justify-between">
                     <div className="font-bold">{user?.username} <span
-                        className="text-gray-800">- {user?.displayName.toLowerCase()}</span></div>
+                        className="text-gray-800">- {user?.displayName}</span></div>
                     {isOwnProfile && (
                         <Button
                             className="font-bold bg-transparent border-1 border-white hover:bg-transparent hover:scale-102 cursor-pointer"
