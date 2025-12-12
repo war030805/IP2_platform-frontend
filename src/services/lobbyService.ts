@@ -53,8 +53,8 @@ export async function getLobbyInvitesInLast10Seconds() {
     return lobbyInvites
 }
 
-export async function setInviteSeen() {
-    await axios.put<LobbyInvite[]>(`/api/lobby-invite/last10`,
+export async function setInviteSeen(inviteId: string) {
+    await axios.put<LobbyInvite[]>(`/api/lobby-invite/${inviteId}`,
         {},
         {
             headers: {
