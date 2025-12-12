@@ -42,3 +42,23 @@ export async function sendLobbyInvite(data: LobbyInviteSend) {
         })
     return lobbyInvite
 }
+
+export async function getLobbyInvitesInLast10Seconds() {
+    const {data: lobbyInvites} = await axios.get<LobbyInvite[]>(`/api/lobby-invite/last10`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+    return lobbyInvites
+}
+
+export async function setInviteSeen() {
+    await axios.put<LobbyInvite[]>(`/api/lobby-invite/last10`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+}
