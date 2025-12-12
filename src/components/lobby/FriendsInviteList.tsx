@@ -1,6 +1,7 @@
 import {Loader} from "lucide-react";
 import {useFriends} from "@/hooks/friends/useFriends.ts";
 import {useLobbyInvite} from "@/hooks/lobby/useLobbyInvite.ts";
+import {FriendInviteCard} from "@/components/lobby/FriendInviteCardProps.tsx";
 // ⬇️ pas dit pad aan naar waar jouw hook staat
 
 
@@ -10,9 +11,8 @@ interface FriendsInviteListProps {
 }
 
 export function FriendsInviteList({lobbyId, lobbyMemberIds}: FriendsInviteListProps) {
-    const {friends, isLoading, isError} = useFriends(); // verwacht: friends: {id, displayName}[]
+    const {friends, isLoading, isError} = useFriends();
     const {invite, isPending, isError: isErrorInvite} = useLobbyInvite();
-    // bv. invite({ lobbyId, friendId })
 
     if (isLoading) {
         return (
@@ -44,7 +44,10 @@ export function FriendsInviteList({lobbyId, lobbyMemberIds}: FriendsInviteListPr
     }
 
     const handleInvite = (friendId: string) => {
-        invite({ lobbyId, friendId }); // ⬅️ pas dit aan aan jouw API shape
+        invite({
+            lobbyId: lobbyId,
+            invitedId: friendId
+        });
     };
 
     return (
@@ -58,22 +61,22 @@ export function FriendsInviteList({lobbyId, lobbyMemberIds}: FriendsInviteListPr
                 </div>
             </div>
 
-            {/*<div className="grid grid-cols-3 gap-4">*/}
-            {/*    {friends.map((friend: {id: string; displayName: string}) => {*/}
-            {/*        const alreadyInLobby = lobbyMemberIds.includes(friend.id);*/}
+            <div className="grid grid-cols-3 gap-4">
+                {friends.map((friend) => {
+                    const alreadyInLobby = lobbyMemberIds.includes(friend.id.id);
 
-            {/*        return (*/}
-            {/*            <FriendInviteCard*/}
-            {/*                key={friend.id}*/}
-            {/*                friendId={friend.id}*/}
-            {/*                displayName={friend.displayName}*/}
-            {/*                disabled={alreadyInLobby || isPending}*/}
-            {/*                alreadyInLobby={alreadyInLobby}*/}
-            {/*                onInvite={handleInvite}*/}
-            {/*            />*/}
-            {/*        );*/}
-            {/*    })}*/}
-            {/*</div>*/}
+                    return (
+                        <FriendInviteCard
+                            key={friend.id.id}
+                            friendId={friend.id.id}
+                            displayName={friend.name}
+                            disabled={alreadyInLobby || isPending}
+                            alreadyInLobby={alreadyInLobby}
+                            onInvite={handleInvite}
+                        />
+                    );
+                })}
+            </div>
 
             {isErrorInvite && (
                 <p className="mt-2 text-xs text-red-400">

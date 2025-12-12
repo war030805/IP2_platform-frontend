@@ -1,20 +1,14 @@
-import {useMutation, useQueryClient} from "@tanstack/react-query";
-import {useNavigate} from "react-router";
-import {joinLobby} from "@/services/lobbyService.ts";
+import {useMutation} from "@tanstack/react-query";
+import {sendLobbyInvite} from "@/services/lobbyService.ts";
+import type {LobbyInviteSend} from "@/model/lobbyInviteSend.ts";
 
 export function useLobbyInvite() {
-    const queryClient = useQueryClient()
-
-    const navigate = useNavigate();
-
-    const {mutate: join, isPending, isError, error} = useMutation({
-        mutationFn: (lobbyId: string) => joinLobby(lobbyId),
-        onSuccess: () => {
-        },
+    const {mutate: sendInvite, isPending, isError, error} = useMutation({
+        mutationFn: (data: LobbyInviteSend) => sendLobbyInvite(data),
     });
 
     return {
-        join,
+        invite: sendInvite,
         isPending,
         isError,
         error,

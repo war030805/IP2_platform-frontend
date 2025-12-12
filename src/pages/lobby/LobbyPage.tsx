@@ -7,6 +7,7 @@ import keycloak from "@/auth/keycloak.ts";
 import {useStartGame} from "@/hooks/game/useStartGame.ts";
 import {useGame} from "@/hooks/game/useGame.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
+import {FriendsInviteList} from "@/components/lobby/FriendsInviteList.tsx";
 
 export function LobbyPage() {
     const {lobbyId} = useParams();
@@ -142,6 +143,10 @@ export function LobbyPage() {
                     )}
                 </div>
             </div>
+            <FriendsInviteList
+                lobbyId={lobby.id}
+                lobbyMemberIds={[lobby.hostId, ...lobby.members]}
+            />
         </div>
     );
 }
