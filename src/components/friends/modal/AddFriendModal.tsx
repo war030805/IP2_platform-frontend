@@ -25,12 +25,11 @@ export function AddFriendModal({open, onClose}: { open: boolean; onClose: () => 
 
     const filteredUsers = users
             ?.filter(u => u.id.id !== currentUserId)
-            ?.filter(u =>
-                !friends.some(f => f.id.id === u.id.id)
-            )
+            ?.filter(u => !friends.some(f => f.id.id === u.id.id))
             ?.filter(u =>
                 u.displayName.toLowerCase().includes(search.toLowerCase())
             )
+            ?.slice(0, 10)
         ?? [];
 
     const handleSendRequest = (userId: string) => {
