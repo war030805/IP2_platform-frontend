@@ -44,7 +44,6 @@ export function useLobbyGetLobby(lobbyId: string) {
         queryKey:["lobby", lobbyId],
         queryFn: () => getLobbyById(lobbyId),
         refetchInterval: (lobby) => {
-            // als we nog niet spelen, blijven poll’en
             if (!lobby) return 1000;
             return lobby.state.data?.lobbyStatus === "PLAYING" ? false : 1000;
         },
