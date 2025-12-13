@@ -21,7 +21,7 @@ export function useGetLobbyInvitesInLast10Seconds() {
     const {isLoading, isError, data: lobbyInvites} = useQuery<LobbyInvite[]>({
         queryKey:["lobbyInvites"],
         queryFn: () => getLobbyInvitesInLast10Seconds(),
-        refetchInterval: 1000
+        refetchInterval: 2000,
     });
 
     return {

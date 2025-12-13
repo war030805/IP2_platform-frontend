@@ -20,6 +20,7 @@ import {LobbyPage} from "@/pages/lobby/LobbyPage.tsx";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import createUserActivity from "@/model/userActivity.ts";
 import {LobbyAcceptLobbyInviteRedirectPage} from "@/pages/lobby/LobbyAcceptLobbyInviteRedirectPage.tsx";
+import {LobbyInvites} from "@/components/invites/LobbyInvites.tsx";
 
 
 function AppContent() {
@@ -59,6 +60,7 @@ function AppContent() {
                 <SidebarProvider>
                     <AppSideBar/>
                     <main className="p-9 w-[100%]">
+                        <LobbyInvites/>
                         <Routes>
                             <Route path="/store" element={<StorePage/>}></Route>
                             <Route path="/library" element={<LibraryPage/>}></Route>

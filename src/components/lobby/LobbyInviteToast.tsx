@@ -32,7 +32,6 @@ export function LobbyInviteToast({
 
     const {join: joinLobby, isError: isErrorJoinLobby, isPending } = useJoinLobby()
 
-
     const handleClick = () => {
         joinLobby(lobbyId);
         onClose(id);

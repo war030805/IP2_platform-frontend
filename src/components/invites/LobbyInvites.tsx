@@ -10,7 +10,6 @@ export function LobbyInvites() {
 
     if (isLoading) return <div>loading...</div>;
 
-
     return (
         <>
             {lobbyInvites?.map((invite, index) => (
