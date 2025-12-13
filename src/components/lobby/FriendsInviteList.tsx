@@ -2,7 +2,6 @@ import {Loader} from "lucide-react";
 import {useFriends} from "@/hooks/friends/useFriends.ts";
 import {useLobbyInvite} from "@/hooks/lobby/useLobbyInvite.ts";
 import {FriendInviteCard} from "@/components/lobby/FriendInviteCardProps.tsx";
-// ⬇️ pas dit pad aan naar waar jouw hook staat
 
 
 interface FriendsInviteListProps {

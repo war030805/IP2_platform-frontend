@@ -12,7 +12,7 @@ interface LobbyInviteToastProps {
     offset?: number;
 }
 
-export function LobbyInviteToast({
+export function  LobbyInviteToast({
                                      id,
                                      inviterName,
                                      gameName,
