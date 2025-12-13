@@ -3,13 +3,14 @@ import type {ReactElement} from "react";
 import {useNavigate} from "react-router";
 
 
-interface SidebarItemProps{
-    icon: ReactElement
-    title: string
-    navigateTo: string
+interface SidebarItemProps {
+    icon: ReactElement,
+    title: string,
+    navigateTo: string,
+    badge?: string | number | null
 }
 
-export function SidebarItem({icon, title, navigateTo} : SidebarItemProps){
+export function SidebarItem({icon, title, navigateTo, badge}: SidebarItemProps) {
     const navigate = useNavigate();
 
     return (
@@ -22,6 +23,11 @@ export function SidebarItem({icon, title, navigateTo} : SidebarItemProps){
                 >
                     {icon}
                     <span className="font-bold">{title}</span>
+                    {badge && (
+                        <span className="ml-auto rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
+                            {badge}
+                        </span>
+                    )}
                 </button>
             </SidebarMenuButton>
         </SidebarMenuItem>
