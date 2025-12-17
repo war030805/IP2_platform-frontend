@@ -11,7 +11,7 @@ export interface ChatMessageProps {
 
 export function ChatMessages({friend}: ChatMessageProps) {
     const {friendShipId} = friend
-    const {messages, isError: isErrorUseChat, isLoading:isLoadingUseChat}= useChat(friendShipId)
+    const {messages, isError: isErrorUseChat, isLoading:isLoadingUseChat}= useChat(friendShipId.id)
     const {sendMessage, isError: isErrorUseSendMessageToChat} = useSendMessageToChat()
 
 
@@ -33,15 +33,14 @@ export function ChatMessages({friend}: ChatMessageProps) {
                 />
             </ConversationHeader>
             <MessageList>
-                {messages?.map((message) => (
-                    <ChatMessagePart key={message.messageId} message={message} />
-                ))}
+                <ChatMessageList messages={messages?? []}/>
             </MessageList>
+
             <MessageInput
                 placeholder="Type message here"
                 onSend={(textContent) => {
                     sendMessage({
-                        friendshipId: friendShipId,
+                        friendshipId: friendShipId.id,
                         messageText: textContent
                     })
                 }}
@@ -50,10 +49,42 @@ export function ChatMessages({friend}: ChatMessageProps) {
     )
 }
 
+function ChatMessageList({ messages }: { messages: ChatMessage[]}) {
+    console.log("ChatMessageList render, count:", messages.length);
+    return (
+        <>
+            {messages.map((message, idx) => {
+                const prev = idx > 0 ? messages[idx - 1] : undefined;
 
-function ChatMessagePart({message}: {message: ChatMessage}) {
-    const ownId= keycloak.tokenParsed?.sub
-    const direction= message.sender=== ownId ? "outgoing" : "incoming"
+                const prevTime = prev
+                    ? new Date(prev.sendTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                    : "";
+
+                const prevUser = prev?.sender ?? "";
+
+                return (
+                    <ChatMessagePart
+                        key={message.messageId}
+                        message={message}
+                        lastTime={prevTime}
+                        lastUser={prevUser}
+                    />
+                );
+            })}
+        </>
+    );
+}
+
+interface ChatMessagePartProps {
+    message: ChatMessage,
+    lastTime: string,
+    lastUser: string
+}
+function ChatMessagePart({message, lastTime, lastUser}: ChatMessagePartProps) {
+    const ownId= keycloak.tokenParsed?.sub;
+
+    const ownMessage= message.sender=== ownId;
+    const direction=  ownMessage ? "outgoing" : "incoming"
 
     const {isError, isLoading, user} = useUser(message.sender);
 
@@ -67,6 +98,18 @@ function ChatMessagePart({message}: {message: ChatMessage}) {
     }
 
 
+
+    const sentTime = new Date(message.sendTime).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+
+    const messageHeader= (lastUser== message.sender && lastTime== sentTime)? <></> :
+        <Message.Header
+            sentTime={sentTime}
+        />
+
+
     return (
         <Message
             model={{
@@ -76,6 +119,10 @@ function ChatMessagePart({message}: {message: ChatMessage}) {
                 sender: user?.displayName,
                 sentTime: message.sendTime.toString(),
             }}
-        />
+        >
+            {messageHeader}
+        </Message>
     )
 }
+
+

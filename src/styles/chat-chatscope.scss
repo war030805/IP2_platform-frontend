@@ -129,13 +129,15 @@
     flex: 0 0 auto !important;
   }
 
-  .cs-message-input {
-    flex: 0 0 auto !important;
+  .cs-message-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
   }
 
 
-  .cs-message-list {
-    flex: 1 1 auto !important;
+  .cs-message-list__scroll-wrapper {
+    height: 100% !important;
     min-height: 0 !important;
     overflow-y: auto !important;
   }
