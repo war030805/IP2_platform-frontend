@@ -50,7 +50,6 @@ export function ChatMessages({friend}: ChatMessageProps) {
 }
 
 function ChatMessageList({ messages }: { messages: ChatMessage[]}) {
-    console.log("ChatMessageList render, count:", messages.length);
     return (
         <>
             {messages.map((message, idx) => {
