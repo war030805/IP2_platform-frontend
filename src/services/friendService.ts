@@ -11,7 +11,7 @@ export async function getFriendshipsFromUser(){
 }
 
 export async function stopFriendship(friendshipId: FriendshipId) {
-    await axios.delete(`/api/friendship/stopFriendship/${friendshipId}`, {
+    await axios.delete(`/api/friendship/stopFriendship/${friendshipId.id}`, {
         headers: {
             Authorization: `Bearer ${keycloak.token}`,
         },
