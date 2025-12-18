@@ -2,7 +2,7 @@ import {ChevronLeft, ChevronRight, MessageCircle} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import {useState} from "react";
 import {ChatLobbyMessages} from "@/components/chat/lobby/ChatLobbyMessages.tsx";
-import type Lobby from "@/model/lobby.ts";
+import type {Lobby} from "@/model/lobby.ts";
 
 
 interface LobbyChatPanelProps {
