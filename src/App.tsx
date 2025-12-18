@@ -21,7 +21,7 @@ import {useAuth} from "@/hooks/auth/useAuth.ts";
 import createUserActivity from "@/model/userActivity.ts";
 import {LobbyAcceptLobbyInviteRedirectPage} from "@/pages/lobby/LobbyAcceptLobbyInviteRedirectPage.tsx";
 import {LobbyInvites} from "@/components/invites/LobbyInvites.tsx";
-import {ChatListMessages} from "@/components/chat/ChatListMessages.tsx";
+import {ChatFriendListMessages} from "@/components/chat/friends/ChatFriendListMessages.tsx";
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import "@/styles/chat-chatscope.scss"
 
@@ -71,7 +71,7 @@ function AppContent() {
                             <Route path="/profile/:id" element={<ProfilePage />} />
                             <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
                             <Route path="/friends" element={<FriendsPage/>}></Route>
-                            <Route path="/chat" element={<ChatListMessages/>}></Route>
+                            <Route path="/chat" element={<ChatFriendListMessages/>}></Route>
                             <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />

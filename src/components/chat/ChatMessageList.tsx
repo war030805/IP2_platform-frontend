@@ -1,55 +1,13 @@
-import {useChat, useSendMessageToChat} from "@/hooks/chat/useChat.ts";
-import {ChatContainer, ConversationHeader, Message, MessageInput, MessageList} from "@chatscope/chat-ui-kit-react";
+import type {ChatMessage} from "@/model/chatMessage.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
-import type {ChatMessage} from "@/model/chatMessage.ts";
-import {type Friend} from "@/model/friend.ts";
+import { Message } from "@chatscope/chat-ui-kit-react";
 
-export interface ChatMessageProps {
-    friend: Friend;
+interface ChatMessageListProps{
+    messages: ChatMessage[]
 }
 
-export function ChatMessages({friend}: ChatMessageProps) {
-    const {friendShipId} = friend
-    const {messages, isError: isErrorUseChat, isLoading:isLoadingUseChat}= useChat(friendShipId.id)
-    const {sendMessage, isError: isErrorUseSendMessageToChat} = useSendMessageToChat()
-
-
-    if (isErrorUseChat  || isErrorUseSendMessageToChat) {
-        return <div>error</div>
-    }
-
-    if (isLoadingUseChat) {
-        return <div>loading...</div>
-    }
-
-
-
-    return (
-        <ChatContainer>
-            <ConversationHeader>
-                <ConversationHeader.Content
-                    userName={friend.name}
-                />
-            </ConversationHeader>
-            <MessageList>
-                <ChatMessageList messages={messages?? []}/>
-            </MessageList>
-
-            <MessageInput
-                placeholder="Type message here"
-                onSend={(textContent) => {
-                    sendMessage({
-                        friendshipId: friendShipId.id,
-                        messageText: textContent
-                    })
-                }}
-            />
-        </ChatContainer>
-    )
-}
-
-function ChatMessageList({ messages }: { messages: ChatMessage[]}) {
+export function ChatMessageList({ messages }: ChatMessageListProps) {
     return (
         <>
             {messages.map((message, idx) => {
@@ -123,5 +81,3 @@ function ChatMessagePart({message, lastTime, lastUser}: ChatMessagePartProps) {
         </Message>
     )
 }
-
-

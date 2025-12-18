@@ -1,9 +1,9 @@
-import {useFriends} from "@/hooks/friends/useFriends";
+import {useFriends} from "@/hooks/friends/useFriends.ts";
 import {useEffect, useState} from "react";
 import {Conversation, ConversationList, MainContainer, Sidebar} from "@chatscope/chat-ui-kit-react";
-import {ChatMessages} from "@/components/chat/ChatMessages";
+import {ChatFriendMessages} from "@/components/chat/friends/ChatFriendMessages.tsx";
 
-export function ChatListMessages() {
+export function ChatFriendListMessages() {
     const { friends = [], isLoading, isError } = useFriends();
 
     const [friendshipId, setFriendshipId] = useState<string>("");
@@ -38,7 +38,7 @@ export function ChatListMessages() {
                 </Sidebar>
 
                 {selectedFriend ? (
-                    <ChatMessages friend={selectedFriend} />
+                    <ChatFriendMessages friend={selectedFriend} />
                 ) : (
                     <div style={{ padding: 16 }}>Select a friend to start chatting</div>
                 )}
