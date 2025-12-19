@@ -1,5 +1,5 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {type CreateLobby, type Lobby} from "@/model/lobby.ts";
+import {type Lobby} from "@/model/lobby.ts";
 import {createLobby, getAllLobbiesByGameId, getLobbyById, joinLobby} from "@/services/lobbyService.ts";
 import {useNavigate} from "react-router";
 
@@ -60,7 +60,7 @@ export function useLobbyGetLobby(lobbyId: string) {
 export function useMakeLobby() {
     const navigate = useNavigate();
     const {mutate: createLobbyMutate, isPending, isError, error} = useMutation({
-        mutationFn: (createLobbyDto: CreateLobby) => createLobby(createLobbyDto),
+        mutationFn: (gameId: string) => createLobby(gameId),
         onSuccess: (data) => {
             navigate(`/lobby/${data.data.id}`)
         },

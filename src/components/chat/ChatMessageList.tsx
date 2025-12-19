@@ -1,13 +1,14 @@
-import type {ChatMessage} from "@/model/chatMessage.ts";
+import type {ChatMessage, ChatType} from "@/model/chatMessage.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
-import { Message } from "@chatscope/chat-ui-kit-react";
+import {Message} from "@chatscope/chat-ui-kit-react";
 
 interface ChatMessageListProps{
     messages: ChatMessage[]
+    chatType:ChatType
 }
 
-export function ChatMessageList({ messages }: ChatMessageListProps) {
+export function ChatMessageList({ messages, chatType }: ChatMessageListProps) {
     return (
         <>
             {messages.map((message, idx) => {
@@ -25,6 +26,7 @@ export function ChatMessageList({ messages }: ChatMessageListProps) {
                         message={message}
                         lastTime={prevTime}
                         lastUser={prevUser}
+                        chatType={chatType}
                     />
                 );
             })}
@@ -35,9 +37,10 @@ export function ChatMessageList({ messages }: ChatMessageListProps) {
 interface ChatMessagePartProps {
     message: ChatMessage,
     lastTime: string,
-    lastUser: string
+    lastUser: string,
+    chatType:ChatType
 }
-function ChatMessagePart({message, lastTime, lastUser}: ChatMessagePartProps) {
+function ChatMessagePart({message, lastTime, lastUser, chatType}: ChatMessagePartProps) {
     const ownId= keycloak.tokenParsed?.sub;
 
     const ownMessage= message.sender=== ownId;
@@ -55,16 +58,23 @@ function ChatMessagePart({message, lastTime, lastUser}: ChatMessagePartProps) {
     }
 
 
-
     const sentTime = new Date(message.sendTime).toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
     });
 
-    const messageHeader= (lastUser== message.sender && lastTime== sentTime)? <></> :
-        <Message.Header
-            sentTime={sentTime}
-        />
+    let messageHeader= <></>;
+
+    if (!(lastUser== message.sender && lastTime== sentTime)) {
+        switch (chatType) {
+            case "FRIENDS": messageHeader=<Message.Header sentTime={sentTime} />; break;
+            case "LOBBY": messageHeader=<Message.Header sentTime={sentTime} sender={user?.displayName}/>; break;
+        }
+    }
+
+
+
+
 
 
     return (

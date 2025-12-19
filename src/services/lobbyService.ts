@@ -2,7 +2,7 @@ import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
 import type {LobbyInvite} from "@/model/lobbyInvite.ts";
 import type {LobbyInviteSend} from "@/model/lobbyInviteSend.ts";
-import type {CreateLobby, Lobby} from "@/model/lobby.ts";
+import type {Lobby} from "@/model/lobby.ts";
 
 export async function getAllLobbiesByGameId(gameId: string | null) {
     const {data: lobbies} = await axios.get<Lobby[]>(`/api/lobby/${gameId}/game`, {
@@ -64,9 +64,9 @@ export async function setInviteSeen(inviteId: string) {
 }
 
 
-export async function createLobby(createLobby: CreateLobby) {
-    return await axios.post<Lobby>(`/api/lobby`,
-        {createLobby},
+export async function createLobby(gameId: string) {
+    return await axios.post<Lobby>(`/api/lobby/${gameId}/game`,
+        {},
         {
             headers: {
                 Authorization: `Bearer ${keycloak.token}`

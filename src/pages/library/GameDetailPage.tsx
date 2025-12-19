@@ -6,7 +6,6 @@ import {UserAchievementList} from "@/components/achievement/UserAchievementList.
 import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
 import {LobbyList} from "@/components/lobby/LobbyList.tsx";
 import {useLobbyByGameId, useMakeLobby} from "@/hooks/lobby/useLobby.ts";
-import keycloak from "@/auth/keycloak.ts";
 
 
 export function GameDetailPage(){
@@ -38,10 +37,7 @@ export function GameDetailPage(){
     }
 
     function createOnCreateLobby() {
-        createLobbyMutate({
-            gameId: gameId?? "",
-            hostId: keycloak.tokenParsed?.sub ?? ""
-        })
+        createLobbyMutate(gameId?? "");
     }
 
     return(
