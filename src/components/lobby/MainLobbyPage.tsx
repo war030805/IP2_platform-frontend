@@ -1,10 +1,10 @@
 import {Clock, Loader, Play, Users} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import type {Game} from "@/model/game.ts";
-import type Lobby from "@/model/lobby.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {FriendsInviteList} from "@/components/lobby/FriendsInviteList.tsx";
 import {useUser} from "@/hooks/user/useUser.ts";
+import type {Lobby} from "@/model/lobby.ts";
 
 interface MainLobbyPageProps {
     lobby: Lobby

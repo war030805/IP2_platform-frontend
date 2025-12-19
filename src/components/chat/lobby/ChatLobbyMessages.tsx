@@ -2,7 +2,7 @@ import {useLobbyChat, useSendMessageToChat} from "@/hooks/chat/useFriendChat.ts"
 import {ChatContainer, MainContainer, MessageInput, MessageList} from "@chatscope/chat-ui-kit-react";
 import {LobbyChatType} from "@/model/chatMessage.ts";
 import {ChatMessageList} from "@/components/chat/ChatMessageList.tsx";
-import type Lobby from "@/model/lobby.ts";
+import type {Lobby} from "@/model/lobby.ts";
 
 export interface ChatLobbyMessagesProps {
     lobby: Lobby
@@ -30,7 +30,7 @@ export function ChatLobbyMessages({lobby}: ChatLobbyMessagesProps) {
             <MainContainer style={{ height: "100%" }}>
                 <ChatContainer>
                     <MessageList>
-                        <ChatMessageList messages={messages?? []}/>
+                        <ChatMessageList messages={messages?? []} chatType={LobbyChatType}/>
                     </MessageList>
 
                     <MessageInput

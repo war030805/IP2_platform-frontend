@@ -32,7 +32,7 @@ export function ChatFriendMessages({friend}: ChatFriendMessageProps) {
                 />
             </ConversationHeader>
             <MessageList>
-                <ChatMessageList messages={messages?? []}/>
+                <ChatMessageList messages={messages?? []} chatType={FriendsChatType}/>
             </MessageList>
 
             <MessageInput

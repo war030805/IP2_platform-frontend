@@ -1,5 +1,6 @@
-import type Lobby from "@/model/lobby.ts";
+
 import {LobbyCard} from "@/components/lobby/LobbyCard.tsx";
+import type {Lobby} from "@/model/lobby.ts";
 
 export interface LobbyListProps {
     lobbies: Lobby[] | undefined;
