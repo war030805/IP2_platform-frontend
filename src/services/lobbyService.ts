@@ -73,3 +73,14 @@ export async function createLobby(gameId: string) {
             }
         })
 }
+
+
+export async function leaveLobby(lobbyId: string) {
+    return await axios.post<Lobby>(`/api/lobby/${lobbyId}/leave`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+}

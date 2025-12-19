@@ -1,5 +1,5 @@
 import {useParams} from "react-router";
-import {useLobbyGetLobby} from "@/hooks/lobby/useLobby.ts";
+import {useLeaveLobby, useLobbyGetLobby} from "@/hooks/lobby/useLobby.ts";
 import {Loader} from "lucide-react";
 import {useEffect, useRef} from "react";
 import {useStartGame} from "@/hooks/game/useStartGame.ts";
@@ -13,7 +13,9 @@ export function LobbyPage() {
 
     const {isLoading: isLoadingGame, isError: isErrorGame, game} = useGame(lobby?.gameId? lobby.gameId : "");
 
-    const {startGame, isError: isErrorStartGame, isPending}=useStartGame()
+    const {startGame, isError: isErrorStartGame, isPending: isPendingStartGame}=useStartGame()
+
+    const {leaveLobbyMutate, isPending: isPendingLeaveLobby, isError: isErrorLeaveLobby} = useLeaveLobby()
 
     const hasOpenedGameRef = useRef(false);
 
@@ -30,11 +32,11 @@ export function LobbyPage() {
         }
     }, [lobby]);
 
-    if (isLoadingLobby || isLoadingGame) {
+    if (isLoadingLobby || isLoadingGame || isErrorLobby) {
         return <Loader />;
     }
 
-    if (isErrorLobby || isErrorStartGame || isErrorGame) {
+    if (isErrorLobby || isErrorStartGame || isErrorGame || isErrorLeaveLobby) {
         return <div>Error</div>;
     }
 
@@ -51,7 +53,14 @@ export function LobbyPage() {
     return (
         <div className="relative">
             <div className="flex gap-6">
-                <MainLobbyPage lobby={lobby} game={game} startGame={startGame} isPending={isPending}/>
+                <MainLobbyPage
+                    lobby={lobby}
+                    game={game}
+                    startGame={startGame}
+                    isPendingStartGame={isPendingStartGame}
+                    isPendingLeaveLobby={isPendingLeaveLobby}
+                    leaveLobby={leaveLobbyMutate}
+                />
                 <LobbyChatPanel lobby={lobby}/>
             </div>
         </div>

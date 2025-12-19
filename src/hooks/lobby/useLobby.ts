@@ -1,12 +1,13 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {type Lobby} from "@/model/lobby.ts";
-import {createLobby, getAllLobbiesByGameId, getLobbyById, joinLobby} from "@/services/lobbyService.ts";
+import {createLobby, getAllLobbiesByGameId, getLobbyById, joinLobby, leaveLobby} from "@/services/lobbyService.ts";
 import {useNavigate} from "react-router";
 
 export function useLobbyByGameId(gameId: string | null) {
     const {isLoading, isError, data: lobbies} = useQuery<Lobby[]>({
         queryKey:["lobby", gameId],
         queryFn: () => getAllLobbiesByGameId(gameId),
+        refetchInterval: 20000
     });
 
     return {
@@ -68,6 +69,33 @@ export function useMakeLobby() {
 
     return {
         createLobbyMutate,
+        isPending,
+        isError,
+        error,
+    }
+}
+
+
+export function useLeaveLobby() {
+    const queryClient = useQueryClient()
+    const navigate = useNavigate();
+    const {mutate: leaveLobbyMutate, isPending, isError, error} = useMutation({
+        mutationFn: (gameId: string) => leaveLobby(gameId),
+        onSuccess: (data) => {
+            navigate(`/game-detail?id=${data.data.gameId}`)
+
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby", data.data.gameId]}
+            )
+
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby", data.data.id]}
+            )
+        },
+    });
+
+    return {
+        leaveLobbyMutate,
         isPending,
         isError,
         error,
