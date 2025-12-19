@@ -1,9 +1,9 @@
 import Keycloak from "keycloak-js";
 
 const keycloak = new Keycloak({
-    url: import.meta.env.VITE_KC_URL,
-    realm: import.meta.env.VITE_KC_REALM,
-    clientId: import.meta.env.VITE_KC_CLIENT_ID
+    url: 'https://tictactoe.team9.pefki.xyz/*',
+    realm: 'integratie_j3',
+    clientId: 'frontend-client'
 });
 
 async function initKeycloak(){
