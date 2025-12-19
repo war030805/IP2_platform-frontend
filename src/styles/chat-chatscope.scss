@@ -1,0 +1,144 @@
+
+.cs-theme {
+  .cs-main-container,
+  .cs-chat-container,
+  .cs-sidebar,
+  .cs-conversation-list,
+  .cs-message-list,
+  .cs-message-input {
+    background: var(--background) !important;
+    color: var(--foreground) !important;
+    border-color: var(--border) !important;
+  }
+
+  .cs-main-container {
+    height: 100% !important;
+  }
+
+  .cs-sidebar {
+    background: var(--sidebar) !important;
+    color: var(--sidebar-foreground) !important;
+    border-right: 1px solid var(--sidebar-border) !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .cs-conversation {
+    background: transparent !important;
+    color: var(--sidebar-foreground) !important;
+    border-bottom: 1px solid var(--sidebar-border) !important;
+
+    &:hover {
+      background: var(--sidebar-accent) !important;
+    }
+
+    &.cs-conversation--active {
+      background: color-mix(in srgb, var(--sidebar-primary) 18%, transparent) !important;
+      border-left: 3px solid var(--sidebar-primary) !important;
+    }
+  }
+
+  .cs-chat-container {
+    background: var(--background) !important;
+  }
+
+  .cs-message__content {
+    color: var(--card-foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+  }
+
+  .cs-message--incoming {
+    .cs-message__content {
+      background: var(--card) !important;
+    }
+  }
+
+  .cs-message--outgoing {
+    .cs-message__content {
+      background: color-mix(in srgb, var(--primary) 18%, var(--card)) !important;
+      border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+    }
+  }
+
+  .cs-message__sender-name,
+  .cs-message__sent-time {
+    color: var(--muted-foreground) !important;
+  }
+
+  .cs-message-input {
+    border-top: 1px solid var(--border) !important;
+
+    &__content-editor-wrapper {
+      background: var(--input) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius) !important;
+    }
+
+    &__content-editor {
+      color: var(--foreground) !important;
+      background: var(--input) !important;
+    }
+  }
+
+  .cs-button {
+    color: var(--foreground) !important;
+    svg {
+      color: var(--foreground) !important;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, var(--primary) 12%, transparent) !important;
+    }
+  }
+
+  .cs-conversation-header {
+    background: var(--card) !important;
+    color: var(--card-foreground) !important;
+    border-bottom: 1px solid var(--border) !important;
+
+    &__content {
+      color: var(--card-foreground) !important;
+
+      .cs-conversation-header__user-name {
+        color: var(--card-foreground) !important;
+      }
+
+      .cs-conversation-header__info {
+        color: var(--muted-foreground) !important;
+      }
+    }
+  }
+  .cs-conversation-header__content {
+    .cs-conversation-header__user-name {
+      background-color: transparent !important;
+    }
+  }
+
+  .cs-chat-container {
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+  }
+
+
+  .cs-conversation-header {
+    flex: 0 0 auto !important;
+  }
+
+  .cs-message-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+
+
+  .cs-message-list__scroll-wrapper {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+}

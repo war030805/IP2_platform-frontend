@@ -5,7 +5,7 @@ import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {UserAchievementList} from "@/components/achievement/UserAchievementList.tsx";
 import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
 import {LobbyList} from "@/components/lobby/LobbyList.tsx";
-import {useLobbyByGameId} from "@/hooks/lobby/useLobby.ts";
+import {useLobbyByGameId, useMakeLobby} from "@/hooks/lobby/useLobby.ts";
 
 
 export function GameDetailPage(){
@@ -18,19 +18,26 @@ export function GameDetailPage(){
     const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0];
 
 
+
     const {lobbies, isError: isErrorLobby, isLoading: isLoadingLobbies} = useLobbyByGameId(gameId)
 
     const {isError: isErrorAchievements, userAchievements,isLoading} = useUserAchievements(gameId);
 
+    const {createLobbyMutate, isError, isPending} = useMakeLobby()
 
-    if(game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby) {
+
+    if(game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isError) {
         return (
             <div>Error</div>
         )
     }
 
-    if(isLoading || isLoadingLobbies) {
+    if(isLoading || isLoadingLobbies || isPending) {
         return (<div>Loading...</div>)
+    }
+
+    function createOnCreateLobby() {
+        createLobbyMutate(gameId?? "");
     }
 
     return(
@@ -99,7 +106,7 @@ export function GameDetailPage(){
                     <h1 className="text-2xl font-bold">Active Lobbies</h1>
                     <p className="text-gray-500 mt-3">Join or create a lobby to play with other</p>
                 </div>
-                <Button>
+                <Button onClick={createOnCreateLobby}>
                     <Cross/> Create Lobby
                 </Button>
             </div>
