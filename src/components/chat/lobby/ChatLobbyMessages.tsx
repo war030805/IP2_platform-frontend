@@ -30,7 +30,7 @@ export function ChatLobbyMessages({lobby}: ChatLobbyMessagesProps) {
             <MainContainer style={{ height: "100%" }}>
                 <ChatContainer>
                     <MessageList>
-                        <ChatMessageList messages={messages?? []}/>
+                        <ChatMessageList messages={messages?? []} chatType={LobbyChatType}/>
                     </MessageList>
 
                     <MessageInput
