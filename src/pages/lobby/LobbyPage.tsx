@@ -32,7 +32,7 @@ export function LobbyPage() {
         }
     }, [lobby]);
 
-    if (isLoadingLobby || isLoadingGame || isErrorLobby) {
+    if (isLoadingLobby || isLoadingGame) {
         return <Loader />;
     }
 
