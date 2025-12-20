@@ -1,10 +1,10 @@
 import {useParams} from "react-router";
-import {useLeaveLobby, useLobbyGetLobby} from "@/hooks/lobby/useLobby.ts";
+import {useLeaveLobby, useLobbyGetLobby, useSetLobbyPrivacy} from "@/hooks/lobby/useLobby.ts";
 import {Loader} from "lucide-react";
 import {useEffect, useRef} from "react";
 import {useStartGame} from "@/hooks/game/useStartGame.ts";
 import {useGame} from "@/hooks/game/useGame.ts";
-import {MainLobbyPage} from "@/components/lobby/MainLobbyPage.tsx";
+import {MainLobbyPage} from "@/components/lobby/mainLobbypage/MainLobbyPage.tsx";
 import {LobbyChatPanel} from "@/components/lobby/LobbyChatPanel.tsx";
 
 export function LobbyPage() {
@@ -16,6 +16,8 @@ export function LobbyPage() {
     const {startGame, isError: isErrorStartGame, isPending: isPendingStartGame}=useStartGame()
 
     const {leaveLobbyMutate, isPending: isPendingLeaveLobby, isError: isErrorLeaveLobby} = useLeaveLobby()
+
+    const {isPendingSetLobbyPrivacy, isErrorSetLobbyPrivacy, setLobbyPrivacyMutate} = useSetLobbyPrivacy()
 
     const hasOpenedGameRef = useRef(false);
 
@@ -36,7 +38,7 @@ export function LobbyPage() {
         return <Loader />;
     }
 
-    if (isErrorLobby || isErrorStartGame || isErrorGame || isErrorLeaveLobby) {
+    if (isErrorLobby || isErrorStartGame || isErrorGame || isErrorLeaveLobby || isErrorSetLobbyPrivacy) {
         return <div>Error</div>;
     }
 
@@ -49,6 +51,12 @@ export function LobbyPage() {
     }
 
 
+    function onSetLobbyPrivacy(id: string, setPrivate: boolean) {
+        setLobbyPrivacyMutate({
+            id: id,
+            privateLobby: setPrivate
+        })
+    }
 
     return (
         <div className="relative">
@@ -60,6 +68,8 @@ export function LobbyPage() {
                     isPendingStartGame={isPendingStartGame}
                     isPendingLeaveLobby={isPendingLeaveLobby}
                     leaveLobby={leaveLobbyMutate}
+                    setLobbyPrivacy={onSetLobbyPrivacy}
+                    isPendingSetPrivacy={isPendingSetLobbyPrivacy}
                 />
                 <LobbyChatPanel lobby={lobby}/>
             </div>
