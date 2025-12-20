@@ -1,7 +1,7 @@
-import type {ChatMessage, ChatType} from "@/model/chatMessage.ts";
+import {type ChatMessage, type ChatType, sendMessageTimeToHourAndMinutes} from "@/model/chatMessage.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
-import {Message} from "@chatscope/chat-ui-kit-react";
+import {Message, MessageSeparator} from "@chatscope/chat-ui-kit-react";
 
 interface ChatMessageListProps{
     messages: ChatMessage[]
@@ -15,10 +15,17 @@ export function ChatMessageList({ messages, chatType }: ChatMessageListProps) {
                 const prev = idx > 0 ? messages[idx - 1] : undefined;
 
                 const prevTime = prev
-                    ? new Date(prev.sendTime).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                    ? sendMessageTimeToHourAndMinutes(prev)
                     : "";
 
                 const prevUser = prev?.sender ?? "";
+
+                if (message.messageType=="SYSTEM") {
+                    return <MessageSeparator
+                        key={message.messageId}
+                        content={message.messageText}
+                    />
+                }
 
                 return (
                     <ChatMessagePart
@@ -58,10 +65,7 @@ function ChatMessagePart({message, lastTime, lastUser, chatType}: ChatMessagePar
     }
 
 
-    const sentTime = new Date(message.sendTime).toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-    });
+    const sentTime = sendMessageTimeToHourAndMinutes(message)
 
     let messageHeader= <></>;
 
@@ -71,8 +75,6 @@ function ChatMessagePart({message, lastTime, lastUser, chatType}: ChatMessagePar
             case "LOBBY": messageHeader=<Message.Header sentTime={sentTime} sender={user?.displayName}/>; break;
         }
     }
-
-
 
 
 
@@ -91,3 +93,4 @@ function ChatMessagePart({message, lastTime, lastUser, chatType}: ChatMessagePar
         </Message>
     )
 }
+
