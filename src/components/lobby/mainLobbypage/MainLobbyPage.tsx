@@ -4,7 +4,7 @@ import keycloak from "@/auth/keycloak.ts";
 import {FriendsInviteList} from "@/components/lobby/FriendsInviteList.tsx";
 import {useUser} from "@/hooks/user/useUser.ts";
 import type {Lobby} from "@/model/lobby.ts";
-import {GameBanerLobbyPage} from "@/components/lobby/mainLobbypage/GameBanerLobbyPage.tsx";
+import {GameBannerLobbyPage} from "@/components/lobby/mainLobbypage/GameBannerLobbyPage.tsx";
 
 interface MainLobbyPageProps {
     lobby: Lobby
@@ -27,7 +27,7 @@ export function MainLobbyPage({lobby, game, startGame, isPendingStartGame, leave
     return (
         <div className="flex-1 min-w-0">
 
-            <GameBanerLobbyPage
+            <GameBannerLobbyPage
                 lobby={lobby}
                 game={game}
                 startGame={startGame}

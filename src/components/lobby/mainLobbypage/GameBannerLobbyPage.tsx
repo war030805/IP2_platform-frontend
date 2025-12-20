@@ -17,7 +17,7 @@ interface GameBanerLobbyPageProps {
     isPendingSetPrivacy: boolean,
 }
 
-export function GameBanerLobbyPage({
+export function GameBannerLobbyPage({
                                        lobby, game, startGame, isPendingStartGame, leaveLobby, isPendingLeaveLobby,
                                        isHost, canStartGame, hasMinPlayers, setLobbyPrivacy, isPendingSetPrivacy
                                    }: GameBanerLobbyPageProps) {
