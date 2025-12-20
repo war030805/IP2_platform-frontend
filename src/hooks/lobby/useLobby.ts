@@ -1,6 +1,13 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {type Lobby} from "@/model/lobby.ts";
-import {createLobby, getAllLobbiesByGameId, getLobbyById, joinLobby, leaveLobby} from "@/services/lobbyService.ts";
+import {type Lobby, type LobbyPrivacySetter} from "@/model/lobby.ts";
+import {
+    createLobby,
+    getAllLobbiesByGameId,
+    getLobbyById,
+    joinLobby,
+    leaveLobby,
+    setLobbyPrivacy
+} from "@/services/lobbyService.ts";
 import {useNavigate} from "react-router";
 
 export function useLobbyByGameId(gameId: string | null) {
@@ -98,6 +105,31 @@ export function useLeaveLobby() {
         leaveLobbyMutate,
         isPending,
         isError,
+        error,
+    }
+}
+
+
+export function useSetLobbyPrivacy() {
+    const queryClient = useQueryClient()
+    const {mutate: setLobbyPrivacyMutate, isPending: isPendingSetLobbyPrivacy, isError: isErrorSetLobbyPrivacy, error} = useMutation({
+        mutationFn: (lobbyPrivacySetter: LobbyPrivacySetter) => setLobbyPrivacy(lobbyPrivacySetter),
+        onSuccess: (data) => {
+
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby", data.data.gameId]}
+            )
+
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby", data.data.id]}
+            )
+        },
+    });
+
+    return {
+        setLobbyPrivacyMutate,
+        isPendingSetLobbyPrivacy,
+        isErrorSetLobbyPrivacy,
         error,
     }
 }
