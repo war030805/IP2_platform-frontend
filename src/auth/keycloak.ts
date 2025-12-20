@@ -1,9 +1,9 @@
 import Keycloak from "keycloak-js";
 
 const keycloak = new Keycloak({
-    url: import.meta.env.VITE_KC_URL || "http://localhost:8181",
-    realm: import.meta.env.VITE_KC_REALM || 'integratie_j3',
-    clientId: import.meta.env.VITE_KC_CLIENT_ID || 'frontend-client'
+    url: window.APP_CONFIG?.KEYCLOAK_URL || import.meta.env.VITE_KC_URL || "http://localhost:8181",
+    realm: window.APP_CONFIG?.KEYCLOAK_REALM || import.meta.env.VITE_KC_REALM || 'integratie_j3',
+    clientId: window.APP_CONFIG?.KEYCLOAK_CLIENT_ID || import.meta.env.VITE_KC_CLIENT_ID || 'frontend-client'
 });
 
 async function initKeycloak(){
@@ -12,12 +12,10 @@ async function initKeycloak(){
             onLoad: "check-sso",
             checkLoginIframe: false
         });
-
     } catch (error) {
         console.error('Failed to initialize adapter:', error);
     }
 }
 await initKeycloak();
-
 
 export default keycloak;
