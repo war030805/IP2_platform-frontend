@@ -1,4 +1,4 @@
-import {Clock, Loader, Play, Users} from "lucide-react";
+import {Clock, Loader, LogOut, Play, Users} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import type {Game} from "@/model/game.ts";
 import keycloak from "@/auth/keycloak.ts";
@@ -10,10 +10,12 @@ interface MainLobbyPageProps {
     lobby: Lobby
     game: Game,
     startGame: (id: string) => void,
-    isPending: boolean,
+    leaveLobby: (id: string) => void,
+    isPendingStartGame: boolean,
+    isPendingLeaveLobby: boolean,
 }
 
-export function MainLobbyPage({lobby, game, startGame, isPending}: MainLobbyPageProps) {
+export function MainLobbyPage({lobby, game, startGame, isPendingStartGame, leaveLobby, isPendingLeaveLobby}: MainLobbyPageProps) {
 
     const isHost = lobby.hostId === keycloak.tokenParsed?.sub;
     const hasMinPlayers = lobby.members.length+1 >= lobby.minPlayers;
@@ -30,13 +32,24 @@ export function MainLobbyPage({lobby, game, startGame, isPending}: MainLobbyPage
                 <div className="absolute inset-0 bg-[var(--background)]/70" />
                 <div className="absolute inset-0 p-6 flex flex-col justify-between">
                     <div className="flex justify-between items-start">
-                        <div>
-                            <p className="font-bold text-xl">
-                                Lobby for game {game.name}
-                            </p>
-                            <p className="mt-2 text-sm text-gray-400">
-                                Waiting room – invite friends and wait until the host starts the game.
-                            </p>
+                        <div className="flex flex-col gap-3">
+                            <Button
+                                variant="outline"
+                                className="w-fit"
+                                disabled={isPendingStartGame || isPendingLeaveLobby}
+                                onClick={() => leaveLobby(lobby.id)}
+                            >
+                                <LogOut className="mr-2" /> Leave
+                            </Button>
+
+                            <div>
+                                <p className="font-bold text-xl">
+                                    Lobby for game {game.name}
+                                </p>
+                                <p className="mt-2 text-sm text-gray-400">
+                                    Waiting room – invite friends and wait until the host starts the game.
+                                </p>
+                            </div>
                         </div>
 
                         <div className="flex flex-col items-end gap-2 text-sm">
@@ -64,7 +77,7 @@ export function MainLobbyPage({lobby, game, startGame, isPending}: MainLobbyPage
                         {isHost ? (
                             <div className="flex flex-col items-end gap-2">
                                 <Button
-                                    disabled={!canStartGame || isPending}
+                                    disabled={!canStartGame || isPendingStartGame}
                                     className="bg-green-500"
                                     onClick={() => startGame(lobby.id)}
                                 >
