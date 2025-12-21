@@ -1,8 +1,8 @@
-import type Lobby from "@/model/lobby.ts";
 import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
 import type {LobbyInvite} from "@/model/lobbyInvite.ts";
 import type {LobbyInviteSend} from "@/model/lobbyInviteSend.ts";
+import type {Lobby, LobbyPrivacySetter} from "@/model/lobby.ts";
 
 export async function getAllLobbiesByGameId(gameId: string | null) {
     const {data: lobbies} = await axios.get<Lobby[]>(`/api/lobby/${gameId}/game`, {
@@ -55,6 +55,56 @@ export async function getLobbyInvitesInLast10Seconds() {
 
 export async function setInviteSeen(inviteId: string) {
     await axios.put<LobbyInvite[]>(`/api/lobby-invite/${inviteId}`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+}
+
+
+export async function createLobby(gameId: string) {
+    return await axios.post<Lobby>(`/api/lobby/${gameId}/game`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+}
+
+
+export async function leaveLobby(lobbyId: string) {
+    return await axios.post<Lobby>(`/api/lobby/${lobbyId}/leave`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+}
+
+export async function setLobbyPrivacy(lobbyPrivacySetter: LobbyPrivacySetter) {
+    if (lobbyPrivacySetter.privateLobby) {
+        return setLobbyPrivate(lobbyPrivacySetter.id)
+    } else {
+        return setLobbyPublic(lobbyPrivacySetter.id)
+    }
+}
+
+export async function setLobbyPrivate(id: string) {
+    return await axios.post<Lobby>(`/api/lobby/${id}/private`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+}
+
+export async function setLobbyPublic(id: string) {
+    return await axios.post<Lobby>(`/api/lobby/${id}/public`,
         {},
         {
             headers: {

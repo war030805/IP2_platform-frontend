@@ -1,4 +1,4 @@
-export default interface Lobby {
+export interface Lobby {
     id: string;
     gameId: string;
     hostId: string;
@@ -7,4 +7,18 @@ export default interface Lobby {
     minPlayers: number;
     members: string[];
     toGameUrl: string;
+    privateLobby: boolean;
 }
+
+
+export type CreateLobby = Omit<Lobby, 'lobbyStatus' | 'id' | 'maxPlayers' | 'minPlayers' | 'members' | 'toGameUrl'>
+
+
+export type LobbyPrivacySetter= Omit<Lobby,
+    'lobbyStatus' |
+    'maxPlayers' |
+    'minPlayers' |
+    'members' |
+    'toGameUrl' |
+    'gameId' |
+    'hostId' >

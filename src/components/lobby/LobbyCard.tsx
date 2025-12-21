@@ -1,9 +1,10 @@
-import type Lobby from "@/model/lobby.ts";
+
 import {Loader, User, Users} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import {useGame} from "@/hooks/game/useGame.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
 import {useJoinLobby} from "@/hooks/lobby/useLobby.ts";
+import type {Lobby} from "@/model/lobby.ts";
 
 export interface LobbyProps {
     lobby: Lobby
