@@ -13,9 +13,6 @@ export function UserAchievementCard({ definition, progress }: CardProps) {
     const currentProgress = progress?.currentProgress ?? 0;
     const percentage = Math.min((currentProgress / definition.maxProgress) * 100, 100);
 
-    console.log("def", definition);
-    console.log("progress", progress);
-
     return (
         <div className={`p-4 border rounded-lg flex flex-col gap-3 transition-all ${
             isUnlocked ? "bg-slate-800/50 border-yellow-500/50" : "bg-slate-900/20 border-slate-700 opacity-60 grayscale"
@@ -33,7 +30,6 @@ export function UserAchievementCard({ definition, progress }: CardProps) {
                 <span className="text-xs font-mono text-gray-500">{definition.points} pts</span>
             </div>
 
-            {/* Show progress bar if not unlocked and maxProgress > 1 */}
             {!isUnlocked && definition.maxProgress > 1 && (
                 <div className="mt-2">
                     <div className="flex justify-between text-[10px] mb-1 text-gray-400">
