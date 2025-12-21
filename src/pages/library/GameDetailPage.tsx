@@ -3,9 +3,10 @@ import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {UserAchievementList} from "@/components/achievement/UserAchievementList.tsx";
-import {useUserAchievements} from "@/hooks/achievements/useUserAchievements.ts";
+import {useAchievements} from "@/hooks/achievements/useAchievements.ts";
 import {LobbyList} from "@/components/lobby/LobbyList.tsx";
 import {useLobbyByGameId} from "@/hooks/lobby/useLobby.ts";
+import {useUserAchievements} from "@/hooks/user/useUserAchievement.ts";
 
 
 export function GameDetailPage(){
@@ -20,16 +21,19 @@ export function GameDetailPage(){
 
     const {lobbies, isError: isErrorLobby, isLoading: isLoadingLobbies} = useLobbyByGameId(gameId)
 
-    const {isError: isErrorAchievements, userAchievements,isLoading} = useUserAchievements(gameId);
+    const {isError: isErrorAchievements, achievements,isLoading} = useAchievements(gameId);
+    const {isError: isErrorUserAchievements, userAchievements, isLoading: isLoadingUserAchievements} = useUserAchievements(gameId);
+    const displayedUserAchievements = userAchievements ?? [];
 
+    console.log("displayedUserAchievements", displayedUserAchievements);
 
-    if(game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby) {
+    if(game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isErrorUserAchievements || achievements == undefined) {
         return (
             <div>Error</div>
         )
     }
 
-    if(isLoading || isLoadingLobbies) {
+    if(isLoading || isLoadingLobbies || isLoadingUserAchievements) {
         return (<div>Loading...</div>)
     }
 
@@ -105,7 +109,7 @@ export function GameDetailPage(){
             </div>
 
             <LobbyList lobbies={lobbies}/>
-            <UserAchievementList achievements={userAchievements}/>
+            <UserAchievementList achievements={achievements} userAchievement={displayedUserAchievements}/>
         </div>
     )
 }

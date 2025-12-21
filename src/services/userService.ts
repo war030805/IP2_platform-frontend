@@ -1,6 +1,7 @@
 import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
 import type {User, UserStatus,ProfileVisibility} from "@/model/user.ts";
+import type {userAchievement} from "@/model/userAchievement.ts";
 
 export async function getUserById(id: string){
     const {data: user} = await axios.get<User>(`/api/users/${id}`);
@@ -62,4 +63,16 @@ export async function patchProfileVisibility(userId: string, visibility: {
         }
     })
     return updatedUser
+}
+
+export async function getUserAchievements(gameId: string | null) {
+    const {data} = await axios.get<userAchievement[]>(
+        `/api/users/${gameId}/userAchievements`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return data;
 }

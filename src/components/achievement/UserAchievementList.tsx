@@ -1,11 +1,13 @@
 import type {userAchievement} from "@/model/userAchievement.ts";
-import {UserAchievement} from "@/components/achievement/UserAchievement.tsx";
+import type {achievement} from "@/model/achievement.ts";
+import {UserAchievementCard} from "@/components/achievement/UserAchievementCard.tsx";
 
 interface AchievementListProps {
-    achievements: userAchievement[];
+    achievements: achievement[];
+    userAchievement: userAchievement[];
 }
 
-export function UserAchievementList({ achievements }: AchievementListProps) {
+export function UserAchievementList({ achievements, userAchievement }: AchievementListProps) {
     if (!achievements || achievements.length === 0) {
         return (
             <div className="mt-10">
@@ -29,9 +31,15 @@ export function UserAchievementList({ achievements }: AchievementListProps) {
             </div>
 
             <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-                {achievements.map((achievement) => {
+                {achievements.map((def) => {
+                    const progress = userAchievement.find(p => p.id === def.id);
+
                     return (
-                        <UserAchievement achievement={achievement} key={achievement.id}/>
+                        <UserAchievementCard
+                            key={def.id}
+                            definition={def}
+                            progress={progress}
+                        />
                     );
                 })}
             </div>
