@@ -9,7 +9,7 @@ import {useLobbyByGameId, useMakeLobby} from "@/hooks/lobby/useLobby.ts";
 import {useUserAchievements} from "@/hooks/user/useUserAchievement.ts";
 
 
-export function GameDetailPage(){
+export function GameDetailPage() {
     const navigate = useNavigate()
     const [searchParams] = useSearchParams();
     const {ownedGames} = useLibrary();
@@ -19,104 +19,109 @@ export function GameDetailPage(){
     const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0];
 
 
-
     const {lobbies, isError: isErrorLobby, isLoading: isLoadingLobbies} = useLobbyByGameId(gameId)
 
-    const {isError: isErrorAchievements, achievements,isLoading} = useAchievements(gameId);
-    const {isError: isErrorUserAchievements, userAchievements, isLoading: isLoadingUserAchievements} = useUserAchievements(gameId);
+    const {isError: isErrorAchievements, achievements, isLoading} = useAchievements(gameId);
+    const {
+        isError: isErrorUserAchievements,
+        userAchievements,
+        isLoading: isLoadingUserAchievements
+    } = useUserAchievements(gameId);
     const displayedUserAchievements = userAchievements ?? [];
 
     const {createLobbyMutate, isError, isPending} = useMakeLobby()
 
 
-    if(game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isError) {
-    if(game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isErrorUserAchievements || achievements == undefined) {
+    if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isError) {
+        if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isErrorUserAchievements || achievements == undefined) {
+            return (
+                <div>Error</div>
+            )
+        }
+
+        if (isLoading || isLoadingLobbies || isLoadingUserAchievements || isPending) {
+            return (<div>Loading...</div>)
+        }
+
+        function createOnCreateLobby() {
+            createLobbyMutate(gameId ?? "");
+        }
+
         return (
-            <div>Error</div>
+            <div>
+                <div
+                    className="flex gap-1 font-bold text-sm items-center cursor-pointer"
+                    onClick={() => navigate("/library")}
+                >
+                    <ArrowLeft/>
+                    <p>Back to Library</p>
+                </div>
+                <div className="relative mt-7 w-full h-[25em] rounded-md overflow-hidden">
+                    <div className="absolute z-100 bottom-0 p-5 flex gap-3 flex-col">
+                        <p className="font-bold text-md">{game.gameDto.name}</p>
+                        <div className="mt-2 flex items-center gap-2">
+                            <div
+                                className="flex items-center justify-center border-1 border-purple-700 px-1 py-[0.1em] rounded-sm text-xs text-purple-400 font-bold">
+                                Action RPG
+                            </div>
+                            <div className="flex items-bottom gap-1 text-sm">
+                                <Star size={16}/>
+                                <p>{game.gameDto.rating}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <img
+                        className="w-full h-full object-cover"
+                        src={game.gameDto.image}
+                        alt="game banner"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--background)]"></div>
+                </div>
+
+                <div className="mt-10    grid grid-cols-4 gap-5">
+                    <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
+                        <div className="flex gap-4">
+                            <Clock size={16} className="text-blue-400"/>
+                            <p className="text-sm text-gray-400">Hours Played</p>
+                        </div>
+                        <p className="mt-6 text-sm">{game.hoursPlayed}</p>
+                    </div>
+                    <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
+                        <div className="flex gap-4">
+                            <Trophy size={16} className="text-yellow-400"/>
+                            <p className="text-sm text-gray-400">Achievements</p>
+                        </div>
+                        <p className="mt-6 text-sm">12/50</p>
+                    </div>
+                    <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
+                        <div className="flex gap-4">
+                            <Star size={16} className="text-purple-400"/>
+                            <p className="text-sm text-gray-400">Completion</p>
+                        </div>
+                        <p className="mt-6 text-sm">42.5</p>
+                    </div>
+                    <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
+                        <div className="flex gap-4">
+                            <Play size={16} className="text-green-400"/>
+                            <p className="text-sm text-gray-400">Last Played</p>
+                        </div>
+                        <p className="mt-6 text-sm">Today</p>
+                    </div>
+                </div>
+
+                <div className="mt-8 flex items-center justify-between">
+                    <div>
+                        <h1 className="text-2xl font-bold">Active Lobbies</h1>
+                        <p className="text-gray-500 mt-3">Join or create a lobby to play with other</p>
+                    </div>
+                    <Button onClick={createOnCreateLobby}>
+                        <Cross/> Create Lobby
+                    </Button>
+                </div>
+
+                <LobbyList lobbies={lobbies}/>
+                <UserAchievementList achievements={achievements} userAchievement={displayedUserAchievements}/>
+            </div>
         )
     }
-
-    if(isLoading || isLoadingLobbies || isLoadingUserAchievements || isPending) {
-        return (<div>Loading...</div>)
-    }
-
-    function createOnCreateLobby() {
-        createLobbyMutate(gameId?? "");
-    }
-
-    return(
-        <div>
-            <div
-                className="flex gap-1 font-bold text-sm items-center cursor-pointer"
-                onClick={() => navigate("/library") }
-            >
-                <ArrowLeft />
-                <p>Back to Library</p>
-            </div>
-            <div className="relative mt-7 w-full h-[25em] rounded-md overflow-hidden">
-                <div className="absolute z-100 bottom-0 p-5 flex gap-3 flex-col">
-                    <p className="font-bold text-md">{game.gameDto.name}</p>
-                    <div className="mt-2 flex items-center gap-2">
-                        <div className="flex items-center justify-center border-1 border-purple-700 px-1 py-[0.1em] rounded-sm text-xs text-purple-400 font-bold">
-                            Action RPG
-                        </div>
-                        <div className="flex items-bottom gap-1 text-sm">
-                            <Star size={16}/>
-                            <p>{game.gameDto.rating}</p>
-                        </div>
-                    </div>
-                </div>
-                <img
-                    className="w-full h-full object-cover"
-                    src={game.gameDto.image}
-                    alt="game banner"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--background)]"></div>
-            </div>
-
-            <div className="mt-10    grid grid-cols-4 gap-5">
-                <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
-                    <div className="flex gap-4">
-                        <Clock size={16} className="text-blue-400"/>
-                        <p className="text-sm text-gray-400">Hours Played</p>
-                    </div>
-                    <p className="mt-6 text-sm">{game.hoursPlayed}</p>
-                </div>
-                <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
-                    <div className="flex gap-4">
-                        <Trophy size={16} className="text-yellow-400"/>
-                        <p className="text-sm text-gray-400">Achievements</p>
-                    </div>
-                    <p className="mt-6 text-sm">12/50</p>
-                </div>
-                <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
-                    <div className="flex gap-4">
-                        <Star size={16} className="text-purple-400"/>
-                        <p className="text-sm text-gray-400">Completion</p>
-                    </div>
-                    <p className="mt-6 text-sm">42.5</p>
-                </div>
-                <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
-                    <div className="flex gap-4">
-                        <Play size={16} className="text-green-400"/>
-                        <p className="text-sm text-gray-400">Last Played</p>
-                    </div>
-                    <p className="mt-6 text-sm">Today</p>
-                </div>
-            </div>
-
-            <div className="mt-8 flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-bold">Active Lobbies</h1>
-                    <p className="text-gray-500 mt-3">Join or create a lobby to play with other</p>
-                </div>
-                <Button onClick={createOnCreateLobby}>
-                    <Cross/> Create Lobby
-                </Button>
-            </div>
-
-            <LobbyList lobbies={lobbies}/>
-            <UserAchievementList achievements={achievements} userAchievement={displayedUserAchievements}/>
-        </div>
-    )
 }
