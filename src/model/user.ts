@@ -4,7 +4,8 @@ export interface User {
     displayName: string
     email: string
     bio: string
-    level: number,
+    level: number
+    totalPoints: number
     status: UserStatus
     lastSeen: string;
     profileVisibilitySettings?: {
