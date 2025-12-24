@@ -86,7 +86,7 @@ export function ProfileHeader({userId: profileOwnerId}: { userId: string }) {
                         <div className="flex mt-3 gap-4">
                             <div className="flex-1 bg-card p-3 rounded-md shadow-md">
                                 <p className="text-sm text-gray-500">Total Points</p>
-                                <p className="text-green-500">2.450</p>
+                                <p className="text-green-500">{user?.totalPoints}</p>
                             </div>
 
                             <div className="flex-1 bg-card p-3 rounded-md shadow-md">

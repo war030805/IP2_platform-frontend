@@ -21,6 +21,7 @@ const formSchema = z.object({
     email: z.string().min(1, "Email is required"),
     bio: z.string().optional(),
     level: z.number(),
+    totalPoints: z.number(),
     status: z.enum(["ONLINE", "OFFLINE"] as UserStatus[]),
     lastSeen: z.string(),
     statistics: z.enum(["PRIVATE", "FRIENDS_ONLY", "PUBLIC"] as ProfileVisibility[]),
@@ -47,6 +48,7 @@ export function ProfileUpdateFormPage() {
             email: user?.email,
             bio: user?.bio,
             level: user?.level,
+            totalPoints: user?.totalPoints,
             status: user?.status,
             lastSeen: user?.lastSeen,
             statistics: user?.profileVisibilitySettings?.statistics ?? "PRIVATE",
@@ -63,6 +65,7 @@ export function ProfileUpdateFormPage() {
                 email: user.email,
                 bio: user.bio ?? "",
                 level: user.level,
+                totalPoints: user.totalPoints,
                 status: user.status,
                 lastSeen: user.lastSeen,
                 statistics: user.profileVisibilitySettings?.statistics ?? "PRIVATE",
@@ -89,7 +92,8 @@ export function ProfileUpdateFormPage() {
             bio: values.bio ?? "",
             level: values.level,
             status: values.status,
-            lastSeen: values.lastSeen
+            lastSeen: values.lastSeen,
+            totalPoints: values.totalPoints
         }
 
         updateUser(userToUpdate)
