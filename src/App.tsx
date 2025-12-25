@@ -24,6 +24,7 @@ import {LobbyInvites} from "@/components/invites/LobbyInvites.tsx";
 import {ChatFriendListMessages} from "@/components/chat/friends/ChatFriendListMessages.tsx";
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import "@/styles/chat-chatscope.scss"
+import CustomizationShop from "@/pages/cosmetic/CustomzationShopPage.tsx";
 
 
 
@@ -72,7 +73,7 @@ function AppContent() {
                             <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
                             <Route path="/friends" element={<FriendsPage/>}></Route>
                             <Route path="/chat" element={<ChatFriendListMessages/>}></Route>
-                            <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
+                            <Route path="/customization-shop" element={<CustomizationShop/>}></Route>
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />
                             <Route path="/lobby/invite/:lobbyId" element={<LobbyAcceptLobbyInviteRedirectPage/>} />
