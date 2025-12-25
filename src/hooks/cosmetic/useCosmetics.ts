@@ -1,6 +1,7 @@
 import type {CosmeticItem} from "@/model/cosmeticItem.ts";
-import {useQuery} from "@tanstack/react-query";
-import {getCosmetics} from "@/services/cosmeticService.ts";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {getCosmetics, postCosmeticPurchase} from "@/services/cosmeticService.ts";
+import {toast} from "sonner";
 
 
 export function useCosmetics() {
@@ -14,4 +15,19 @@ export function useCosmetics() {
         isError,
         data
     }
+}
+
+export function usePurchaseCosmetic() {
+    const queryClient = useQueryClient();
+     return useMutation({
+        mutationFn: (cosmeticId: string) => postCosmeticPurchase(cosmeticId),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({queryKey: ["users"]});
+            await queryClient.invalidateQueries({queryKey: ["cosmetics"]});
+        },
+         onError: () => {
+                 toast.error("Something went wrong");
+
+         }
+     });
 }

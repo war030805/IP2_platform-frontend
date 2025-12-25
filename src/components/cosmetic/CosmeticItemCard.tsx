@@ -3,9 +3,11 @@ import {Coins, ShoppingCart} from "lucide-react";
 
 interface Props {
     item: CosmeticItem;
+    onPurchase?: () => void;
+    disabled?: boolean;
 }
 
-export default function CosmeticItemCard({ item }: Props) {
+export default function CosmeticItemCard({ item, onPurchase, disabled }: Props) {
     const getRarityColor = (rarity: string) => {
         switch (rarity) {
             case 'COMMON': return 'bg-gray-500 text-white';
@@ -67,8 +69,13 @@ export default function CosmeticItemCard({ item }: Props) {
                     <Coins size={16} />
                 </div>
 
-                <button className="bg-purple-600 px-4 py-1.5 rounded-lg hover:bg-purple-500 text-sm font-semibold flex items-center gap-2 text-white transition-all active:scale-95">
-                    <ShoppingCart size={14} /> Purchase
+                <button
+                    onClick={onPurchase}
+                    disabled={disabled}
+                    className={`bg-purple-600 px-4 py-1.5 rounded-lg hover:bg-purple-500 text-sm font-semibold flex items-center gap-2 text-white transition-all active:scale-95 ${
+                        disabled ? "opacity-50 cursor-not-allowed" : ""
+                    }`}
+                >                    <ShoppingCart size={14} /> Purchase
                 </button>
             </div>
         </div>

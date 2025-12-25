@@ -14,3 +14,17 @@ export async function getCosmetics() {
     );
     return data;
 }
+
+export async function postCosmeticPurchase(cosmeticId: string) {
+    console.log("Purchasing ID:", cosmeticId)
+    const { data } = await axios.post(
+        `/api/cosmetics/${cosmeticId}/purchase`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`,
+            },
+        }
+    );
+    return data;
+}

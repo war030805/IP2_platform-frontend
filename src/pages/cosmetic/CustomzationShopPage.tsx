@@ -1,8 +1,10 @@
 import {useState} from "react";
-import {useCosmetics} from "@/hooks/cosmetic/useCosmetics.ts";
+import {useCosmetics, usePurchaseCosmetic} from "@/hooks/cosmetic/useCosmetics.ts";
 import CosmeticItemCard from "@/components/cosmetic/CosmeticItemCard.tsx";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
+import type {CosmeticItem} from "@/model/cosmeticItem.ts";
+import ConfirmPurchaseModal from "@/components/cosmetic/ConfirmPurchaseModal.tsx";
 
 type TabType = 'ALL' | 'BACKGROUND' | 'FRAME' | 'ICON';
 
@@ -10,13 +12,39 @@ export default function CustomizationShop() {
     const {userId} = useAuth()
     const { user } = useUser(userId!);
     const [tab, setTab] = useState<TabType>('ALL');
+    const [selectedItem, setSelectedItem] = useState<CosmeticItem | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const { isLoading, isError, data: cosmetics } = useCosmetics();
+    const purchaseMutation  = usePurchaseCosmetic()
 
     if (isLoading) return <p>Loading cosmetics...</p>;
-    if (isError || !cosmetics) return <p>Failed to load cosmetics.</p>;
+    if (isError || !cosmetics || purchaseMutation.isError) return <p>Failed to load cosmetics.</p>;
 
     const filtered = cosmetics.filter(item => tab === 'ALL' || item.type === tab);
+
+    const handlePurchaseClick = (item: CosmeticItem) => {
+        setSelectedItem(item);
+        setIsModalOpen(true);
+    };
+
+    const confirmPurchase = () => {
+        if (!selectedItem) return;
+        console.log("Selected item:", selectedItem);
+        console.log("Selected item ID:", selectedItem.id);
+        console.log("Type of ID:", typeof selectedItem.id);
+        purchaseMutation.mutate(selectedItem.id, {
+            onSettled: () => {
+                setIsModalOpen(false);
+                setSelectedItem(null);
+            }
+        });
+    };
+
+    const cancelPurchase = () => {
+        setIsModalOpen(false);
+        setSelectedItem(null);
+    };
 
     return (
         <div className="p-6">
@@ -47,11 +75,19 @@ export default function CustomizationShop() {
             {filtered.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     {filtered.map(item => (
-                        <CosmeticItemCard key={item.id} item={item} />
+                        <CosmeticItemCard key={item.id} item={item} onPurchase={() => handlePurchaseClick(item)} disabled={purchaseMutation.isPending} />
                     ))}
                 </div>
             ) : (
                 <p className="text-gray-500 italic">No item found in this category.</p>
+            )}
+            {selectedItem && (
+                <ConfirmPurchaseModal
+                    item={selectedItem}
+                    isOpen={isModalOpen}
+                    onConfirm={confirmPurchase}
+                    onCancel={cancelPurchase}
+                />
             )}
         </div>
     );
