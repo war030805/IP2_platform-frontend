@@ -18,9 +18,11 @@ export function UserCosmeticsOverview({ userId }: UserCosmeticsOverviewProps) {
         return equippedCosmetics?.some(e => e.id === item.id);
     };
 
-    const icons = data.filter(item => item.type === "ICON");
-    const frames = data.filter(item => item.type === "FRAME");
-    const backgrounds = data.filter(item => item.type === "BACKGROUND");
+    const sortById = (a: CosmeticItem, b: CosmeticItem) => a.id.localeCompare(b.id);
+
+    const icons = data.filter(item => item.type === "ICON").sort(sortById);
+    const frames = data.filter(item => item.type === "FRAME").sort(sortById);
+    const backgrounds = data.filter(item => item.type === "BACKGROUND").sort(sortById);
 
     const renderSection = (title: string, items: CosmeticItem[]) => (
         <div className="mb-8">

@@ -28,8 +28,6 @@ export default function CustomizationShop() {
     const isOwned = (item: CosmeticItem) =>
         !!ownedCosmetics?.some(owned => owned.id === item.id);
 
-    console.log(ownedCosmetics);
-
     const handlePurchaseClick = (item: CosmeticItem) => {
         setSelectedItem(item);
         setIsModalOpen(true);

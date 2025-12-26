@@ -30,7 +30,7 @@ export function usePurchaseCosmetic() {
         mutationFn: (cosmeticId: string) => postCosmeticPurchase(cosmeticId),
         onSuccess: async () => {
             await queryClient.invalidateQueries({queryKey: ["users"]});
-            await queryClient.invalidateQueries({queryKey: ["cosmetics"]});
+            await queryClient.invalidateQueries({queryKey: ["userCosmetics"]});
         },
          onError: () => {
                  toast.error("Something went wrong");
@@ -58,7 +58,8 @@ export function useEquipCosmetics() {
         mutationFn: (cosmeticId: string) => patchEquipCosmetic(cosmeticId),
         onSuccess: async () => {
             await queryClient.invalidateQueries({queryKey: ["users"]});
-            await queryClient.invalidateQueries({queryKey: ["cosmetics"]});
+            await queryClient.invalidateQueries({queryKey: ["userCosmetics"]});
+            await queryClient.invalidateQueries({queryKey: ["equipped-cosmetics"]});
         },
         onError: () => {
             toast.error("Something went wrong");
@@ -67,10 +68,11 @@ export function useEquipCosmetics() {
     });
 }
 
-export function useEquippedCosmetics(userId: string) {
+export function useEquippedCosmetics(userId: string, enabled: boolean = true) {
     const {isLoading, isError, data} = useQuery<EquippedCosmeticItem[]>({
-        queryKey: ["cosmeticId"],
-        queryFn: () => getEquippedCosmetic(userId)
+        queryKey: ["equipped-cosmetics", userId],
+        queryFn: () => getEquippedCosmetic(userId),
+        enabled: enabled && !!userId && userId !== ""
     })
 
     return {

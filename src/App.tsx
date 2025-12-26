@@ -26,6 +26,7 @@ import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import "@/styles/chat-chatscope.scss"
 import CustomizationShop from "@/pages/cosmetic/CustomzationShopPage.tsx";
 import {CosmeticsProvider} from "@/context/cosmetics/CosmeticsProvider.tsx";
+import {useCosmeticsContext} from "@/hooks/cosmetic/useCosmeticsContext.ts";
 
 
 
@@ -88,12 +89,34 @@ function AppContent() {
     )
 }
 
+function AppContentWrapper() {
+    const cosmeticsContext = useCosmeticsContext();
+
+    // fallback als context nog niet geladen is
+    if (!cosmeticsContext) return <AppContent />;
+
+    const equipped = cosmeticsContext.equipped;
+    const backgroundColor = equipped?.background?.primaryColor || "#f4f6fb";
+    const secondaryColor = equipped?.background?.secondaryColor;
+
+    const backgroundStyle: React.CSSProperties = secondaryColor
+        ? { background: `linear-gradient(135deg, ${backgroundColor}, ${secondaryColor})` }
+        : { "--background": backgroundColor } as React.CSSProperties;
+
+    return (
+        <div style={backgroundStyle} className="min-h-screen">
+            <AppContent />
+        </div>
+    );
+}
+
+
 function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
                 <CosmeticsProvider>
-                    <AppContent/>
+                    <AppContentWrapper/>
                 </CosmeticsProvider>
             </AuthProvider>
         </BrowserRouter>
