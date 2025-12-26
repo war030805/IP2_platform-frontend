@@ -30,9 +30,6 @@ export default function CustomizationShop() {
 
     const confirmPurchase = () => {
         if (!selectedItem) return;
-        console.log("Selected item:", selectedItem);
-        console.log("Selected item ID:", selectedItem.id);
-        console.log("Type of ID:", typeof selectedItem.id);
         purchaseMutation.mutate(selectedItem.id, {
             onSettled: () => {
                 setIsModalOpen(false);

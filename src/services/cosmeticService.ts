@@ -16,7 +16,6 @@ export async function getCosmetics() {
 }
 
 export async function postCosmeticPurchase(cosmeticId: string) {
-    console.log("Purchasing ID:", cosmeticId)
     const { data } = await axios.post(
         `/api/cosmetics/${cosmeticId}/purchase`,
         {},
@@ -26,5 +25,30 @@ export async function postCosmeticPurchase(cosmeticId: string) {
             },
         }
     );
+    return data;
+}
+
+export async function getUserCosmetics() {
+    const {data} = await axios.get<CosmeticItem[]>(
+        `/api/cosmetics/user`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`,
+            }
+        }
+    )
+    return data;
+}
+
+export async function patchEquipCosmetic(cosmeticId: string) {
+    const {data} = await axios.patch(
+        `/api/cosmetics/${cosmeticId}/equip`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`,
+            }
+        }
+    )
     return data;
 }
