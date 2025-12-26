@@ -1,5 +1,8 @@
 import {Clock, Star, Trophy} from "lucide-react";
 import {useNavigate} from "react-router";
+import {useUserAchievements} from "@/hooks/user/useUserAchievement.ts";
+import {Error} from "@/components/shared/Error.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
 
 interface GameCardProps{
     gameId: string
@@ -9,13 +12,27 @@ interface GameCardProps{
     genre: string
     percentageComplete: string
     hoursPlayed: string
-    achievementMax: string
-    achievementDone: string
     lastPlayed: string
 }
 
-export function GameCard({gameId, rating,imageUrl,  name, genre, percentageComplete, hoursPlayed, achievementMax, achievementDone, lastPlayed}: GameCardProps){
+export function GameCard({gameId, rating,imageUrl,  name, genre, percentageComplete, hoursPlayed, lastPlayed}: GameCardProps) {
+
+    const {isLoading, isError, userAchievements} = useUserAchievements(gameId)
+
+
     const navigate = useNavigate()
+
+    if (isError) {
+        return (<Error name={"Achievements not found"}/>)
+    }
+
+    if (isLoading) {
+        return (<Loading name={"loading"}/>)
+    }
+
+
+    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt!=null).length;
+
 
     return(
         <div
@@ -41,7 +58,7 @@ export function GameCard({gameId, rating,imageUrl,  name, genre, percentageCompl
                     </div>
                     <div className="flex text-gray-400 gap-1 items-center">
                         <Trophy size={16}/>
-                        <p className="text-sm">{achievementDone}/{achievementMax}</p>
+                        <p className="text-sm">{completedAchievements}/{userAchievements?.length}</p>
                     </div>
                 </div>
                 <p className="mt-4 text-gray-400 text-xs">Last played: {lastPlayed}</p>
