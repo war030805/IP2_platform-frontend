@@ -1,6 +1,7 @@
 import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
 import type {CosmeticItem} from "@/model/cosmeticItem.ts";
+import type {EquippedCosmeticItem} from "@/model/equippedCosmeticItem.ts";
 
 
 export async function getCosmetics() {
@@ -44,6 +45,18 @@ export async function patchEquipCosmetic(cosmeticId: string) {
     const {data} = await axios.patch(
         `/api/cosmetics/${cosmeticId}/equip`,
         {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`,
+            }
+        }
+    )
+    return data;
+}
+
+export async function getEquippedCosmetic(userId: string) {
+    const {data} = await axios.get<EquippedCosmeticItem[]>(
+        `/api/cosmetics/users/${userId}/equipped`,
         {
             headers: {
                 Authorization: `Bearer ${keycloak.token}`,

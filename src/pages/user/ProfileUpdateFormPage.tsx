@@ -140,7 +140,7 @@ export function ProfileUpdateFormPage() {
                         </div>
                         <div className="mt-6">
                             <p className="font-bold mb-2">Your Cosmetics</p>
-                            <UserCosmeticsOverview/>
+                            {userId && <UserCosmeticsOverview userId={userId} />}
                         </div>
                     </div>
                     <div className="space-y-10 mt-6 bg-card rounded-xl border-1 border-gray-700 p-9">

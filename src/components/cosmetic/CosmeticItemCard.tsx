@@ -5,9 +5,10 @@ interface Props {
     item: CosmeticItem;
     onPurchase?: () => void;
     disabled?: boolean;
+    isOwned?: boolean;
 }
 
-export default function CosmeticItemCard({ item, onPurchase, disabled }: Props) {
+export default function CosmeticItemCard({ item, onPurchase, disabled, isOwned }: Props) {
     const getRarityColor = (rarity: string) => {
         switch (rarity) {
             case 'COMMON': return 'bg-gray-500 text-white';
@@ -17,9 +18,9 @@ export default function CosmeticItemCard({ item, onPurchase, disabled }: Props) 
             default: return 'bg-gray-500 text-white';
         }
     };
+
     const getPreviewStyle = () => {
         const { primaryColor, secondaryColor } = item.style || {};
-
         if (primaryColor && secondaryColor) {
             return { background: `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})` };
         }
@@ -28,6 +29,12 @@ export default function CosmeticItemCard({ item, onPurchase, disabled }: Props) 
 
     return (
         <div className="bg-gray-800 rounded-xl p-4 relative flex flex-col h-full border border-gray-700 hover:border-gray-500 transition-colors">
+            {isOwned && (
+                <span className="absolute top-2 left-2 bg-green-600 text-white text-xs px-2 py-0.5 rounded">
+                    Owned
+                </span>
+            )}
+
             <div className={`absolute top-6 right-6 px-2 py-0.5 rounded text-[10px] font-bold uppercase z-10 shadow-lg ${getRarityColor(item.rarity)}`}>
                 {item.rarity}
             </div>
@@ -71,11 +78,12 @@ export default function CosmeticItemCard({ item, onPurchase, disabled }: Props) 
 
                 <button
                     onClick={onPurchase}
-                    disabled={disabled}
+                    disabled={disabled || isOwned}
                     className={`bg-purple-600 px-4 py-1.5 rounded-lg hover:bg-purple-500 text-sm font-semibold flex items-center gap-2 text-white transition-all active:scale-95 ${
-                        disabled ? "opacity-50 cursor-not-allowed" : ""
+                        disabled || isOwned ? "opacity-50 cursor-not-allowed" : ""
                     }`}
-                >                    <ShoppingCart size={14} /> Purchase
+                >
+                    <ShoppingCart size={14} /> Purchase
                 </button>
             </div>
         </div>

@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {useCosmetics, usePurchaseCosmetic} from "@/hooks/cosmetic/useCosmetics.ts";
+import {useCosmetics, usePurchaseCosmetic, useUserCosmetics} from "@/hooks/cosmetic/useCosmetics.ts";
 import CosmeticItemCard from "@/components/cosmetic/CosmeticItemCard.tsx";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
@@ -17,11 +17,18 @@ export default function CustomizationShop() {
 
     const { isLoading, isError, data: cosmetics } = useCosmetics();
     const purchaseMutation  = usePurchaseCosmetic()
+    const { isLoading: isLoadingUserCosmetics, data: ownedCosmetics } = useUserCosmetics();
 
-    if (isLoading) return <p>Loading cosmetics...</p>;
+
+    if (isLoading || isLoadingUserCosmetics) return <p>Loading cosmetics...</p>;
     if (isError || !cosmetics || purchaseMutation.isError) return <p>Failed to load cosmetics.</p>;
 
     const filtered = cosmetics.filter(item => tab === 'ALL' || item.type === tab);
+
+    const isOwned = (item: CosmeticItem) =>
+        !!ownedCosmetics?.some(owned => owned.id === item.id);
+
+    console.log(ownedCosmetics);
 
     const handlePurchaseClick = (item: CosmeticItem) => {
         setSelectedItem(item);
@@ -72,7 +79,13 @@ export default function CustomizationShop() {
             {filtered.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     {filtered.map(item => (
-                        <CosmeticItemCard key={item.id} item={item} onPurchase={() => handlePurchaseClick(item)} disabled={purchaseMutation.isPending} />
+                        <CosmeticItemCard
+                            key={item.id}
+                            item={item}
+                            onPurchase={() => handlePurchaseClick(item)}
+                            disabled={purchaseMutation.isPending}
+                            isOwned={isOwned(item)}
+                        />
                     ))}
                 </div>
             ) : (

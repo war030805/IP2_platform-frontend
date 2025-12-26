@@ -1,13 +1,22 @@
 import type {CosmeticItem} from "@/model/cosmeticItem.ts";
-import {useEquipCosmetics, useUserCosmetics} from "@/hooks/cosmetic/useCosmetics.ts";
+import {useEquipCosmetics, useEquippedCosmetics, useUserCosmetics} from "@/hooks/cosmetic/useCosmetics.ts";
 import {CosmeticCard} from "@/components/user/CosmeticCard.tsx";
 
-export function UserCosmeticsOverview() {
+interface UserCosmeticsOverviewProps {
+    userId: string;
+}
+
+export function UserCosmeticsOverview({ userId }: UserCosmeticsOverviewProps) {
     const { data, isLoading, isError } = useUserCosmetics();
     const { mutate: equip, isPending } = useEquipCosmetics();
+    const { data: equippedCosmetics } = useEquippedCosmetics(userId);
 
     if (isLoading) return <p className="text-center p-4">Loading cosmetics...</p>;
     if (isError || !data) return <p className="text-center p-4 text-red-500">Failed to load cosmetics.</p>;
+
+    const isEquipped = (item: CosmeticItem) => {
+        return equippedCosmetics?.some(e => e.id === item.id);
+    };
 
     const icons = data.filter(item => item.type === "ICON");
     const frames = data.filter(item => item.type === "FRAME");
@@ -24,6 +33,7 @@ export function UserCosmeticsOverview() {
                             item={item}
                             onEquip={() => equip(item.id)}
                             disabled={isPending}
+                            isEquipped={isEquipped(item)}
                         />
                     ))
                 ) : (

@@ -1,7 +1,14 @@
 import type {CosmeticItem} from "@/model/cosmeticItem.ts";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getCosmetics, getUserCosmetics, patchEquipCosmetic, postCosmeticPurchase} from "@/services/cosmeticService.ts";
+import {
+    getCosmetics,
+    getEquippedCosmetic,
+    getUserCosmetics,
+    patchEquipCosmetic,
+    postCosmeticPurchase
+} from "@/services/cosmeticService.ts";
 import {toast} from "sonner";
+import type {EquippedCosmeticItem} from "@/model/equippedCosmeticItem.ts";
 
 
 export function useCosmetics() {
@@ -34,7 +41,7 @@ export function usePurchaseCosmetic() {
 
 export function useUserCosmetics() {
     const {isLoading, isError, data} = useQuery<CosmeticItem[]>({
-        queryKey:["cosmetics"],
+        queryKey:["userCosmetics"],
         queryFn: () => getUserCosmetics()
     });
 
@@ -58,4 +65,17 @@ export function useEquipCosmetics() {
 
         }
     });
+}
+
+export function useEquippedCosmetics(userId: string) {
+    const {isLoading, isError, data} = useQuery<EquippedCosmeticItem[]>({
+        queryKey: ["cosmeticId"],
+        queryFn: () => getEquippedCosmetic(userId)
+    })
+
+    return {
+        isLoading,
+        isError,
+        data
+    }
 }

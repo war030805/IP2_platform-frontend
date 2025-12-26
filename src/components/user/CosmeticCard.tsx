@@ -1,11 +1,14 @@
 import type {CosmeticItem} from "@/model/cosmeticItem.ts";
 import {cn} from "@/lib/utils.ts";
 
-export function CosmeticCard({ item, onEquip, disabled }: {
-    item: CosmeticItem,
-    onEquip: () => void,
-    disabled: boolean
-}) {
+interface CosmeticCardProps {
+    item: CosmeticItem;
+    onEquip: () => void;
+    disabled: boolean;
+    isEquipped?: boolean;    // nieuw
+}
+
+export function CosmeticCard({ item, onEquip, disabled, isEquipped }: CosmeticCardProps) {
     return (
         <div
             onClick={() => !disabled && onEquip()}
@@ -14,6 +17,12 @@ export function CosmeticCard({ item, onEquip, disabled }: {
                 disabled && "opacity-50 cursor-not-allowed"
             )}
         >
+            {isEquipped && (
+                <span className="absolute top-2 right-2 bg-yellow-400 text-black text-xs px-2 py-0.5 rounded">
+                    Equipped
+                </span>
+            )}
+
             <div className="flex flex-col items-center justify-center gap-2">
                 {item.type === "BACKGROUND" ? (
                     <div

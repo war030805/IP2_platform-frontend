@@ -25,6 +25,7 @@ import {ChatFriendListMessages} from "@/components/chat/friends/ChatFriendListMe
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import "@/styles/chat-chatscope.scss"
 import CustomizationShop from "@/pages/cosmetic/CustomzationShopPage.tsx";
+import {CosmeticsProvider} from "@/context/cosmetics/CosmeticsProvider.tsx";
 
 
 
@@ -91,7 +92,9 @@ function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
-                <AppContent/>
+                <CosmeticsProvider>
+                    <AppContent/>
+                </CosmeticsProvider>
             </AuthProvider>
         </BrowserRouter>
     )
