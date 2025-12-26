@@ -1,8 +1,12 @@
 #!/bin/sh
 
-sed -i "s|PLACEHOLDER_KC_URL|${KEYCLOAK_URL}|g" /usr/share/nginx/html/config.js
-sed -i "s|PLACEHOLDER_KC_REALM|${KEYCLOAK_REALM}|g" /usr/share/nginx/html/config.js
-sed -i "s|PLACEHOLDER_KC_CLIENT_ID|${KEYCLOAK_CLIENT_ID}|g" /usr/share/nginx/html/config.js
+cat > /usr/share/nginx/html/config.js <<EOF
+window.APP_CONFIG = {
+    KEYCLOAK_URL: "${KEYCLOAK_URL}",
+    KEYCLOAK_REALM: "${KEYCLOAK_REALM}",
+    KEYCLOAK_CLIENT_ID: "${KEYCLOAK_CLIENT_ID}"
+};
+EOF
 
 sed -i "s|PLACEHOLDER_BACKEND|${API_BACKEND_URL}|g" /etc/nginx/conf.d/default.conf
 
