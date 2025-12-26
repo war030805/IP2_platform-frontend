@@ -5,7 +5,7 @@ interface CosmeticCardProps {
     item: CosmeticItem;
     onEquip: () => void;
     disabled: boolean;
-    isEquipped?: boolean;    // nieuw
+    isEquipped?: boolean;
 }
 
 export function CosmeticCard({ item, onEquip, disabled, isEquipped }: CosmeticCardProps) {

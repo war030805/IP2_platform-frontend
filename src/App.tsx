@@ -92,7 +92,6 @@ function AppContent() {
 function AppContentWrapper() {
     const cosmeticsContext = useCosmeticsContext();
 
-    // fallback als context nog niet geladen is
     if (!cosmeticsContext) return <AppContent />;
 
     const equipped = cosmeticsContext.equipped;

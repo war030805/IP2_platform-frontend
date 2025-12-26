@@ -105,8 +105,6 @@ export function ProfileUpdateFormPage() {
             progress: values.progress
         });
 
-        console.log(userToUpdate)
-
         toast.success("Updated profile!")
         navigate(`/profile/${userId}`)
 

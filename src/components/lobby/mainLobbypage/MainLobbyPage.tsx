@@ -80,7 +80,6 @@ function MemberCard({ memberId }: { memberId: string }) {
 
     return (
         <div className="flex items-center gap-3 p-4 bg-[var(--card)] border border-slate-700 rounded-sm">
-            {/* Gebruik ProfilePicture en geef memberId mee */}
             <ProfilePicture userId={memberId} />
 
             <div className="flex flex-col">

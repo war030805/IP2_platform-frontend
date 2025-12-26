@@ -33,20 +33,16 @@ export function ProfilePicture({ userId: targetUserId }: ProfilePictureProps) {
     const frame = equipped?.frame;
 
     return (
-        /* De hoofdcontainer heeft GEEN overflow-hidden meer */
         <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
 
-            {/* FRAME: staat buiten de avatar container */}
             {frame?.imageUrl && (
                 <img
                     src={frame.imageUrl}
-                    /* scale-125 maakt hem groter dan de 24x24 box. z-20 zet hem bovenop de avatar */
                     className="absolute inset-0 w-full h-full z-20 pointer-events-none scale-[1.30]"
                     alt="profile frame"
                 />
             )}
 
-            {/* AVATAR CONTAINER: Deze heeft wel overflow-hidden voor de ronde foto */}
             <div className="w-full h-full rounded-full bg-gradient-to-br from-sky-400 to-purple-700 overflow-hidden z-10 border-2 border-transparent">
                 {icon?.imageUrl ? (
                     <img
