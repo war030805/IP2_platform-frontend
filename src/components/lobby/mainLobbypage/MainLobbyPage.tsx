@@ -5,6 +5,7 @@ import {FriendsInviteList} from "@/components/lobby/FriendsInviteList.tsx";
 import {useUser} from "@/hooks/user/useUser.ts";
 import type {Lobby} from "@/model/lobby.ts";
 import {GameBannerLobbyPage} from "@/components/lobby/mainLobbypage/GameBannerLobbyPage.tsx";
+import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 
 interface MainLobbyPageProps {
     lobby: Lobby
@@ -71,28 +72,19 @@ export function MainLobbyPage({lobby, game, startGame, isPendingStartGame, leave
     )
 }
 
-function MemberCard({memberId}: {memberId: string}) {
-    const {isError, isLoading, user} = useUser(memberId)
+function MemberCard({ memberId }: { memberId: string }) {
+    const { isError, isLoading, user } = useUser(memberId);
 
-    if (!user) {
-        return <div>error...</div>;
-    }
-    if (isError) {
-        return <div>error...</div>;
-    }
-    if (isLoading) {
-        return <Loader />;
-    }
+    if (isError) return <div>Error...</div>;
+    if (isLoading || !user) return <Loader />;
+
     return (
-        <div
-            className="flex items-center gap-3 p-4 bg-[var(--card)] border border-slate-700 rounded-sm"
-        >
-            <div className="w-8 h-8 rounded-full border border-slate-600 flex items-center justify-center text-xs">
-                {user.displayName.substring(0, 2).toUpperCase()}
-            </div>
+        <div className="flex items-center gap-3 p-4 bg-[var(--card)] border border-slate-700 rounded-sm">
+            <ProfilePicture userId={memberId} />
+
             <div className="flex flex-col">
-                <span className="text-sm font-semibold">{user?.displayName}</span>
+                <span className="text-sm font-semibold">{user.displayName}</span>
             </div>
         </div>
-    )
+    );
 }

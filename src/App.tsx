@@ -24,6 +24,9 @@ import {LobbyInvites} from "@/components/invites/LobbyInvites.tsx";
 import {ChatFriendListMessages} from "@/components/chat/friends/ChatFriendListMessages.tsx";
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import "@/styles/chat-chatscope.scss"
+import CustomizationShop from "@/pages/cosmetic/CustomzationShopPage.tsx";
+import {CosmeticsProvider} from "@/context/cosmetics/CosmeticsProvider.tsx";
+import {useCosmeticsContext} from "@/hooks/cosmetic/useCosmeticsContext.ts";
 
 
 
@@ -72,7 +75,7 @@ function AppContent() {
                             <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
                             <Route path="/friends" element={<FriendsPage/>}></Route>
                             <Route path="/chat" element={<ChatFriendListMessages/>}></Route>
-                            <Route path="/customization-shop" element={<h1>Customization Shop</h1>}></Route>
+                            <Route path="/customization-shop" element={<CustomizationShop/>}></Route>
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />
                             <Route path="/lobby/invite/:lobbyId" element={<LobbyAcceptLobbyInviteRedirectPage/>} />
@@ -86,11 +89,34 @@ function AppContent() {
     )
 }
 
+function AppContentWrapper() {
+    const cosmeticsContext = useCosmeticsContext();
+
+    if (!cosmeticsContext) return <AppContent />;
+
+    const equipped = cosmeticsContext.equipped;
+    const backgroundColor = equipped?.background?.primaryColor || "#f4f6fb";
+    const secondaryColor = equipped?.background?.secondaryColor;
+
+    const backgroundStyle: React.CSSProperties = secondaryColor
+        ? { background: `linear-gradient(135deg, ${backgroundColor}, ${secondaryColor})` }
+        : { "--background": backgroundColor } as React.CSSProperties;
+
+    return (
+        <div style={backgroundStyle} className="min-h-screen">
+            <AppContent />
+        </div>
+    );
+}
+
+
 function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
-                <AppContent/>
+                <CosmeticsProvider>
+                    <AppContentWrapper/>
+                </CosmeticsProvider>
             </AuthProvider>
         </BrowserRouter>
     )

@@ -1,10 +1,10 @@
 import {Card} from "@/components/ui/card.tsx";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {Button} from "@/components/ui/button.tsx";
 import {useAcceptFriendRequest, useCancelFriendRequest, useFriendRequests} from "@/hooks/friends/useFriendRequests.ts";
 import {useState} from "react";
 import type {FriendRequestId} from "@/model/friend.ts";
 import {ConfirmDialog} from "@/components/store/cart/ConfirmDialog.tsx";
+import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 
 
 export function FriendRequests(){
@@ -49,14 +49,9 @@ export function FriendRequests(){
                         {friendRequests.map((request) => (
                             <Card key={request.sender.id.id} className="bg-slate-900 border-slate-800 p-4">
                                 <div className="flex items-center gap-3">
-                                    <Avatar className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500">
-                                        <AvatarFallback className="bg-transparent text-white">
-                                            {(request.sender.displayName ?? request.sender.username)
-                                                .trim()
-                                                .slice(0, 2)
-                                                .toUpperCase()}
-                                        </AvatarFallback>
-                                    </Avatar>
+                                    <div className="w-12 h-12 rounded-full overflow-hidden">
+                                        <ProfilePicture userId={request.sender.id.id} />
+                                    </div>
                                     <div className="flex-1">
                                         <p>{request.sender.displayName ?? request.sender.username}</p>
                                         <p className="text-slate-400 text-sm">

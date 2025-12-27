@@ -13,6 +13,7 @@ import {toast} from "sonner";
 import {useEffect} from "react";
 import type {ProfileVisibility, User, UserStatus} from "@/model/user.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {UserCosmeticsOverview} from "@/components/user/UserCosmeticsOverview.tsx";
 
 
 const formSchema = z.object({
@@ -104,8 +105,6 @@ export function ProfileUpdateFormPage() {
             progress: values.progress
         });
 
-        console.log(userToUpdate)
-
         toast.success("Updated profile!")
         navigate(`/profile/${userId}`)
 
@@ -136,6 +135,10 @@ export function ProfileUpdateFormPage() {
                                 <p>Visit the Customization Shop to unlock new avatars and frames</p>
                                 <p className="mt-2 text-sm text-gray-600">Current: Default Avatar</p>
                             </div>
+                        </div>
+                        <div className="mt-6">
+                            <p className="font-bold mb-2">Your Cosmetics</p>
+                            {userId && <UserCosmeticsOverview userId={userId} />}
                         </div>
                     </div>
                     <div className="space-y-10 mt-6 bg-card rounded-xl border-1 border-gray-700 p-9">

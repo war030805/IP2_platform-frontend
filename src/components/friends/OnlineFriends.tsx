@@ -1,5 +1,4 @@
 import {Card} from "@/components/ui/card.tsx";
-import {Avatar, AvatarFallback} from "@/components/ui/avatar.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {Badge} from "@/components/ui/badge.tsx";
 import {Gamepad2, MessageSquare, Trash2, User} from "lucide-react";
@@ -7,6 +6,7 @@ import {type Friend, getStatusColor} from "@/model/friend.ts";
 import {ConfirmRemoveFriendModal} from "@/components/friends/modal/RemoveFriendModal.tsx";
 import {useRemoveFriendModal} from "@/hooks/friends/useRemoveFriendModal.ts";
 import {useNavigate} from "react-router";
+import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 
 interface OnlineFriendsProps {
     friends: Friend[];
@@ -43,11 +43,9 @@ export function OnlineFriends({friends}: OnlineFriendsProps) {
                         <div className="space-y-3">
                             <div className="flex items-start gap-3">
                                 <div className="relative">
-                                    <Avatar className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500">
-                                        <AvatarFallback className="bg-transparent text-white">
-                                            {friend.avatar}
-                                        </AvatarFallback>
-                                    </Avatar>
+                                    <div className="scale-[0.75] origin-center">
+                                        <ProfilePicture userId={friend.id.id} />
+                                    </div>
                                     <div
                                         className={`absolute bottom-0 right-0 w-3 h-3 ${getStatusColor(friend.status)} rounded-full border-2 border-slate-900`}
                                     />

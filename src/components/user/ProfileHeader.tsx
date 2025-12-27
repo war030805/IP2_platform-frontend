@@ -65,7 +65,7 @@ export function ProfileHeader({userId: profileOwnerId, userAchievements}: Profil
     return (
         <div
             className="flex gap-4 w-[100%] bg-gradient-to-br from-slate-700 via-slate-800 to-slate-800 border-1 border-slate-700 rounded-xl p-6">
-            <ProfilePicture/>
+            <ProfilePicture userId={profileOwnerId} />
             <div className="flex flex-col w-[100%]">
                 <div className="flex items-center justify-between">
                     <div className="font-bold">{user?.username} <span
