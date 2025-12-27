@@ -108,7 +108,7 @@ export function GameDetailPage() {
                             <Play size={16} className="text-green-400"/>
                             <p className="text-sm text-gray-400">Last Played</p>
                         </div>
-                        <p className="mt-6 text-sm">{game.lastPlayedTime.toString()}</p>
+                        <p className="mt-6 text-sm">{game.lastPlayedTime? game.lastPlayedTime.toISOString() : "never"}</p>
                     </div>
                 </div>
 
