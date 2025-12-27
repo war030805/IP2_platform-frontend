@@ -6,20 +6,35 @@ import {useUser} from "@/hooks/user/useUser.ts";
 import {ProfilePicture} from "./ProfilePicture";
 import {canViewSection} from "@/model/user.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
-import {useIsFriendship} from "@/hooks/friends/useFriends.ts";
+import {useFriends, useIsFriendship} from "@/hooks/friends/useFriends.ts";
 import {useFriendRequests, useSendFriendRequest} from "@/hooks/friends/useFriendRequests.ts";
+import type {userAchievement} from "@/model/userAchievement.ts";
+import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 
-export function ProfileHeader({userId: profileOwnerId}: { userId: string }) {
+interface ProfileHeaderProps {
+    userId: string
+    userAchievements: userAchievement[]
+}
+export function ProfileHeader({userId: profileOwnerId, userAchievements}: ProfileHeaderProps) {
     const { userId: authUserId } = useAuth();
     const navigate = useNavigate();
     const { user, isLoading: isUserLoading } = useUser(profileOwnerId);
     const { isFriend, isLoading: isLoadingFriend } = useIsFriendship(profileOwnerId);
     const { friendRequests } = useFriendRequests();
     const sendRequest = useSendFriendRequest();
+    const { friends, isLoading, isError } = useFriends();
 
-    if (!authUserId) return <p>Loading...</p>;
+    const { ownedGames } = useLibrary();
+
+    if (!authUserId || isLoading) return <p>Loading...</p>;
+
+    if (isError) {
+        return <p>Error</p>;
+    }
 
     const isOwnProfile = authUserId === profileOwnerId;
+
+    const completedAchievements = userAchievements.filter((achievement) => achievement.unlockedAt!=null).length;
 
     const requestPending = friendRequests?.some((r) => {
         const senderId = r.sender.id.id;
@@ -91,20 +106,21 @@ export function ProfileHeader({userId: profileOwnerId}: { userId: string }) {
 
                             <div className="flex-1 bg-card p-3 rounded-md shadow-md">
                                 <p className="text-sm text-gray-500">Achievements</p>
-                                <p className="text-yellow-500">2/6</p>
+                                <p className="text-yellow-500">{`${completedAchievements}/${userAchievements.length}`}</p>
                             </div>
 
                             <div className="flex-1 bg-card p-3 rounded-md shadow-md">
                                 <p className="text-sm text-gray-500">Games Owned</p>
-                                <p className="text-blue-500">3</p>
+                                <p className="text-blue-500">{ownedGames?.length}</p>
                             </div>
 
                             <div className="flex-1 bg-card p-3 rounded-md shadow-md">
                                 <p className="text-sm text-gray-500">Friends</p>
-                                <p className="text-purple-500">12</p>
+                                <p className="text-purple-500">{friends.length}</p>
                             </div>
                         </div>
 
+                        {/*TODO: later nog verwijderen als we er niks met doen*/}
                         <div className="mt-5 flex justify-between text-sm">
                             <p>Level Progress</p>
                             <p className="text-gray-400">50/100 XP</p>

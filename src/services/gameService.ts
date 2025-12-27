@@ -60,6 +60,18 @@ export async function getAchievements(gameId: string | null) {
     return data;
 }
 
+export async function getAchievement(achievementId: string | null) {
+    const {data} = await axios.get<achievement>(
+        `/api/games/${achievementId}/achievement`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return data;
+}
+
 export async function startGamePost(gameId: string | null) {
     const {data: url} = await axios.post<string>(
         `/api/lobby/${gameId}/start`,

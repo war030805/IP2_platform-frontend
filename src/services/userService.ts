@@ -76,3 +76,15 @@ export async function getUserAchievements(gameId: string | null) {
     );
     return data;
 }
+
+export async function getAllUserAchievements(askedId: string | null) {
+    const {data} = await axios.get<userAchievement[]>(
+        `/api/users/${askedId}/allUserAchievements`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    );
+    return data;
+}

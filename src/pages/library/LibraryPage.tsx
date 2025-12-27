@@ -4,9 +4,18 @@ import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {useSearchParams} from "react-router";
 import {PurchaseOverlay} from "@/components/store/PurchaseOverlay.tsx";
 import {useState} from "react";
+import {Loading} from "@/components/shared/Loading.tsx";
+import {Error} from "@/components/shared/Error.tsx";
+import {useAllUserAchievements} from "@/hooks/user/useUserAchievement.ts";
+import keycloak from "@/auth/keycloak.ts";
 
 export function LibraryPage(){
     const { ownedGames } = useLibrary();
+
+    const {isLoadingAllAchievements, isErrorAllAchievements, userAchievements} = useAllUserAchievements(keycloak.tokenParsed?.sub?? "")
+
+    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt!=null).length;
+
 
     const [searchParams] = useSearchParams();
     const orderId = searchParams.get("orderId");
@@ -16,6 +25,13 @@ export function LibraryPage(){
     const showOverlay = orderId !== null && !closed;
     const success = orderId !== null;
 
+    if (isLoadingAllAchievements) {
+        return <Loading name={"loading"}/>
+    }
+
+    if (isErrorAllAchievements) {
+        return <Error name={"error"}/>
+    }
 
     return (
         <div>
@@ -54,7 +70,7 @@ export function LibraryPage(){
                     </div>
                     <div>
                         <p className="text-gray-400">Achievements</p>
-                        <p className="font-bold">95/165</p>
+                        <p className="font-bold">{`${completedAchievements}/${userAchievements?.length}`}</p>
                     </div>
                 </div>
             </div>
@@ -67,11 +83,9 @@ export function LibraryPage(){
                         name={ownedGame.gameDto.name}
                         imageUrl={ownedGame.gameDto.image}
                         genre={ownedGame.gameDto.genres.join(" ")}
-                        percentageComplete="48"
+                        percentageComplete="48" //TODO: kijken dat we het nog gaan gebruiken
                         hoursPlayed={String(ownedGame.hoursPlayed)}
-                        achievementMax="50"
-                        achievementDone="24"
-                        lastPlayed="Today"
+                        lastPlayed={ownedGame.lastPlayedTime.toLocaleDateString()}
                     />
                 ))
                 }

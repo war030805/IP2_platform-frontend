@@ -22,12 +22,15 @@ export function GameDetailPage() {
     const {lobbies, isError: isErrorLobby, isLoading: isLoadingLobbies} = useLobbyByGameId(gameId)
 
     const {isError: isErrorAchievements, achievements, isLoading} = useAchievements(gameId);
+
     const {
         isError: isErrorUserAchievements,
         userAchievements,
         isLoading: isLoadingUserAchievements
     } = useUserAchievements(gameId);
     const displayedUserAchievements = userAchievements ?? [];
+
+    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt!=null).length;
 
     const {createLobbyMutate, isError, isPending} = useMakeLobby()
 
@@ -91,7 +94,7 @@ export function GameDetailPage() {
                             <Trophy size={16} className="text-yellow-400"/>
                             <p className="text-sm text-gray-400">Achievements</p>
                         </div>
-                        <p className="mt-6 text-sm">12/50</p>
+                        <p className="mt-6 text-sm">{`${completedAchievements}/${userAchievements.length}`}</p>
                     </div>
                     <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm">
                         <div className="flex gap-4">
@@ -105,7 +108,7 @@ export function GameDetailPage() {
                             <Play size={16} className="text-green-400"/>
                             <p className="text-sm text-gray-400">Last Played</p>
                         </div>
-                        <p className="mt-6 text-sm">Today</p>
+                        <p className="mt-6 text-sm">{game.lastPlayedTime.toString()}</p>
                     </div>
                 </div>
 
