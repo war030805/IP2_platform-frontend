@@ -27,7 +27,19 @@ import "@/styles/chat-chatscope.scss"
 import CustomizationShop from "@/pages/cosmetic/CustomzationShopPage.tsx";
 import {CosmeticsProvider} from "@/context/cosmetics/CosmeticsProvider.tsx";
 import {useCosmeticsContext} from "@/hooks/cosmetic/useCosmeticsContext.ts";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 
+const queryClient = new QueryClient({
+        defaultOptions: {
+            queries: {
+                refetchInterval: 120000,
+                refetchOnWindowFocus: true,
+                refetchOnReconnect: true,
+                staleTime: 0,
+            },
+        },
+    }
+)
 
 
 function AppContent() {
@@ -112,13 +124,15 @@ function AppContentWrapper() {
 
 function App() {
     return (
-        <BrowserRouter>
-            <AuthProvider>
-                <CosmeticsProvider>
-                    <AppContentWrapper/>
-                </CosmeticsProvider>
-            </AuthProvider>
-        </BrowserRouter>
+        <QueryClientProvider client={queryClient}>
+            <BrowserRouter>
+                <AuthProvider>
+                    <CosmeticsProvider>
+                        <AppContentWrapper/>
+                    </CosmeticsProvider>
+                </AuthProvider>
+            </BrowserRouter>
+        </QueryClientProvider>
     )
 }
 

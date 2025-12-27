@@ -6,6 +6,7 @@ const keycloak = new Keycloak({
     clientId: window.APP_CONFIG?.KEYCLOAK_CLIENT_ID || import.meta.env.VITE_KC_CLIENT_ID || 'frontend-client'
 });
 
+
 async function initKeycloak(){
     try {
         await keycloak.init({
