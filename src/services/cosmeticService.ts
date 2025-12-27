@@ -54,6 +54,19 @@ export async function patchEquipCosmetic(cosmeticId: string) {
     return data;
 }
 
+export async function patchUnequipCosmetic(cosmeticId: string) {
+    const {data} = await axios.patch(
+        `/api/cosmetics/${cosmeticId}/unequip`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`,
+            }
+        }
+    )
+    return data;
+}
+
 export async function getEquippedCosmetic(userId: string) {
     const {data} = await axios.get<EquippedCosmeticItem[]>(
         `/api/cosmetics/users/${userId}/equipped`,

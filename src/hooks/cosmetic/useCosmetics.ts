@@ -4,7 +4,7 @@ import {
     getCosmetics,
     getEquippedCosmetic,
     getUserCosmetics,
-    patchEquipCosmetic,
+    patchEquipCosmetic, patchUnequipCosmetic,
     postCosmeticPurchase
 } from "@/services/cosmeticService.ts";
 import {toast} from "sonner";
@@ -67,6 +67,23 @@ export function useEquipCosmetics() {
         }
     });
 }
+
+export function useUnequipCosmetics() {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: (cosmeticId: string) => patchUnequipCosmetic(cosmeticId),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({queryKey: ["users"]});
+            await queryClient.invalidateQueries({queryKey: ["userCosmetics"]});
+            await queryClient.invalidateQueries({queryKey: ["equipped-cosmetics"]});
+        },
+        onError: () => {
+            toast.error("Something went wrong");
+
+        }
+    });
+}
+
 
 export function useEquippedCosmetics(userId: string, enabled: boolean = true) {
     const {isLoading, isError, data} = useQuery<EquippedCosmeticItem[]>({
