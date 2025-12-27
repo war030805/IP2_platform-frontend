@@ -87,8 +87,7 @@ export function LibraryPage(){
                         hoursPlayed={String(ownedGame.hoursPlayed)}
                         lastPlayed={ownedGame.lastPlayedTime.toLocaleDateString()}
                     />
-                ))
-                }
+                ))}
             </div>
 
         </div>
