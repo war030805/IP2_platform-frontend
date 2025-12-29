@@ -4,13 +4,16 @@ import type {achievement} from "@/model/achievement.ts";
 import type {userAchievement} from "@/model/userAchievement.ts";
 
 interface CardProps {
-    definition: achievement;
+    definition: achievement | undefined;
     progress?: userAchievement;
 }
 
 export function UserAchievementCard({ definition, progress }: CardProps) {
     const isUnlocked = !!progress?.unlockedAt;
     const currentProgress = progress?.currentProgress ?? 0;
+    if (!definition) {
+        return <></>
+    }
     const percentage = Math.min((currentProgress / definition.maxProgress) * 100, 100);
 
     return (
