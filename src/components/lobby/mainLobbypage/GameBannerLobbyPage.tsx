@@ -2,6 +2,8 @@ import type {Lobby} from "@/model/lobby.ts";
 import type {Game} from "@/model/game.ts";
 import {Button} from "@/components/ui/button.tsx";
 import {Clock, Globe, Lock, LogOut, Play, Users} from "lucide-react";
+import {useUser} from "@/hooks/user/useUser.ts";
+import {Error} from "@/components/shared/Error.tsx";
 
 interface GameBanerLobbyPageProps {
     lobby: Lobby
@@ -21,6 +23,12 @@ export function GameBannerLobbyPage({
                                        lobby, game, startGame, isPendingStartGame, leaveLobby, isPendingLeaveLobby,
                                        isHost, canStartGame, hasMinPlayers, setLobbyPrivacy, isPendingSetPrivacy
                                    }: GameBanerLobbyPageProps) {
+    const {user: host, isError} = useUser(lobby.hostId);
+
+    if (isError) {
+        return <Error name={"There went something wrong"}/>
+    }
+
     return (
         <div
             className="relative mt-7 w-full h-[18em] rounded-md overflow-hidden bg-[var(--card)] border border-slate-800">
@@ -102,7 +110,7 @@ export function GameBannerLobbyPage({
 
                 <div className="flex justify-between items-center mt-6">
                     <div className="text-sm text-gray-400">
-                        <p>Host: <span className="font-semibold">{lobby.hostId}</span></p>
+                        <p>Host: <span className="font-semibold">{host? host.displayName : lobby.hostId }</span></p>
                         <p>
                             Min players: {lobby.minPlayers} – Max players: {lobby.maxPlayers}
                         </p>
