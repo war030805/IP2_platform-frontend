@@ -1,4 +1,4 @@
-import {type ReactNode, useEffect, useState} from "react";
+import {type ReactNode, useEffect, useRef, useState} from "react";
 import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {AuthContext, type AuthContextType} from "@/context/AuthContext.tsx";
@@ -10,6 +10,7 @@ interface AuthProviderProps {
 export function AuthProvider({children}: AuthProviderProps) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+    const [isUpdatingToken, setIsUpdatingToken] = useState(false);
 
     useEffect(() => {
         const initAuth = async () => {
@@ -25,6 +26,25 @@ export function AuthProvider({children}: AuthProviderProps) {
         };
 
         initAuth();
+    }, []);
+
+    const intervalId=useRef(0)
+
+    useEffect(() => {
+        intervalId.current = window.setInterval(async () => {
+            if (!keycloak.authenticated) return;
+
+            setIsUpdatingToken(true);
+            try {
+                await keycloak.updateToken(30);
+            } catch  {
+                await keycloak.login();
+            } finally {
+                setIsUpdatingToken(false);
+            }
+        }, 10_000);
+
+        return () => window.clearInterval(intervalId.current)
     }, []);
 
     const login = async () => {
@@ -45,6 +65,7 @@ export function AuthProvider({children}: AuthProviderProps) {
         token: keycloak.token ?? null,
         login,
         logout,
+        isUpdatingToken,
     };
 
     if (isLoading) {
