@@ -1,3 +1,22 @@
+$background: #050816;
+$foreground: #f9fafb;
+$border: #1f2933;
+
+$sidebar: #020617;
+$sidebar-foreground: #e5e7eb;
+$sidebar-border: #111827;
+$sidebar-accent: #0f172a;
+$sidebar-primary: #3b82f6;
+
+$card: #020617;
+$card-foreground: #f9fafb;
+
+$primary: #3b82f6;
+$muted-foreground: #9ca3af;
+
+$input: #ffffff;
+
+$radius: 0.75rem;
 
 .cs-theme {
   .cs-main-container,
@@ -6,9 +25,9 @@
   .cs-conversation-list,
   .cs-message-list,
   .cs-message-input {
-    background: var(--background) !important;
-    color: var(--foreground) !important;
-    border-color: var(--border) !important;
+    background: $background !important;
+    color: $foreground !important;
+    border-color: $border !important;
   }
 
   .cs-main-container {
@@ -16,9 +35,9 @@
   }
 
   .cs-sidebar {
-    background: var(--sidebar) !important;
-    color: var(--sidebar-foreground) !important;
-    border-right: 1px solid var(--sidebar-border) !important;
+    background: $sidebar !important;
+    color: $sidebar-foreground !important;
+    border-right: 1px solid $sidebar-border !important;
     height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
@@ -27,93 +46,93 @@
 
   .cs-conversation {
     background: transparent !important;
-    color: var(--sidebar-foreground) !important;
-    border-bottom: 1px solid var(--sidebar-border) !important;
+    color: $sidebar-foreground !important;
+    border-bottom: 1px solid $sidebar-border !important;
 
     &:hover {
-      background: var(--sidebar-accent) !important;
+      background: $sidebar-accent !important;
     }
 
     &.cs-conversation--active {
-      background: color-mix(in srgb, var(--sidebar-primary) 18%, transparent) !important;
-      border-left: 3px solid var(--sidebar-primary) !important;
+      background: color-mix(in srgb, $sidebar-primary 18%, transparent) !important;
+      border-left: 3px solid $sidebar-primary !important;
+    }
+
+    .cs-conversation__name {
+      color: $sidebar-foreground;
     }
   }
 
   .cs-chat-container {
-    background: var(--background) !important;
+    background: $background !important;
   }
 
   .cs-message__content {
-    color: var(--card-foreground) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: var(--radius) !important;
+    color: $card-foreground !important;
+    border: 1px solid $border !important;
+    border-radius: $radius !important;
   }
 
   .cs-message--incoming {
     .cs-message__content {
-      background: var(--card) !important;
+      background: $card !important;
     }
   }
 
   .cs-message--outgoing {
     .cs-message__content {
-      background: color-mix(in srgb, var(--primary) 18%, var(--card)) !important;
-      border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+      background: color-mix(in srgb, $primary 18%, $card) !important;
+      border-color: color-mix(in srgb, $primary 35%, $border) !important;
     }
   }
 
   .cs-message__sender-name,
   .cs-message__sent-time {
-    color: var(--muted-foreground) !important;
+    color: $muted-foreground !important;
   }
 
   .cs-message-input {
-    border-top: 1px solid var(--border) !important;
+    border-top: 1px solid $border !important;
 
     &__content-editor-wrapper {
-      background: var(--input) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: var(--radius) !important;
+      background: $input !important;
+      border: 1px solid $border !important;
+      border-radius: $radius !important;
     }
 
     &__content-editor {
-      color: var(--foreground) !important;
-      background: var(--input) !important;
+      background: $input !important;
     }
   }
 
   .cs-button {
-    color: var(--foreground) !important;
+    color: $foreground !important;
+
     svg {
-      color: var(--foreground) !important;
+      color: $foreground !important;
     }
 
     &:hover {
-      background: color-mix(in srgb, var(--primary) 12%, transparent) !important;
+      background: color-mix(in srgb, $primary 12%, transparent) !important;
     }
   }
 
   .cs-conversation-header {
-    background: var(--card) !important;
-    color: var(--card-foreground) !important;
-    border-bottom: 1px solid var(--border) !important;
+    background: $card !important;
+    color: $card-foreground !important;
+    border-bottom: 1px solid $border !important;
 
     &__content {
-      color: var(--card-foreground) !important;
+      color: $card-foreground !important;
 
       .cs-conversation-header__user-name {
-        color: var(--card-foreground) !important;
+        color: $card-foreground !important;
+        background-color: transparent !important;
       }
 
       .cs-conversation-header__info {
-        color: var(--muted-foreground) !important;
+        color: $muted-foreground !important;
       }
-    }
-  }
-  .cs-conversation-header__content {
-    .cs-conversation-header__user-name {
-      background-color: transparent !important;
     }
   }
 
@@ -123,7 +142,6 @@
     flex-direction: column !important;
     min-height: 0 !important;
   }
-
 
   .cs-conversation-header {
     flex: 0 0 auto !important;
@@ -134,7 +152,6 @@
     min-height: 0 !important;
     overflow-y: auto !important;
   }
-
 
   .cs-message-list__scroll-wrapper {
     height: 100% !important;
