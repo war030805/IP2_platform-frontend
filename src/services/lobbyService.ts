@@ -112,3 +112,25 @@ export async function setLobbyPublic(id: string) {
             }
         })
 }
+
+export async function addBot(lobbyId: string) {
+    return await axios.patch<Lobby>(`/api/lobby/${lobbyId}/addBot`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+        )
+}
+
+export async function removeBot(lobbyId: string) {
+    return await axios.patch<Lobby>(`/api/lobby/${lobbyId}/removeBot`,
+        {},
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        }
+    )
+}

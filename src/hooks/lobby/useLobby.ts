@@ -1,11 +1,12 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {type Lobby, type LobbyPrivacySetter} from "@/model/lobby.ts";
 import {
+    addBot,
     createLobby,
     getAllLobbiesByGameId,
     getLobbyById,
     joinLobby,
-    leaveLobby,
+    leaveLobby, removeBot,
     setLobbyPrivacy
 } from "@/services/lobbyService.ts";
 import {useNavigate} from "react-router";
@@ -130,6 +131,44 @@ export function useSetLobbyPrivacy() {
         setLobbyPrivacyMutate,
         isPendingSetLobbyPrivacy,
         isErrorSetLobbyPrivacy,
+        error,
+    }
+}
+
+export function useAddBot() {
+    const queryClient = useQueryClient()
+    const {mutate: addBotMutate, isPending, isError, error} = useMutation({
+        mutationFn: (lobbyId: string) => addBot(lobbyId),
+        onSuccess: (data) => {
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby", data.data.gameId]}
+            )
+        },
+    });
+
+    return {
+        addBotMutate,
+        isPending,
+        isError,
+        error,
+    }
+}
+
+export function useRemoveBot() {
+    const queryClient = useQueryClient()
+    const {mutate: addBotMutate, isPending, isError, error} = useMutation({
+        mutationFn: (lobbyId: string) => removeBot(lobbyId),
+        onSuccess: (data) => {
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby", data.data.gameId]}
+            )
+        },
+    });
+
+    return {
+        addBotMutate,
+        isPending,
+        isError,
         error,
     }
 }

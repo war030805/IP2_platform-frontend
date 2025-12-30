@@ -8,6 +8,7 @@ export interface Lobby {
     members: string[];
     toGameUrl: string;
     privateLobby: boolean;
+    botCount: number;
 }
 
 
