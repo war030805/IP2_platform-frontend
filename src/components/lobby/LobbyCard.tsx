@@ -17,6 +17,8 @@ export function LobbyCard({ lobby }: LobbyProps) {
 
     const isLoading = isLoadingGame || isLoadingUser || isPending;
     const isError = isErrorGame || isErrorUser || isErrorJoinLobby;
+    const currentTotal = lobby.members.length + 1 + (lobby.botCount || 0);
+    const isFull = currentTotal >= lobby.maxPlayers;
 
     if (isError) {
         return <div>error</div>
@@ -31,15 +33,17 @@ export function LobbyCard({ lobby }: LobbyProps) {
                 <h2 className="text-lg">{game?.name}</h2>
                 <div className="flex gap-5 text-sm text-gray-500  ">
                     <div className="flex gap-1 items-center"><User size={16}/> Host: {user?.displayName}</div>
-                    <div className="flex gap-1 items-center"><Users size={16} /> {lobby.members.length+1}/{lobby.maxPlayers} players</div>
+                    <div className="flex gap-1 items-center"><Users size={16} /> {currentTotal}/{lobby.maxPlayers} players</div>
                 </div>
             </div>
             <Button
+                disabled={isFull || isPending}
                 onClick={() => {
                     joinLobby(lobby.id);
                 }}
+                variant={isFull ? "ghost" : "default"}
             >
-                Join
+                {isFull ? "Full" : "Join"}
             </Button>
         </div>
     )

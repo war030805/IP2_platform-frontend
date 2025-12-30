@@ -8,6 +8,7 @@ export interface Lobby {
     members: string[];
     toGameUrl: string;
     privateLobby: boolean;
+    botCount: number;
 }
 
 
@@ -21,4 +22,5 @@ export type LobbyPrivacySetter= Omit<Lobby,
     'members' |
     'toGameUrl' |
     'gameId' |
+    'botCount' |
     'hostId' >
