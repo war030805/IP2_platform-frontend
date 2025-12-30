@@ -9,6 +9,7 @@ export interface AuthContextType {
     token: string | null;
     login: () => Promise<void>;
     logout: () => Promise<void>;
+    isUpdatingToken: boolean;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
