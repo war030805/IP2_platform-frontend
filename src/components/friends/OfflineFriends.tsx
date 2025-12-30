@@ -62,7 +62,11 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
                             >
                                 <User className="w-4 h-4" />
                             </Button>
-                            <Button size="sm" variant="ghost">
+                            <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => navigate(`/chat?friendId=${friend.friendShipId.id}`)}
+                            >
                                 <MessageSquare className="w-4 h-4" />
                             </Button>
 

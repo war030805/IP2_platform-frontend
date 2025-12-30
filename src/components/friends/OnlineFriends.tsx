@@ -77,14 +77,20 @@ export function OnlineFriends({friends}: OnlineFriendsProps) {
                                 >
                                     <User className="w-4 h-4" />
                                 </Button>
-                                <Button size="sm" variant="outline" className="flex-1">
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="flex-1"
+                                    onClick={() => navigate(`/chat?friendId=${friend.friendShipId.id}`)}
+                                >
                                     <MessageSquare className="w-4 h-4 mr-1"/>
                                     Message
                                 </Button>
 
-                                <Button size="sm" variant="outline" className="flex-1">
-                                    Join
-                                </Button>
+                                {/*kunnen we later nog doen*/}
+                                {/*<Button size="sm" variant="outline" className="flex-1">*/}
+                                {/*    Join*/}
+                                {/*</Button>*/}
                             </div>
                         </div>
                     </Card>
