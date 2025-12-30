@@ -21,13 +21,13 @@ import {useAuth} from "@/hooks/auth/useAuth.ts";
 import createUserActivity from "@/model/userActivity.ts";
 import {LobbyAcceptLobbyInviteRedirectPage} from "@/pages/lobby/LobbyAcceptLobbyInviteRedirectPage.tsx";
 import {LobbyInvites} from "@/components/invites/LobbyInvites.tsx";
-import {ChatFriendListMessages} from "@/components/chat/friends/ChatFriendListMessages.tsx";
 import "@chatscope/chat-ui-kit-styles/dist/default/styles.min.css";
 import "@/styles/chat-chatscope.scss"
 import CustomizationShop from "@/pages/cosmetic/CustomzationShopPage.tsx";
 import {CosmeticsProvider} from "@/context/cosmetics/CosmeticsProvider.tsx";
 import {useCosmeticsContext} from "@/hooks/cosmetic/useCosmeticsContext.ts";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {FriendChatPage} from "@/pages/chat/FriendChatPage.tsx";
 
 const queryClient = new QueryClient({
         defaultOptions: {
@@ -86,7 +86,7 @@ function AppContent() {
                             <Route path="/profile/:id" element={<ProfilePage />} />
                             <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
                             <Route path="/friends" element={<FriendsPage/>}></Route>
-                            <Route path="/chat" element={<ChatFriendListMessages/>}></Route>
+                            <Route path="/chat" element={<FriendChatPage/>}></Route>
                             <Route path="/customization-shop" element={<CustomizationShop/>}></Route>
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />

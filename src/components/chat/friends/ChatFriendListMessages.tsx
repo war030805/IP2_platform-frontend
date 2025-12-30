@@ -1,24 +1,18 @@
-import {useFriends} from "@/hooks/friends/useFriends.ts";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {Conversation, ConversationList, MainContainer, Sidebar} from "@chatscope/chat-ui-kit-react";
 import {ChatFriendMessages} from "@/components/chat/friends/ChatFriendMessages.tsx";
+import type {Friend} from "@/model/friend.ts";
 
-export function ChatFriendListMessages() {
-    const { friends = [], isLoading, isError } = useFriends();
+interface ChatFriendListMessagesProps {
+    initialFriendId: string;
+    friends: Friend[];
+}
+export function ChatFriendListMessages({initialFriendId, friends}: ChatFriendListMessagesProps) {
 
-    const [friendshipId, setFriendshipId] = useState<string>("");
-
-    useEffect(() => {
-        if (!friendshipId && friends.length > 0) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            setFriendshipId(friends[0].friendShipId.id);
-        }
-    }, [friends, friendshipId]);
+    const [friendshipId, setFriendshipId] = useState<string>(initialFriendId);
 
     const selectedFriend = friends.find(f => f.friendShipId.id === friendshipId);
 
-    if (isLoading) return <p>Loading friends...</p>;
-    if (isError) return <p>Failed to load friends</p>;
     if (friends.length === 0) return <div>you have no friends</div>;
 
     return (
