@@ -4,7 +4,11 @@ import type {User, UserStatus,ProfileVisibility} from "@/model/user.ts";
 import type {userAchievement} from "@/model/userAchievement.ts";
 
 export async function getUserById(id: string){
-    const {data: user} = await axios.get<User>(`/api/users/${id}`);
+    const {data: user} = await axios.get<User>(`/api/users/${id}`,{
+        headers:{
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    });
     return user
 }
 
