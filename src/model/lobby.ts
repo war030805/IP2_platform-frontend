@@ -22,4 +22,5 @@ export type LobbyPrivacySetter= Omit<Lobby,
     'members' |
     'toGameUrl' |
     'gameId' |
+    'botCount' |
     'hostId' >
