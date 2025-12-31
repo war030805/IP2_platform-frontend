@@ -13,12 +13,9 @@ export function LoadingOverlay({message}: {message: string}) {
                     />
 
                     <h1 className="text-2xl font-bold">
-                        Processing your purchase...
+                        {message}...
                     </h1>
 
-                    <p className="text-gray-300 text-center">
-                        {message}
-                    </p>
                 </div>
             </div>
         </div>

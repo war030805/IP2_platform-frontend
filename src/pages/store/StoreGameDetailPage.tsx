@@ -29,9 +29,10 @@ export function StoreGameDetailPage() {
 
     return (
         <div>
+
             <div
                 onClick={() => navigate("/store")}
-                className="flex items-center gap-2 text-sm font-bold text-slate-400">
+                className="flex items-center gap-2 text-sm font-bold text-slate-400 cursor-pointer">
                 <ArrowLeft />
                 Go Back To store
             </div>

@@ -2,13 +2,9 @@ import {LobbyInviteToast} from "@/components/lobby/LobbyInviteToast.tsx";
 import {useGetLobbyInvitesInLast10Seconds, useSetLobbySeen} from "@/hooks/lobby/useLobbyInvite.ts";
 
 export function LobbyInvites() {
-    const {isError, isLoading, lobbyInvites}= useGetLobbyInvitesInLast10Seconds();
+    const {lobbyInvites}= useGetLobbyInvitesInLast10Seconds();
 
     const {setLobbySeen} = useSetLobbySeen()
-
-    if (isError) return <div>error</div>;
-
-    if (isLoading) return <div>loading...</div>;
 
     return (
         <>
