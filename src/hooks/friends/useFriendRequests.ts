@@ -22,11 +22,16 @@ export function useFriendRequests(){
     };
 }
 
-export function useSendFriendRequest() {
+export function useSendFriendRequest(
+    removeSendingId: (id:string) => void
+) {
     const queryClient = useQueryClient();
     return useMutation({
         mutationFn: (friendsUserId: string) => addFriendRequest(friendsUserId),
-        onSuccess: () => queryClient.invalidateQueries({ queryKey: ["friendRequests"] }),
+        onSuccess: (data) => {
+            removeSendingId(data.id.id)
+            queryClient.invalidateQueries({queryKey: ["friendRequests"]})
+        },
         onError: (error) => {
             if (axios.isAxiosError(error) && error.response?.status === 400) {
                 toast.error("Friend request already sent!");
