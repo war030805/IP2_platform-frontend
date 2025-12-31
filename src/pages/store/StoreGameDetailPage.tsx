@@ -21,7 +21,7 @@ export function StoreGameDetailPage() {
 
     const navigate = useNavigate();
 
-    if (isLoading) return <LoadingOverlay message={"Loading game"}/>
+    if (isLoading) return <LoadingOverlay title={"Loading game"}/>
     if (!gameId || isError || !game) return <Error name="Cannot load game"/>
 
     const owned = ownedGames?.some(ownedGame => ownedGame.gameDto.gameId === game.gameId) ?? false;
