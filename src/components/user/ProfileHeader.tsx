@@ -21,7 +21,7 @@ export function ProfileHeader({userId: profileOwnerId, userAchievements}: Profil
     const { user, isLoading: isUserLoading } = useUser(profileOwnerId);
     const { isFriend, isLoading: isLoadingFriend } = useIsFriendship(profileOwnerId);
     const { friendRequests } = useFriendRequests();
-    const sendRequest = useSendFriendRequest();
+    const sendRequest = useSendFriendRequest(()=> {});
     const { friends, isLoading, isError } = useFriends();
 
     const { ownedGames } = useLibrary();
