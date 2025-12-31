@@ -1,4 +1,4 @@
-import {CircleUser, Coins, Gamepad2, LogOut,} from "lucide-react";
+import {CircleUser, Coins, Gamepad2, LogOut} from "lucide-react";
 import {Cart} from "@/components/store/cart/Cart.tsx";
 import {useCart} from "@/context/useCart.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
