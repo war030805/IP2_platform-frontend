@@ -5,6 +5,7 @@ import {useState} from "react";
 import type {FriendRequestId} from "@/model/friend.ts";
 import {ConfirmDialog} from "@/components/store/cart/ConfirmDialog.tsx";
 import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
+import {Loader2} from "lucide-react";
 
 
 export function FriendRequests(){
@@ -12,6 +13,7 @@ export function FriendRequests(){
     const cancelRequest = useCancelFriendRequest();
     const acceptRequest = useAcceptFriendRequest();
 
+    const pending= cancelRequest.isPending || acceptRequest.isPending;
 
     const [confirmOpen, setConfirmOpen] = useState(false);
     const [selectedRequestId, setSelectedRequestId] = useState<FriendRequestId | null>(null);
@@ -59,16 +61,21 @@ export function FriendRequests(){
                                         </p>
                                     </div>
                                     <div className="flex gap-2">
-                                        <Button size="sm" className="bg-green-600 hover:bg-green-700" onClick={() => openConfirm("accept", request.id)}
+                                        <Button
+                                            disabled={pending}
+                                            size="sm"
+                                            className="bg-green-600 hover:bg-green-700"
+                                            onClick={() => openConfirm("accept", request.id)}
                                         >
-                                            Accept
+                                            {acceptRequest.isPending? <Loader2 className="h-4 w-4 animate-spin"/>: 'Accept'}
                                         </Button>
                                         <Button
+                                            disabled={pending}
                                             size="sm"
                                             variant="destructive"
                                             onClick={() => openConfirm("decline", request.id)}
                                         >
-                                            Decline
+                                            {cancelRequest.isPending? <Loader2 className="h-4 w-4 animate-spin"/>: 'Decline'}
                                         </Button>
 
                                         <ConfirmDialog
