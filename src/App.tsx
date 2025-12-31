@@ -29,6 +29,7 @@ import {useCosmeticsContext} from "@/hooks/cosmetic/useCosmeticsContext.ts";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {FriendChatPage} from "@/pages/chat/FriendChatPage.tsx";
 import {StoreGameDetailPage} from "@/pages/store/StoreGameDetailPage.tsx";
+import {UnauthenticatedPage} from "@/pages/user/UnauthenticatedPage.tsx";
 
 const queryClient = new QueryClient({
         defaultOptions: {
@@ -93,6 +94,7 @@ function AppContent() {
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />
                             <Route path="/lobby/invite/:lobbyId" element={<LobbyAcceptLobbyInviteRedirectPage/>} />
+                            <Route path="/unauthenticated" element={<UnauthenticatedPage/>}/>
                             <Route path="/" element={<Navigate to={"/store"}/>}/>
                         </Routes>
                     </main>
