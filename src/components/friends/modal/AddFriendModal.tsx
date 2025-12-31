@@ -9,12 +9,14 @@ import axios from "axios";
 import {useNavigate} from "react-router";
 import {User} from "lucide-react";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {useSendingListState} from "@/hooks/useListState.ts";
 
 
 export function AddFriendModal({open, onClose}: { open: boolean; onClose: () => void }) {
     const {users, isLoading} = useUsers();
     const {friends} = useFriends();
-    const sendRequest = useSendFriendRequest();
+    const {setSendingId, removeSendingId, isSending} = useSendingListState();
+    const sendRequest = useSendFriendRequest(removeSendingId);
     const navigate = useNavigate();
 
     const {userId: currentUserId} = useAuth();
@@ -33,6 +35,7 @@ export function AddFriendModal({open, onClose}: { open: boolean; onClose: () => 
         ?? [];
 
     const handleSendRequest = (userId: string) => {
+        setSendingId(userId);
         sendRequest.mutate(userId, {
             onError: (error) => {
                 if (axios.isAxiosError(error) && error.response?.status === 400) {
@@ -84,9 +87,9 @@ export function AddFriendModal({open, onClose}: { open: boolean; onClose: () => 
                                     <Button
                                         variant="secondary"
                                         onClick={() => handleSendRequest(u.id.id)}
-                                        disabled={sendRequest.isPending}
+                                        disabled={isSending(u.id.id)}
                                     >
-                                        {sendRequest.isPending ? "Sending..." : "Add"}
+                                        {isSending(u.id.id) ? "Sending..." : "Add"}
                                     </Button>
                                 )}
                             </div>

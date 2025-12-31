@@ -27,7 +27,7 @@ export async function getFriendRequestsForUser(){
 }
 
 export async function addFriendRequest(friendsUserId: string){
-    const { data: friendRequest } = await axios.post(
+    const { data: friendRequest } = await axios.post<FriendRequest>(
         `/api/friendship/sendFriendRequest/${friendsUserId}`,
         {},
         {
