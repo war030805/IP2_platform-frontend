@@ -8,8 +8,10 @@ import {Error} from "@/components/shared/Error.tsx";
 import {cn} from "@/lib/utils.ts";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {useCart} from "@/context/useCart.ts";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 export function StoreGameDetailPage() {
+    const {isAuthenticated} = useAuth()
     const {gameId} = useParams<{ gameId: string }>();
     const {isLoading, isError, game} = useGame(gameId!);
     const {ownedGames} = useLibrary();
@@ -83,29 +85,36 @@ export function StoreGameDetailPage() {
                 )
                 }
 
-                {inCart ? (
-                    <button
-                        className="mt-4 p-4 rounded-lg bg-gray-700/80 w-full flex items-center justify-center gap-2 font-bold opacity-40 disabled">
-                        ALREADY IN CART
-                    </button>
-                ) : (!owned ? (
-                        <button
-                            onClick={() => addToCart(gameId)}
-                            className="mt-4 p-4 rounded-lg bg-purple-700/80 w-full flex items-center justify-center gap-2 font-bold cursor-pointer hover:scale-99 hover:bg-purple-600/80 transition duration-500">
-                            <ShoppingCart/>
-                            Add To Cart
-                        </button>
-                    ) : (
+                { isAuthenticated && (
+                    inCart ? (
                         <button
                             className="mt-4 p-4 rounded-lg bg-gray-700/80 w-full flex items-center justify-center gap-2 font-bold opacity-40 disabled">
-                            OWNED
+                            ALREADY IN CART
                         </button>
+                    ) : (!owned ? (
+                            <button
+                                onClick={() => addToCart(gameId)}
+                                className="mt-4 p-4 rounded-lg bg-purple-700/80 w-full flex items-center justify-center gap-2 font-bold cursor-pointer hover:scale-99 hover:bg-purple-600/80 transition duration-500">
+                                <ShoppingCart/>
+                                Add To Cart
+                            </button>
+                        ) : (
+                            <button
+                                className="mt-4 p-4 rounded-lg bg-gray-700/80 w-full flex items-center justify-center gap-2 font-bold opacity-40 disabled">
+                                OWNED
+                            </button>
+                        )
+
                     )
 
+                )}
+                { isAuthenticated ? (
+                    <p className="mt-4 text-xs text-gray-600 text-center">One-time purchase • Instant access after payment</p>
+
+                ) : (
+                    <p className="mt-4 text-xs text-gray-600 text-center">To purchase game please login or register</p>
                 )
                 }
-
-                <p className="mt-4 text-xs text-gray-600 text-center">One-time purchase • Instant access after payment</p>
             </div>
 
 
