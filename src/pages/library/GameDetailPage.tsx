@@ -79,7 +79,7 @@ export function GameDetailPage() {
                     src={game.gameDto.image}
                     alt="game banner"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--background)]"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900"></div>
             </div>
 
             <div className="mt-10    grid grid-cols-4 gap-5">

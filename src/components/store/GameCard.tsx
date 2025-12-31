@@ -6,6 +6,8 @@ import type {Game} from "@/model/game.ts";
 import {AiFillHeart, AiFillStar, AiOutlineHeart, AiOutlineStar} from "react-icons/ai";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {useCart} from "@/context/useCart.ts";
+import {useNavigate} from "react-router";
+import formatPrice from "@/util/formatprice.ts";
 
 interface GameCardProps {
     game: Game;
@@ -14,7 +16,8 @@ interface GameCardProps {
 }
 
 export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
-    const {ownedGames} = useLibrary()
+    const {ownedGames} = useLibrary();
+    const navigate = useNavigate();
     const owned = ownedGames?.some(ownedGame => ownedGame.gameDto.gameId === game.gameId) ?? false;
 
     const { addToCart, cart } = useCart();
@@ -27,7 +30,9 @@ export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
             transition={{ duration: 0.3 }}
         >
             <Card className="rounded-2xl shadow-md overflow-hidden group">
-                <div className="overflow-hidden">
+                <div
+                    onClick={() => navigate(`/store/${game.gameId}`)}
+                    className="overflow-hidden cursor-pointer">
                     <div className="relative">
                         <img
                             src={game.image}
@@ -110,8 +115,4 @@ export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
             </Card>
         </motion.div>
     );
-}
-
-function formatPrice(price: number) {
-    return price % 1 === 0 ? `${price}.-` : price.toFixed(2);
 }

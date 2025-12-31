@@ -1,5 +1,5 @@
 window.APP_CONFIG = {
-    KEYCLOAK_URL: "PLACEHOLDER_KC_URL",
-    KEYCLOAK_REALM: "PLACEHOLDER_KC_REALM",
-    KEYCLOAK_CLIENT_ID: "PLACEHOLDER_KC_CLIENT_ID",
+    KEYCLOAK_URL: "http://localhost:8181",
+    KEYCLOAK_REALM: "integratie_j3",
+    KEYCLOAK_CLIENT_ID: "frontend-client",
 }

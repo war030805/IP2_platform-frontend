@@ -28,6 +28,7 @@ import {CosmeticsProvider} from "@/context/cosmetics/CosmeticsProvider.tsx";
 import {useCosmeticsContext} from "@/hooks/cosmetic/useCosmeticsContext.ts";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {FriendChatPage} from "@/pages/chat/FriendChatPage.tsx";
+import {StoreGameDetailPage} from "@/pages/store/StoreGameDetailPage.tsx";
 
 const queryClient = new QueryClient({
         defaultOptions: {
@@ -82,6 +83,7 @@ function AppContent() {
                         <LobbyInvites/>
                         <Routes>
                             <Route path="/store" element={<StorePage/>}></Route>
+                            <Route path="/store/:gameId" element={<StoreGameDetailPage/>}></Route>
                             <Route path="/library" element={<LibraryPage/>}></Route>
                             <Route path="/profile/:id" element={<ProfilePage />} />
                             <Route path="/profile-edit" element={<ProfileUpdateFormPage/>}/>
