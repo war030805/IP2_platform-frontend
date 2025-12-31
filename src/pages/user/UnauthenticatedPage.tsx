@@ -1,8 +1,12 @@
 import {ArrowRight, Lock} from "lucide-react";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {useNavigate} from "react-router";
 
 export function UnauthenticatedPage() {
-    const {login} = useAuth();
+    const {login, isAuthenticated} = useAuth();
+    const navigate = useNavigate();
+
+    if(isAuthenticated) navigate("/store");
 
     return (
         <div className="p-12 w-175 mx-auto flex flex-col items-center justify-center bg-slate-700/40 rounded-lg border-1 border-slate-500/40">
