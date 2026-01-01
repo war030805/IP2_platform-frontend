@@ -7,20 +7,22 @@ import {useAchievements} from "@/hooks/achievements/useAchievements.ts";
 import {LobbyList} from "@/components/lobby/LobbyList.tsx";
 import {useLobbyByGameId, useMakeLobby} from "@/hooks/lobby/useLobby.ts";
 import {useUserAchievements} from "@/hooks/user/useUserAchievement.ts";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {Error} from "@/components/shared/Error.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
 
 
 export function GameDetailPage() {
+    const {isAuthenticated, redirectUnauthenticated} = useAuth();
     const navigate = useNavigate()
     const [searchParams] = useSearchParams();
     const {ownedGames} = useLibrary();
-
 
     const gameId = searchParams.get("id")
     const game = ownedGames?.filter(g => g.gameDto.gameId === gameId)[0];
 
 
     const {lobbies, isError: isErrorLobby, isLoading: isLoadingLobbies} = useLobbyByGameId(gameId)
-
     const {isError: isErrorAchievements, achievements, isLoading} = useAchievements(gameId);
 
     const {
@@ -34,16 +36,17 @@ export function GameDetailPage() {
 
     const {createLobbyMutate, isError, isPending} = useMakeLobby()
 
+    if(!isAuthenticated) redirectUnauthenticated();
 
     if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isError) {
         if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isErrorUserAchievements || achievements == undefined) {
             return (
-                <div>Error</div>
+                <Error name={"Could not load achievements"}/>
             )
         }
 
         if (isLoading || isLoadingLobbies || isLoadingUserAchievements || isPending) {
-            return (<div>Loading...</div>)
+            return (<Loading name="Loading..."/>)
         }
     }
 
@@ -79,7 +82,7 @@ export function GameDetailPage() {
                     src={game.gameDto.image}
                     alt="game banner"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--background)]"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900"></div>
             </div>
 
             <div className="mt-10    grid grid-cols-4 gap-5">

@@ -6,6 +6,9 @@ import type {Game} from "@/model/game.ts";
 import {AiFillHeart, AiFillStar, AiOutlineHeart, AiOutlineStar} from "react-icons/ai";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {useCart} from "@/context/useCart.ts";
+import {useNavigate} from "react-router";
+import formatPrice from "@/util/formatprice.ts";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 interface GameCardProps {
     game: Game;
@@ -14,7 +17,9 @@ interface GameCardProps {
 }
 
 export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
-    const {ownedGames} = useLibrary()
+    const {isAuthenticated} = useAuth()
+    const {ownedGames} = useLibrary();
+    const navigate = useNavigate();
     const owned = ownedGames?.some(ownedGame => ownedGame.gameDto.gameId === game.gameId) ?? false;
 
     const { addToCart, cart } = useCart();
@@ -27,24 +32,29 @@ export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
             transition={{ duration: 0.3 }}
         >
             <Card className="rounded-2xl shadow-md overflow-hidden group">
-                <div className="overflow-hidden">
+                <div
+                    onClick={() => navigate(`/store/${game.gameId}`)}
+                    className="overflow-hidden cursor-pointer">
                     <div className="relative">
                         <img
                             src={game.image}
                             alt={game.name}
                             className="w-full h-40 object-cover transition-transform duration-300 ease-out group-hover:scale-110"
                         />
+                        { isAuthenticated && (
+                            <button
+                                className="absolute top-2 right-2 text-3xl transition transform hover:scale-110"
+                                onClick={() => onToggleFavorite(game.gameId)}
+                            >
+                                {isFavorite ? (
+                                    <AiFillHeart className="text-red-500 drop-shadow-md" />
+                                ) : (
+                                    <AiOutlineHeart className="text-white drop-shadow-md" />
+                                )}
+                            </button>
+                        )
+                        }
 
-                        <button
-                            className="absolute top-2 right-2 text-3xl transition transform hover:scale-110"
-                            onClick={() => onToggleFavorite(game.gameId)}
-                        >
-                            {isFavorite ? (
-                                <AiFillHeart className="text-red-500 drop-shadow-md" />
-                            ) : (
-                                <AiOutlineHeart className="text-white drop-shadow-md" />
-                            )}
-                        </button>
                     </div>
                 </div>
 
@@ -94,24 +104,24 @@ export function GameCard({ game, isFavorite, onToggleFavorite}: GameCardProps) {
                             <p className="text-gray-500">OWNED</p>
                         )}
 
-                        {!owned && !inCart && (
-                            <Button onClick={() => addToCart(game.gameId)}>
-                                Add To Cart
-                            </Button>
+                        { isAuthenticated && (
+                            !owned && !inCart && (
+                                <Button onClick={() => addToCart(game.gameId)}>
+                                    Add To Cart
+                                </Button>
+                            )
                         )}
 
-                        {!owned && inCart && (
-                            <Button disabled className="opacity-50">
-                                In Cart
-                            </Button>
+                        { isAuthenticated && (
+                            !owned && inCart && (
+                                <Button disabled className="opacity-50">
+                                    In Cart
+                                </Button>
+                            )
                         )}
                     </div>
                 </CardContent>
             </Card>
         </motion.div>
     );
-}
-
-function formatPrice(price: number) {
-    return price % 1 === 0 ? `${price}.-` : price.toFixed(2);
 }

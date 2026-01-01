@@ -6,8 +6,12 @@ import {useStartGame} from "@/hooks/game/useStartGame.ts";
 import {useGame} from "@/hooks/game/useGame.ts";
 import {MainLobbyPage} from "@/components/lobby/mainLobbypage/MainLobbyPage.tsx";
 import {LobbyChatPanel} from "@/components/lobby/LobbyChatPanel.tsx";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {Error} from "@/components/shared/Error.tsx";
 
 export function LobbyPage() {
+    const {isAuthenticated, redirectUnauthenticated} = useAuth()
+
     const {lobbyId} = useParams();
     const {isError: isErrorLobby, lobby, isLoading:isLoadingLobby} = useLobbyGetLobby(lobbyId? lobbyId : "");
 
@@ -38,16 +42,18 @@ export function LobbyPage() {
         return <Loader />;
     }
 
+    if(!isAuthenticated) redirectUnauthenticated();
+
     if (isErrorLobby || isErrorStartGame || isErrorGame || isErrorLeaveLobby || isErrorSetLobbyPrivacy) {
-        return <div>Error</div>;
+        return <Error name={"An unexpected error occured"}/>;
     }
 
     if (!lobby) {
-        return <div>error...</div>;
+        return <Error name={"Could not load lobby"}/>;
     }
 
     if (!game) {
-        return <div>error...</div>;
+        return <Error name={"Could not find game"}/>;
     }
 
 

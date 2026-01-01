@@ -2,6 +2,7 @@ import {type ReactNode, useEffect, useRef, useState} from "react";
 import {checkIfUserIsLoggedIn} from "@/auth/authUtils.ts";
 import keycloak from "@/auth/keycloak.ts";
 import {AuthContext, type AuthContextType} from "@/context/AuthContext.tsx";
+import {useNavigate} from "react-router";
 
 interface AuthProviderProps {
     children: ReactNode;
@@ -11,15 +12,16 @@ export function AuthProvider({children}: AuthProviderProps) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [isUpdatingToken, setIsUpdatingToken] = useState(false);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const initAuth = async () => {
             const loggedIn = checkIfUserIsLoggedIn();
 
-            if (!loggedIn) {
-                await keycloak.login();
-            } else {
+            if (loggedIn) {
                 setIsAuthenticated(true);
+            } else{
+                setIsAuthenticated(false);
             }
 
             setIsLoading(false);
@@ -55,6 +57,12 @@ export function AuthProvider({children}: AuthProviderProps) {
         await keycloak.logout();
     };
 
+    const redirectUnauthenticated = () => {
+        if(!isAuthenticated){
+            navigate("/unauthenticated");
+        }
+    }
+
 
     const value: AuthContextType = {
         isAuthenticated,
@@ -66,6 +74,7 @@ export function AuthProvider({children}: AuthProviderProps) {
         login,
         logout,
         isUpdatingToken,
+        redirectUnauthenticated
     };
 
     if (isLoading) {
