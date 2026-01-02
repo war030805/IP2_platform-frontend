@@ -37,7 +37,7 @@ export function PurchaseLibrary({orderId}: PurchaseLibraryProps) {
     return (
         <>
             {(isLoading || !isCompleted) && <LoadingOverlay title="Purchasing" message={"Please wait while we confirm your payment.\n" +
-                "                        Don&apos;t close this window."}/>}
+                "Dont close this window."}/>}
             <Library
                 showOverlay={showOverlay && (isCompleted?? false) && !isLoading}
                 setClosed={setClosed}

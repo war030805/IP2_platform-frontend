@@ -10,17 +10,28 @@ import {GameCard} from "@/components/library/GameCard.tsx";
 interface LibraryProps {
     showOverlay: boolean;
     setClosed: (show: boolean) => void;
-    success:boolean
+    success: boolean,
+    setHasGames?: (hasGames: boolean) => void
 }
 
-export function Library({success, showOverlay, setClosed}: LibraryProps) {
+export function Library({
+                            success,
+                            showOverlay,
+                            setClosed,
+                            setHasGames= () => {}
+                        }: LibraryProps) {
 
-    const { ownedGames } = useLibrary();
 
-    const {isLoadingAllAchievements, isErrorAllAchievements, userAchievements} = useAllUserAchievements(keycloak.tokenParsed?.sub?? "")
 
-    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt!=null).length;
+    const {ownedGames} = useLibrary((hasGames) => setHasGames(hasGames));
 
+    const {
+        isLoadingAllAchievements,
+        isErrorAllAchievements,
+        userAchievements
+    } = useAllUserAchievements(keycloak.tokenParsed?.sub ?? "")
+
+    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt != null).length;
 
 
     if (isLoadingAllAchievements) {
@@ -33,7 +44,7 @@ export function Library({success, showOverlay, setClosed}: LibraryProps) {
 
     return (
         <div>
-            {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)} />}
+            {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)}/>}
 
             <h1 className="text-2xl font-bold">
                 My Library
@@ -83,10 +94,12 @@ export function Library({success, showOverlay, setClosed}: LibraryProps) {
                         genre={ownedGame.gameDto.genres.join(" ")}
                         percentageComplete="48"
                         hoursPlayed={String(ownedGame.hoursPlayed)}
-                        lastPlayed={ownedGame.lastPlayedTime? ownedGame.lastPlayedTime.toISOString() : "never"}
+                        lastPlayed={ownedGame.lastPlayedTime ? ownedGame.lastPlayedTime.toISOString() : "never"}
                     />
                 ))}
             </div>
+
+            {ownedGames?.length === 0}
 
         </div>
     )
