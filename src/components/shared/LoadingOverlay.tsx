@@ -1,6 +1,11 @@
 import {Loader2} from "lucide-react";
 
-export function LoadingOverlay({message}: {message: string}) {
+interface LoadingOverlayProps{
+    title: string;
+    message?: string;
+}
+
+export function LoadingOverlay({title, message}: LoadingOverlayProps) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
@@ -13,7 +18,7 @@ export function LoadingOverlay({message}: {message: string}) {
                     />
 
                     <h1 className="text-2xl font-bold">
-                        Processing your purchase...
+                        {title}...
                     </h1>
 
                     <p className="text-gray-300 text-center">

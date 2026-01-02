@@ -7,10 +7,14 @@ import {useAchievements} from "@/hooks/achievements/useAchievements.ts";
 import {LobbyList} from "@/components/lobby/LobbyList.tsx";
 import {useLobbyByGameId, useMakeLobby} from "@/hooks/lobby/useLobby.ts";
 import {useUserAchievements} from "@/hooks/user/useUserAchievement.ts";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {Error} from "@/components/shared/Error.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
 import {useStatistics} from "@/hooks/statistics/useStatistics.ts";
 
 
 export function GameDetailPage() {
+    const {isAuthenticated, redirectUnauthenticated} = useAuth();
     const navigate = useNavigate()
     const [searchParams] = useSearchParams();
     const {ownedGames} = useLibrary();
@@ -38,16 +42,17 @@ export function GameDetailPage() {
 
     const {createLobbyMutate, isError, isPending} = useMakeLobby()
 
+    if(!isAuthenticated) redirectUnauthenticated();
 
     if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isError) {
         if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isErrorUserAchievements || achievements == undefined || isErrorStatistics) {
             return (
-                <div>Error</div>
+                <Error name={"Could not load achievements"}/>
             )
         }
 
         if (isLoading || isLoadingLobbies || isLoadingUserAchievements || isPending || isLoadingStatistics) {
-            return (<div>Loading...</div>)
+            return (<Loading name="Loading..."/>)
         }
     }
 
@@ -93,7 +98,7 @@ export function GameDetailPage() {
                     src={game.gameDto.image}
                     alt="game banner"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--background)]"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-slate-900"></div>
             </div>
 
             <div className="mt-10 grid grid-cols-5 gap-5 items-stretch">
@@ -188,6 +193,8 @@ export function GameDetailPage() {
             </div>
 
             <LobbyList lobbies={lobbies}/>
+
+
             <UserAchievementList achievements={achievements?? []} userAchievement={displayedUserAchievements}/>
         </div>
     )

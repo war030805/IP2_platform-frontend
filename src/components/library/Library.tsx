@@ -9,16 +9,34 @@ import {useStatisticSummary} from "@/hooks/statistics/useStatistics.ts";
 interface LibraryProps {
     showOverlay: boolean;
     setClosed: (show: boolean) => void;
-    success:boolean
+    success: boolean,
+    setHasGames?: (hasGames: boolean) => void
 }
 
-export function Library({success, showOverlay, setClosed}: LibraryProps) {
+export function Library({
+                            success,
+                            showOverlay,
+                            setClosed,
+                            setHasGames= () => {}
+                        }: LibraryProps) {
+
 
     const { ownedGames } = useLibrary();
 
     const { isLoading, isError, statisticSummary } = useStatisticSummary()
+    const {ownedGames} = useLibrary((hasGames) => setHasGames(hasGames));
+
+    const {
+        isLoadingAllAchievements,
+        isErrorAllAchievements,
+        userAchievements
+    } = useAllUserAchievements(keycloak.tokenParsed?.sub ?? "")
+
+    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt != null).length;
 
     if (isLoading) {
+
+    if (isLoadingAllAchievements) {
         return <Loading name={"loading"}/>
     }
 
@@ -33,7 +51,7 @@ export function Library({success, showOverlay, setClosed}: LibraryProps) {
 
     return (
         <div>
-            {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)} />}
+            {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)}/>}
 
             <h1 className="text-2xl font-bold">
                 My Library
@@ -96,6 +114,8 @@ export function Library({success, showOverlay, setClosed}: LibraryProps) {
                     );
                 })}
             </div>
+
+            {ownedGames?.length === 0}
 
         </div>
     )

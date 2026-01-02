@@ -1,13 +1,19 @@
 import {useParams} from "react-router";
 import {useLeaveLobby, useLobbyGetLobby, useSetLobbyPrivacy} from "@/hooks/lobby/useLobby.ts";
-import {Loader} from "lucide-react";
-import {useEffect, useRef} from "react";
+import {useState} from "react";
 import {useStartGame} from "@/hooks/game/useStartGame.ts";
 import {useGame} from "@/hooks/game/useGame.ts";
 import {MainLobbyPage} from "@/components/lobby/mainLobbypage/MainLobbyPage.tsx";
 import {LobbyChatPanel} from "@/components/lobby/LobbyChatPanel.tsx";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {Error} from "@/components/shared/Error.tsx";
+import {useLobbyWatcher} from "@/hooks/lobby/useLobbyWatcher.ts";
+import {GameLinkOverlay} from "@/components/lobby/overlay/GameLinkOverlay.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
 
 export function LobbyPage() {
+    const {isAuthenticated, redirectUnauthenticated} = useAuth()
+
     const {lobbyId} = useParams();
     const {isError: isErrorLobby, lobby, isLoading:isLoadingLobby} = useLobbyGetLobby(lobbyId? lobbyId : "");
 
@@ -19,35 +25,29 @@ export function LobbyPage() {
 
     const {isPendingSetLobbyPrivacy, isErrorSetLobbyPrivacy, setLobbyPrivacyMutate} = useSetLobbyPrivacy()
 
-    const hasOpenedGameRef = useRef(false);
 
-    useEffect(() => {
-        if (!lobby) return;
+    const [openGameLinkOverlay, setOpenGameLinkOverlay] = useState(false);
 
-        if (
-            lobby.lobbyStatus === "PLAYING" &&
-            !hasOpenedGameRef.current &&
-            lobby.toGameUrl
-        ) {
-            hasOpenedGameRef.current = true;
-            window.open(lobby.toGameUrl, "_blank");
-        }
-    }, [lobby]);
+    useLobbyWatcher(lobby, () => setOpenGameLinkOverlay(true))
+
+    
 
     if (isLoadingLobby || isLoadingGame) {
-        return <Loader />;
+        return <Loading name={"loading"}/>
     }
 
+    if(!isAuthenticated) redirectUnauthenticated();
+
     if (isErrorLobby || isErrorStartGame || isErrorGame || isErrorLeaveLobby || isErrorSetLobbyPrivacy) {
-        return <div>Error</div>;
+        return <Error name={"An unexpected error occured"}/>;
     }
 
     if (!lobby) {
-        return <div>error...</div>;
+        return <Error name={"Could not load lobby"}/>;
     }
 
     if (!game) {
-        return <div>error...</div>;
+        return <Error name={"Could not find game"}/>;
     }
 
 
@@ -72,6 +72,12 @@ export function LobbyPage() {
                     isPendingSetPrivacy={isPendingSetLobbyPrivacy}
                 />
                 <LobbyChatPanel lobby={lobby}/>
+                {openGameLinkOverlay && (
+                    <GameLinkOverlay
+                        gameUrl={lobby.toGameUrl}
+                        onClose={() => setOpenGameLinkOverlay(false)}
+                    />)
+                }
             </div>
         </div>
 

@@ -5,11 +5,13 @@ import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
 import type {CosmeticItem} from "@/model/cosmeticItem.ts";
 import ConfirmPurchaseModal from "@/components/cosmetic/ConfirmPurchaseModal.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
+import {Error} from "@/components/shared/Error.tsx";
 
 type TabType = 'ALL' | 'BACKGROUND' | 'FRAME' | 'ICON';
 
 export default function CustomizationShop() {
-    const {userId} = useAuth()
+    const {userId, isAuthenticated, redirectUnauthenticated} = useAuth()
     const { user } = useUser(userId!);
     const [tab, setTab] = useState<TabType>('ALL');
     const [selectedItem, setSelectedItem] = useState<CosmeticItem | null>(null);
@@ -19,9 +21,10 @@ export default function CustomizationShop() {
     const purchaseMutation  = usePurchaseCosmetic()
     const { isLoading: isLoadingUserCosmetics, data: ownedCosmetics } = useUserCosmetics();
 
+    if(!isAuthenticated) redirectUnauthenticated();
 
-    if (isLoading || isLoadingUserCosmetics) return <p>Loading cosmetics...</p>;
-    if (isError || !cosmetics || purchaseMutation.isError) return <p>Failed to load cosmetics.</p>;
+    if (isLoading || isLoadingUserCosmetics) return <Loading name="Loading cosmetics..."/>;
+    if (isError || !cosmetics || purchaseMutation.isError) return <Error name={"Could not load cosmetics"}/>;
 
     const filtered = cosmetics.filter(item => tab === 'ALL' || item.type === tab);
 

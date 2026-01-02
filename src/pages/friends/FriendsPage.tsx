@@ -6,13 +6,19 @@ import {useFriends} from "@/hooks/friends/useFriends.ts";
 import {useState} from "react";
 import {AddFriendModal} from "@/components/friends/modal/AddFriendModal.tsx";
 import {FriendRequests} from "@/components/friends/FriendRequests.tsx";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {Loading} from "@/components/shared/Loading.tsx";
+import {Error} from "@/components/shared/Error.tsx";
 
 export function FriendsPage(){
+    const {isAuthenticated, redirectUnauthenticated} = useAuth();
     const { friends, isLoading, isError } = useFriends();
     const [open, setOpen] = useState(false);
 
-    if (isLoading) return <p>Loading friends...</p>;
-    if (isError) return <p>Failed to load friends</p>;
+    if(!isAuthenticated) redirectUnauthenticated();
+
+    if (isLoading) return <Loading name={"Loading..."}/>;
+    if (isError) return <Error name={"Failed to load friends"}/>;
 
     const onlineFriends = friends.filter(
         f => f.status === "ONLINE"

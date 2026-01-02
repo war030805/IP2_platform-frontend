@@ -1,6 +1,7 @@
 import {SidebarMenuButton, SidebarMenuItem} from "@/components/ui/sidebar.tsx";
 import type {ReactElement} from "react";
 import {useNavigate} from "react-router";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
 
 
 interface SidebarItemProps {
@@ -11,6 +12,7 @@ interface SidebarItemProps {
 }
 
 export function SidebarItem({icon, title, navigateTo, badge}: SidebarItemProps) {
+    const {isAuthenticated} = useAuth()
     const navigate = useNavigate();
 
     return (
@@ -23,7 +25,8 @@ export function SidebarItem({icon, title, navigateTo, badge}: SidebarItemProps) 
                 >
                     {icon}
                     <span className="font-bold">{title}</span>
-                    {badge && (
+
+                    {badge && isAuthenticated && (
                         <span className="ml-auto rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
                             {badge}
                         </span>

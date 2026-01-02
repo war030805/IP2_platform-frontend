@@ -37,8 +37,9 @@ export function Cart() {
 
     return (
         <>
-            <Button onClick={() => setOpen(true)} className="bg-white text-black font-bold">
-                Cart
+            <Button onClick={() => setOpen(true)} className="bg-white text-black font-bold cursor-pointer hover:bg-white hover:scale-95 transition duration-500">
+                <ShoppingCart/>
+                Shopping Cart
             </Button>
 
             <Sheet open={open} onOpenChange={setOpen}>

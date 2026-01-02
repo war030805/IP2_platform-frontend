@@ -1,8 +1,11 @@
 import {useParams} from "react-router";
 import {useJoinLobby} from "@/hooks/lobby/useLobby.ts";
 import {useEffect, useRef} from "react";
+import {useAuth} from "@/hooks/auth/useAuth.ts";
+import {Error} from "@/components/shared/Error.tsx";
 
 export function LobbyAcceptLobbyInviteRedirectPage() {
+    const {isAuthenticated, redirectUnauthenticated} = useAuth()
     const {lobbyId} = useParams();
 
     const {join: joinLobby, isError:isErrorJoinLobby } = useJoinLobby()
@@ -18,8 +21,10 @@ export function LobbyAcceptLobbyInviteRedirectPage() {
     }, [lobbyId, joinLobby]);
 
     if (isErrorJoinLobby) {
-        return <div>Error joining lobby</div>;
+        return <Error name={"Could not join lobby"}/>;
     }
+
+    if(isAuthenticated) redirectUnauthenticated()
 
     return <div></div>
 }

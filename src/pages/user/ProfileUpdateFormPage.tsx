@@ -14,6 +14,8 @@ import {useEffect} from "react";
 import type {ProfileVisibility, User, UserStatus} from "@/model/user.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {UserCosmeticsOverview} from "@/components/user/UserCosmeticsOverview.tsx";
+import {LoadingOverlay} from "@/components/shared/LoadingOverlay.tsx";
+import {Error} from "@/components/shared/Error.tsx";
 
 
 const formSchema = z.object({
@@ -31,7 +33,7 @@ const formSchema = z.object({
 })
 
 export function ProfileUpdateFormPage() {
-    const {userId} = useAuth()
+    const {userId, isAuthenticated, redirectUnauthenticated} = useAuth()
     const {user} = useUser(userId!);
     const navigate = useNavigate()
     const {
@@ -78,6 +80,8 @@ export function ProfileUpdateFormPage() {
 
     const {updateUser, isPending, isError, error} = useUpdateUser()
 
+    if(!isAuthenticated) redirectUnauthenticated();
+
     function onSubmit(values: z.infer<typeof formSchema>) {
         if (!userId) {
             return;
@@ -110,10 +114,9 @@ export function ProfileUpdateFormPage() {
 
     }
 
-    if (isPending || isPendingUpdatingProfileVisibility) return <p>Loading ...</p>
+    if (isPending || isPendingUpdatingProfileVisibility) return <LoadingOverlay title="Updating profile visibility"/>
 
-    if (isError || isErrorUpdatingProfileVisibility) return <p>Error has
-        occured: {error?.message || errorUpdatingProfileVisibility?.message}</p>
+    if (isError || isErrorUpdatingProfileVisibility) return <Error name={`Error has occured: ${error?.message || errorUpdatingProfileVisibility?.message}`}/>
 
     return (
         <div className="w-[70%] m-auto">

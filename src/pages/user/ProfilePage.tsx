@@ -8,13 +8,15 @@ import {useIsFriendship} from "@/hooks/friends/useFriends.ts";
 import {canViewSection} from "@/model/user.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {useAllUserAchievements} from "@/hooks/user/useUserAchievement.ts";
+import {Error} from "@/components/shared/Error.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
 
 export function ProfilePage() {
+    const {isAuthenticated,userId, redirectUnauthenticated} = useAuth();
     const {id} = useParams<{ id: string }>();
     const safeId = id ?? "";
 
     const {user, isLoading: userLoading} = useUser(safeId);
-    const {userId} = useAuth()
 
     const isOwnProfile = safeId === userId;
 
@@ -22,11 +24,9 @@ export function ProfilePage() {
 
     const {isFriend = false, isLoading: friendLoading} = useIsFriendship(safeId);
 
-    if (isErrorAllAchievements) {
-        return (<div>error</div>)
-    }
-
-    if (!id || userLoading || friendLoading || !user || isLoadingAllAchievements) return <p>Loading...</p>;
+    if(!isAuthenticated) redirectUnauthenticated();
+    if (isErrorAllAchievements) return <Error name="Could not load achievements"/>
+    if (!id || userLoading || friendLoading || !user || isLoadingAllAchievements) return <Loading name="Loading profile..."/>;
 
     const canViewAchievements = canViewSection(
         isOwnProfile,
@@ -59,7 +59,9 @@ export function ProfilePage() {
 
                     {userAchievements?.length == 0 && (
                         <div>
-                            you have no achievements yet.
+                            {isOwnProfile
+                                ? "You have no achievements yet."
+                                : "This user has no achievements yet."}
                         </div>
                     )}
                 </>
