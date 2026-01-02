@@ -16,13 +16,20 @@ export interface StatisticSummary {
     totalHoursPlayedAllGames: number;
     averageHoursPlayed: number;
     totalDaysPlayed: number;
+    highestWinLossGame: GameWinLoss | null; // Nieuw toegevoegd
 }
 
 export interface GameStatistic {
     gameId: string;
-    completion: number;
+    completion: number; // Percentage (bijv. 85)
     lastPlayed: string;
     hoursPlayed: number;
     totalAchievements: number;
     unlockedAchievements: number;
+}
+
+export interface GameWinLoss {
+    gameId: string;
+    gameName: string;
+    winLossRatio: number;
 }

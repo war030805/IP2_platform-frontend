@@ -30,6 +30,7 @@ import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {FriendChatPage} from "@/pages/chat/FriendChatPage.tsx";
 import {StoreGameDetailPage} from "@/pages/store/StoreGameDetailPage.tsx";
 import {UnauthenticatedPage} from "@/pages/user/UnauthenticatedPage.tsx";
+import {StatisticsPage} from "@/pages/statistics/StatisticsPage.tsx";
 
 const queryClient = new QueryClient({
         defaultOptions: {
@@ -95,6 +96,7 @@ function AppContent() {
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />
                             <Route path="/lobby/invite/:lobbyId" element={<LobbyAcceptLobbyInviteRedirectPage/>} />
                             <Route path="/unauthenticated" element={<UnauthenticatedPage/>}/>
+                            <Route path="/statistics" element={<StatisticsPage/>}/>
                             <Route path="/" element={<Navigate to={"/store"}/>}/>
                         </Routes>
                     </main>
