@@ -32,11 +32,6 @@ export function Library({
         return <Error name={"error"}/>
     }
 
-    function formatDateOnly(date?: string) {
-        if (!date) return "never";
-        return new Date(date).toLocaleDateString();
-    }
-
     return (
         <div>
             {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)}/>}
@@ -88,16 +83,8 @@ export function Library({
                     return (
                         <GameCard
                             key={ownedGame.gameDto.gameId}
-                            gameId={ownedGame.gameDto.gameId}
-                            rating={String(ownedGame.gameDto.rating)}
-                            name={ownedGame.gameDto.name}
-                            imageUrl={ownedGame.gameDto.image}
-                            genre={ownedGame.gameDto.genres.join(" ")}
-                            percentageComplete={String(gameStat?.completion ?? 0)}
-                            hoursPlayed={gameStat?.hoursPlayed ?? 0}
-                            lastPlayed={formatDateOnly(gameStat?.lastPlayed)}
-                            unlockedAchievements={gameStat?.unlockedAchievements ?? 0}
-                            totalAchievements={gameStat?.totalAchievements ?? 0}
+                            game={ownedGame.gameDto}
+                            stats={gameStat}
                         />
                     );
                 })}
