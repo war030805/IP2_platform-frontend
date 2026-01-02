@@ -5,11 +5,13 @@ import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {UserAchievementList} from "@/components/achievement/UserAchievementList.tsx";
 import {useAchievements} from "@/hooks/achievements/useAchievements.ts";
 import {LobbyList} from "@/components/lobby/LobbyList.tsx";
-import {useLobbyByGameId, useMakeLobby} from "@/hooks/lobby/useLobby.ts";
+import {useLeaveLobby, useLobbyByGameId, useMakeLobby} from "@/hooks/lobby/useLobby.ts";
 import {useUserAchievements} from "@/hooks/user/useUserAchievement.ts";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {Error} from "@/components/shared/Error.tsx";
 import {Loading} from "@/components/shared/Loading.tsx";
+import {IsAlreadyPartOfLobbiesDialog} from "@/components/lobby/dialog/IsAlreadyPartOfLobbiesDialog.tsx";
+import {useState} from "react";
 import {useStatistics} from "@/hooks/statistics/useStatistics.ts";
 
 
@@ -40,25 +42,37 @@ export function GameDetailPage() {
 
     const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt != null).length ?? 0;
 
-    const {createLobbyMutate, isError, isPending} = useMakeLobby()
+    const [isOpen, setIsOpen] = useState(false)
+
+    const {createLobbyMutate, isPending, lobbiesIsPartOf, isPartOfALobby} = useMakeLobby()
+
+    function createOnCreateLobby() {
+        if (isPartOfALobby) {
+            setIsOpen(true);
+            return
+        }
+        createLobbyMutate(gameId ?? "");
+    }
+
+    const {isError: isErrorLeave, isPending: isLoadingLeave, leaveLobbyMutate}= useLeaveLobby(false, () => {
+        createLobbyMutate(gameId ?? "");
+    })
+
 
     if(!isAuthenticated) redirectUnauthenticated();
 
-    if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isError) {
-        if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby || isErrorUserAchievements || achievements == undefined || isErrorStatistics) {
-            return (
-                <Error name={"Could not load achievements"}/>
-            )
-        }
-
-        if (isLoading || isLoadingLobbies || isLoadingUserAchievements || isPending || isLoadingStatistics) {
-            return (<Loading name="Loading..."/>)
-        }
+    if (game == undefined || isErrorAchievements || userAchievements == undefined || isErrorLobby ||
+        isErrorUserAchievements || achievements == undefined || isErrorLeave || isErrorStatistics) {
+        return (
+            <Error name={"Could not load achievements"}/>
+        )
     }
 
-    function createOnCreateLobby() {
-        createLobbyMutate(gameId ?? "");
+    if (isLoading || isLoadingLobbies || isLoadingUserAchievements || isPending || isLoadingLeave || isLoadingStatistics) {
+        return (<Loading name="Loading..."/>)
     }
+
+
 
     const total = (statistics?.totalWins ?? 0) + (statistics?.totalLosses ?? 0) + (statistics?.totalDraws ?? 0);
     const winsPercent = total > 0 ? ((statistics?.totalWins ?? 0) / total) * 100 : 0;
@@ -191,6 +205,17 @@ export function GameDetailPage() {
 
 
             <UserAchievementList achievements={achievements?? []} userAchievement={displayedUserAchievements}/>
+            <IsAlreadyPartOfLobbiesDialog
+                leaveLobbies={() => {
+                    setIsOpen(false);
+                    lobbiesIsPartOf?.forEach((lobby) => {
+                        leaveLobbyMutate(lobby.id);
+                    })
+                }}
+                onCancel={() => setIsOpen(false)}
+                setOpen={setIsOpen}
+                open={isOpen}
+            />
         </div>
     )
 }

@@ -4,7 +4,7 @@ import {
     addBot,
     createLobby,
     getAllLobbiesByGameId,
-    getLobbyById,
+    getLobbyById, isPlayerPartOfLobby,
     joinLobby,
     leaveLobby, removeBot,
     setLobbyPrivacy
@@ -30,21 +30,32 @@ export function useJoinLobby() {
 
     const navigate = useNavigate();
 
+    const {isPartOfLobbyIsLoading, isPartOfLobbyIsError, lobbies} = useIsPartOfALobby();
+
     const {mutate: join, isPending, isError, error} = useMutation({
         mutationFn: (lobbyId: string) => joinLobby(lobbyId),
         onSuccess: (data) => {
             queryClient.invalidateQueries(
                 {queryKey: ["lobby", data.gameId]}
             )
+            queryClient.invalidateQueries(
+                {queryKey: ["lobby",data.id]}
+            )
             navigate(`/lobby/${data.id}`)
+
+            queryClient.invalidateQueries({
+                queryKey: ["isPartOfLobby"],
+            })
         },
     });
 
     return {
         join,
-        isPending,
-        isError,
+        isPending: isPartOfLobbyIsLoading || isPending,
+        isError: isPartOfLobbyIsError || isError,
         error,
+        lobbiesIsPartOf: lobbies,
+        isPartOfALobby: lobbies?.length!==0
     }
 }
 
@@ -67,30 +78,41 @@ export function useLobbyGetLobby(lobbyId: string) {
 
 
 export function useMakeLobby() {
+    const queryClient = useQueryClient()
     const navigate = useNavigate();
     const {mutate: createLobbyMutate, isPending, isError, error} = useMutation({
         mutationFn: (gameId: string) => createLobby(gameId),
         onSuccess: (data) => {
+            queryClient.invalidateQueries({
+                queryKey: ["isPartOfLobby"],
+            })
             navigate(`/lobby/${data.data.id}`)
         },
     });
 
+    const {isPartOfLobbyIsLoading, isPartOfLobbyIsError, lobbies} = useIsPartOfALobby();
+
     return {
         createLobbyMutate,
-        isPending,
-        isError,
+        isPending: isPartOfLobbyIsLoading || isPending,
+        isError: isPartOfLobbyIsError || isError,
         error,
+        lobbiesIsPartOf: lobbies,
+        isPartOfALobby: lobbies?.length!==0
     }
 }
 
 
-export function useLeaveLobby() {
+export function useLeaveLobby(navigateToGame: boolean= true, onSuccessExtra: (lobby: Lobby) => void= () => {}) {
     const queryClient = useQueryClient()
     const navigate = useNavigate();
     const {mutate: leaveLobbyMutate, isPending, isError, error} = useMutation({
         mutationFn: (gameId: string) => leaveLobby(gameId),
         onSuccess: (data) => {
-            navigate(`/game-detail?id=${data.data.gameId}`)
+            if (navigateToGame) {
+                navigate(`/game-detail?id=${data.data.gameId}`)
+            }
+
 
             queryClient.invalidateQueries(
                 {queryKey: ["lobby", data.data.gameId]}
@@ -99,6 +121,11 @@ export function useLeaveLobby() {
             queryClient.invalidateQueries(
                 {queryKey: ["lobby", data.data.id]}
             )
+
+            queryClient.invalidateQueries({
+                queryKey: ["isPartOfLobby"],
+            })
+            onSuccessExtra(data.data)
         },
     });
 
@@ -171,4 +198,17 @@ export function useRemoveBot() {
         isError,
         error,
     }
+}
+export function useIsPartOfALobby() {
+    const {isLoading, isError, data: lobbies} = useQuery<Lobby[]>({
+        queryKey:["isPartOfLobby"],
+        queryFn: () => isPlayerPartOfLobby(),
+        refetchInterval: 60000
+    });
+
+    return {
+        isPartOfLobbyIsLoading: isLoading,
+        isPartOfLobbyIsError: isError,
+        lobbies
+    };
 }
