@@ -1,6 +1,6 @@
 import {useQuery} from "@tanstack/react-query";
-import type {GameStatistics, StatisticSummary} from "@/model/gameStatistics.ts";
-import {getStatistics, getStatisticSummary} from "@/services/statisticsService.ts";
+import type {GameStatistics, ProfileStatistic, StatisticSummary} from "@/model/gameStatistics.ts";
+import {getProfileStatistics, getStatistics, getStatisticSummary} from "@/services/statisticsService.ts";
 
 
 export function useStatistics(gameId: string) {
@@ -26,5 +26,18 @@ export function useStatisticSummary() {
         isLoading,
         isError,
         statisticSummary,
+    }
+}
+
+export function useProfileStatistics(userId: string | undefined) {
+    const {isLoading, isError, data: profileStatistics} = useQuery<ProfileStatistic>({
+        queryKey: ['statistics', userId],
+        queryFn: () => getProfileStatistics(userId)
+    })
+    console.log(profileStatistics)
+    return {
+        isLoading,
+        isError,
+        profileStatistics,
     }
 }

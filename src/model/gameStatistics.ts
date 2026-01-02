@@ -33,3 +33,10 @@ export interface GameWinLoss {
     gameName: string;
     winLossRatio: number;
 }
+
+export interface ProfileStatistic {
+    totalPlaytime: number;
+    mostPlayedGameId: string | null;
+    completion: number;
+    totalGames: number;
+}
