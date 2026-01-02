@@ -55,7 +55,9 @@ export function ProfilePage() {
 
                     {userAchievements?.length == 0 && (
                         <div>
-                            you have no achievements yet.
+                            {isOwnProfile
+                                ? "You have no achievements yet."
+                                : "This user has no achievements yet."}
                         </div>
                     )}
                 </>

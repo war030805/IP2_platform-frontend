@@ -127,6 +127,8 @@ export function GameDetailPage() {
             </div>
 
             <LobbyList lobbies={lobbies}/>
+
+
             <UserAchievementList achievements={achievements?? []} userAchievement={displayedUserAchievements}/>
         </div>
     )
