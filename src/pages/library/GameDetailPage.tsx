@@ -102,7 +102,6 @@ export function GameDetailPage() {
             </div>
 
             <div className="mt-10 grid grid-cols-5 gap-5 items-stretch">
-                {/* Hours Played */}
                 <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm min-h-[160px]">
                     <div className="flex gap-4 items-center mb-2">
                         <Clock size={16} className="text-blue-400"/>
@@ -113,7 +112,6 @@ export function GameDetailPage() {
                     </div>
                 </div>
 
-                {/* Achievements */}
                 <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm min-h-[160px]">
                     <div className="flex gap-4 items-center mb-2">
                         <Trophy size={16} className="text-yellow-400"/>
@@ -124,7 +122,6 @@ export function GameDetailPage() {
                     </div>
                 </div>
 
-                {/* Completion */}
                 <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm min-h-[160px]">
                     <div className="flex gap-4 items-center mb-2">
                         <Star size={16} className="text-purple-400"/>
@@ -135,7 +132,6 @@ export function GameDetailPage() {
                     </div>
                 </div>
 
-                {/* Last Played */}
                 <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm min-h-[160px]">
                     <div className="flex gap-4 items-center mb-2">
                         <Play size={16} className="text-green-400"/>
@@ -150,7 +146,6 @@ export function GameDetailPage() {
                     </div>
                 </div>
 
-                {/* Win/Loss/Draw Chart */}
                 <div className="flex flex-col p-6 bg-[var(--card)] border-1 border-slate-700 rounded-sm min-h-[160px]">
                     <div className="flex gap-2 items-center justify-center mb-2">
                         <Star size={16} className="text-purple-400"/>

@@ -21,22 +21,10 @@ export function Library({
                         }: LibraryProps) {
 
 
-    const { ownedGames } = useLibrary();
-
     const { isLoading, isError, statisticSummary } = useStatisticSummary()
     const {ownedGames} = useLibrary((hasGames) => setHasGames(hasGames));
 
-    const {
-        isLoadingAllAchievements,
-        isErrorAllAchievements,
-        userAchievements
-    } = useAllUserAchievements(keycloak.tokenParsed?.sub ?? "")
-
-    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt != null).length;
-
     if (isLoading) {
-
-    if (isLoadingAllAchievements) {
         return <Loading name={"loading"}/>
     }
 
