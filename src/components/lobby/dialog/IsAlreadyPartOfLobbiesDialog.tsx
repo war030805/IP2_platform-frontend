@@ -40,7 +40,7 @@ export function IsAlreadyPartOfLobbiesDialog({
                                     </Button>
 
                                     <Button onClick={leaveLobbies}>
-                                        "Leave current lobbies"
+                                        Leave current lobbies
                                     </Button>
                                 </div>
                             </div>
