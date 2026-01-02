@@ -1,4 +1,4 @@
-import {ArrowLeft, Clock, Cross, Play, Star, Trophy} from "lucide-react";
+import {ArrowLeft, Clock, Cross, Play, Star, Trophy, User, Users} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import {useNavigate, useSearchParams} from "react-router";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
@@ -127,6 +127,8 @@ export function GameDetailPage() {
             </div>
 
             <LobbyList lobbies={lobbies}/>
+
+
             <UserAchievementList achievements={achievements?? []} userAchievement={displayedUserAchievements}/>
         </div>
     )
