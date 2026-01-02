@@ -27,6 +27,7 @@ export function LobbyList({lobbies}: LobbyListProps) {
                 <LobbyCard key={lobby.id} lobby={lobby} />
             ))}
 
+            {/*Navigation for pagination*/}
             <div className="flex justify-center gap-2 mt-4">
                 <Button
                     disabled={currentPage === 1}
