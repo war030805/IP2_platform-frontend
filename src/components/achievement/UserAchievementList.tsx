@@ -18,7 +18,6 @@ export function UserAchievementList({ achievements, userAchievement }: Achieveme
             </div>
         );
     }
-
     return (
         <div className="mt-10">
             <div className="flex items-center justify-between">
@@ -31,16 +30,9 @@ export function UserAchievementList({ achievements, userAchievement }: Achieveme
             </div>
 
             <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-                {userAchievement.map((progress) => {
-                    const def = achievements.find(p => p.id === progress.id);
-
-                    return (
-                        <UserAchievementCard
-                            key={def?.id}
-                            definition={def}
-                            progress={progress}
-                        />
-                    );
+                {achievements.map((def) => {
+                    const progress = userAchievement.find(p => p.id === def.id);
+                    return <UserAchievementCard key={def.id} definition={def} progress={progress} />;
                 })}
             </div>
         </div>

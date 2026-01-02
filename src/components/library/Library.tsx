@@ -1,11 +1,10 @@
 import {PurchaseOverlay} from "@/components/store/PurchaseOverlay.tsx";
 import {Clock, Play, Trophy} from "lucide-react";
-import {useAllUserAchievements} from "@/hooks/user/useUserAchievement.ts";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {Loading} from "@/components/shared/Loading.tsx";
-import keycloak from "@/auth/keycloak.ts";
 import {Error} from "@/components/shared/Error.tsx";
 import {GameCard} from "@/components/library/GameCard.tsx";
+import {useStatisticSummary} from "@/hooks/statistics/useStatistics.ts";
 
 interface LibraryProps {
     showOverlay: boolean;
@@ -22,23 +21,14 @@ export function Library({
                         }: LibraryProps) {
 
 
-
+    const { isLoading, isError, statisticSummary } = useStatisticSummary()
     const {ownedGames} = useLibrary((hasGames) => setHasGames(hasGames));
 
-    const {
-        isLoadingAllAchievements,
-        isErrorAllAchievements,
-        userAchievements
-    } = useAllUserAchievements(keycloak.tokenParsed?.sub ?? "")
-
-    const completedAchievements = userAchievements?.filter((achievement) => achievement.unlockedAt != null).length;
-
-
-    if (isLoadingAllAchievements) {
+    if (isLoading) {
         return <Loading name={"loading"}/>
     }
 
-    if (isErrorAllAchievements) {
+    if (isError) {
         return <Error name={"error"}/>
     }
 
@@ -69,7 +59,7 @@ export function Library({
                     </div>
                     <div>
                         <p className="text-gray-400">Hours Played</p>
-                        <p className="font-bold">{ownedGames?.map(g => g.hoursPlayed).reduce((sum, h) => sum + h, 0)}</p>
+                        <p className="font-bold">{statisticSummary?.totalHoursPlayed}</p>
                     </div>
                 </div>
 
@@ -79,24 +69,25 @@ export function Library({
                     </div>
                     <div>
                         <p className="text-gray-400">Achievements</p>
-                        <p className="font-bold">{`${completedAchievements}/${userAchievements?.length}`}</p>
+                        <p className="font-bold">{statisticSummary?.totalAchievementsUnlocked}/{statisticSummary?.totalAchievements}</p>
                     </div>
                 </div>
             </div>
 
             <div className="mt-7 grid grid-cols-4 gap-4">
-                {ownedGames?.map(ownedGame => (
-                    <GameCard
-                        gameId={ownedGame.gameDto.gameId}
-                        rating={String(ownedGame.gameDto.rating)}
-                        name={ownedGame.gameDto.name}
-                        imageUrl={ownedGame.gameDto.image}
-                        genre={ownedGame.gameDto.genres.join(" ")}
-                        percentageComplete="48"
-                        hoursPlayed={String(ownedGame.hoursPlayed)}
-                        lastPlayed={ownedGame.lastPlayedTime ? ownedGame.lastPlayedTime.toISOString() : "never"}
-                    />
-                ))}
+                {ownedGames?.map(ownedGame => {
+                    const gameStat = statisticSummary?.games.find(
+                        stat => stat.gameId === ownedGame.gameDto.gameId
+                    );
+
+                    return (
+                        <GameCard
+                            key={ownedGame.gameDto.gameId}
+                            game={ownedGame.gameDto}
+                            stats={gameStat}
+                        />
+                    );
+                })}
             </div>
 
             {ownedGames?.length === 0}
