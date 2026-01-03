@@ -106,7 +106,6 @@ function PerformanceTable({ games, getGameName }: PerformanceTableProps) {
 }
 
 function GameInspector({ stats, gameName }: GameInspectorProps) {
-    // Fallback voor als er onverhoopt geen stats gevonden worden
     if (!stats) return null;
 
     return (
