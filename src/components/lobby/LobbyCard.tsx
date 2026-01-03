@@ -2,12 +2,12 @@ import {User, Users} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 import {useGame} from "@/hooks/game/useGame.ts";
 import {useUser} from "@/hooks/user/useUser.ts";
-import {useJoinLobby, useLeaveLobby} from "@/hooks/lobby/useLobby.ts";
+import {useJoinLobby} from "@/hooks/lobby/useLobby.ts";
 import type {Lobby} from "@/model/lobby.ts";
-import {useState} from "react";
 import {IsAlreadyPartOfLobbiesDialog} from "@/components/lobby/dialog/IsAlreadyPartOfLobbiesDialog.tsx";
 import {Error} from "@/components/shared/Error.tsx";
 import {Loading} from "@/components/shared/Loading.tsx";
+import {DoesNotOwnGameDialog} from "@/components/lobby/dialog/DoesNotOwnGameDialog.tsx";
 
 export interface LobbyProps {
     lobby: Lobby
@@ -16,23 +16,22 @@ export interface LobbyProps {
 export function LobbyCard({ lobby }: LobbyProps) {
     const {isLoading: isLoadingGame, isError: isErrorGame, game} = useGame(lobby.gameId);
     const {isLoading: isLoadingUser, isError: isErrorUser, user} = useUser(lobby.hostId);
-    const {join, isError:isErrorJoinLobby, isPending, lobbiesIsPartOf, isPartOfLobbyIsLoading } = useJoinLobby()
-    const [isOpen, setIsOpen] = useState(false)
 
-    function joinLobby(lobbyId: string) {
-        if (lobbiesIsPartOf?.length!==0) {
-            setIsOpen(true);
-            return;
-        }
-        join(lobbyId)
-    }
+    const {
+        isError: isErrorJoinLobby,
+        isPending,
+        lobbiesIsPartOf,
+        isJoinLobbyLoading,
+        joinLobby,
+        setIsOpenPartOfLobby,
+        isOpenIsPartOfLobby,
+        leaveLobby,
+        isOpenDoesNotOwnGame,
+        setIsOpenDoesNotOwnGame,
+    } = useJoinLobby(lobby)
 
-    const {isError: isErrorLeave, isPending: isLoadingLeave, leaveLobbyMutate}= useLeaveLobby(false, () => {
-        join(lobby.id)
-    })
-
-    const isLoading = isLoadingGame || isLoadingUser || isPending || isLoadingLeave;
-    const isError = isErrorGame || isErrorUser || isErrorJoinLobby || isErrorLeave
+    const isLoading = isLoadingGame || isLoadingUser || isPending;
+    const isError = isErrorGame || isErrorUser || isErrorJoinLobby
     const currentTotal = lobby.members.length + 1 + (lobby.botCount || 0);
     const isFull = currentTotal >= lobby.maxPlayers;
 
@@ -41,7 +40,7 @@ export function LobbyCard({ lobby }: LobbyProps) {
     if (isError) {
         return <Error name={"error"} />
     }
-    if (isLoading || isPartOfLobbyIsLoading) {
+    if (isLoading || isJoinLobbyLoading) {
         return <Loading name={"loading"} />;
     }
 
@@ -57,7 +56,7 @@ export function LobbyCard({ lobby }: LobbyProps) {
             <Button
                 disabled={isFull || isPending}
                 onClick={() => {
-                    joinLobby(lobby.id);
+                    joinLobby();
                 }}
                 variant={isFull ? "ghost" : "default"}
             >
@@ -65,14 +64,19 @@ export function LobbyCard({ lobby }: LobbyProps) {
             </Button>
             <IsAlreadyPartOfLobbiesDialog
                 leaveLobbies={() => {
-                    setIsOpen(false);
+                    setIsOpenPartOfLobby(false);
                     lobbiesIsPartOf?.forEach((lobby) => {
-                        leaveLobbyMutate(lobby.id);
+                        leaveLobby(lobby.id);
                     })
                 }}
-                onCancel={() => setIsOpen(false)}
-                setOpen={setIsOpen}
-                open={isOpen}
+                onCancel={() => setIsOpenPartOfLobby(false)}
+                setOpen={setIsOpenPartOfLobby}
+                open={isOpenIsPartOfLobby}
+            />
+            <DoesNotOwnGameDialog
+                gameId={game?.gameId?? ""}
+                open={isOpenDoesNotOwnGame}
+                setOpen={setIsOpenDoesNotOwnGame}
             />
         </div>
 

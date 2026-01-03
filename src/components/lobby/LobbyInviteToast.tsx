@@ -1,9 +1,9 @@
 import {Gamepad2, Users, X} from "lucide-react";
-import {useEffect, useState} from "react";
-import {useJoinLobby, useLeaveLobby} from "@/hooks/lobby/useLobby.ts";
+import {useEffect, useRef} from "react";
+import {useJoinLobby, useLobbyGetLobby} from "@/hooks/lobby/useLobby.ts";
 import {IsAlreadyPartOfLobbiesDialog} from "@/components/lobby/dialog/IsAlreadyPartOfLobbiesDialog.tsx";
 import {Error} from "@/components/shared/Error.tsx";
-import {Loading} from "@/components/shared/Loading.tsx";
+import {DoesNotOwnGameDialog} from "@/components/lobby/dialog/DoesNotOwnGameDialog.tsx";
 
 interface LobbyInviteToastProps {
     id: string;
@@ -21,41 +21,60 @@ export function  LobbyInviteToast({
                                      gameName,
                                      lobbyId,
                                      onClose,
-                                     durationMs = 5000,
+                                     durationMs = 20000,
                                      offset = 0,
                                  }: LobbyInviteToastProps) {
 
-    const [isOpen, setIsOpen] = useState(false)
-    const {join: joinLobby, isError: isErrorJoinLobby, isPending, lobbiesIsPartOf, isPartOfALobby } = useJoinLobby()
-    const {isError: isErrorLeave, isPending: isLoadingLeave, leaveLobbyMutate}= useLeaveLobby(false, () => {
-        joinLobby(lobbyId)
-    })
+
+
+    const {isError: isErrorLobby, lobby, isLoading:isLoadingLobby} = useLobbyGetLobby(lobbyId);
+
+    const {
+        isError: isErrorJoinLobby,
+        lobbiesIsPartOf,
+        isJoinLobbyLoading,
+        joinLobby,
+        setIsOpenPartOfLobby,
+        isOpenIsPartOfLobby,
+        leaveLobby,
+        isOpenDoesNotOwnGame,
+        setIsOpenDoesNotOwnGame,
+    } = useJoinLobby(lobby)
+
+    const timeout= useRef(0);
 
     useEffect(() => {
-        const timeout = setTimeout(() => {
+        const shouldRunTimer =
+            !isLoadingLobby &&
+            !isJoinLobbyLoading &&
+            !isOpenDoesNotOwnGame &&
+            !isOpenIsPartOfLobby;
+
+        clearTimeout(timeout.current);
+
+        if (!shouldRunTimer) return;
+
+        timeout.current = window.setTimeout(() => {
             onClose(id);
         }, durationMs);
 
-        return () => clearTimeout(timeout);
-    }, [durationMs, onClose, id]);
+        return () => {
+            clearTimeout(timeout.current);
+        };
+    }, [
+        durationMs,
+        id,
+        onClose,
+        isLoadingLobby,
+        isJoinLobbyLoading,
+        isOpenDoesNotOwnGame,
+        isOpenIsPartOfLobby,
+    ]);
 
 
 
-    const handleClick = () => {
-        if (isPartOfALobby) {
-            setIsOpen(true)
-            return
-        }
-        joinLobby(lobbyId);
-        onClose(id);
-    };
-
-    if (isErrorJoinLobby || isErrorLeave) {
+    if (isErrorJoinLobby || isErrorLobby) {
         return <Error/>
-    }
-
-    if (isPending || isLoadingLeave) {
-        return <Loading/>
     }
     // verticale offset voor stacking (elke toast iets lager)
     const top = 24 + offset * 80; // px, 24px = 1.5 * 16, 80px per extra toast
@@ -75,7 +94,7 @@ export function  LobbyInviteToast({
                 animate-[slide-in-right_0.25s_ease-out]
             "
             style={{top}}
-            onClick={handleClick}
+            onClick={joinLobby}
         >
             <div
                 className="flex items-center justify-center w-12 h-12 rounded-md bg-gradient-to-br from-purple-600 to-blue-600">
@@ -106,14 +125,19 @@ export function  LobbyInviteToast({
             </button>
             <IsAlreadyPartOfLobbiesDialog
                 leaveLobbies={() => {
-                    setIsOpen(false);
+                    setIsOpenPartOfLobby(false);
                     lobbiesIsPartOf?.forEach((lobby) => {
-                        leaveLobbyMutate(lobby.id);
+                        leaveLobby(lobby.id);
                     })
                 }}
-                onCancel={() => setIsOpen(false)}
-                setOpen={setIsOpen}
-                open={isOpen}
+                onCancel={() => setIsOpenPartOfLobby(false)}
+                setOpen={setIsOpenPartOfLobby}
+                open={isOpenIsPartOfLobby}
+            />
+            <DoesNotOwnGameDialog
+                gameId={lobby?.gameId?? ""}
+                open={isOpenDoesNotOwnGame}
+                setOpen={setIsOpenDoesNotOwnGame}
             />
         </div>
     );

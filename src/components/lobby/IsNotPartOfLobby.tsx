@@ -2,14 +2,12 @@ import {Lock, Users} from "lucide-react";
 import {Button} from "@/components/ui/button";
 import type {Lobby} from "@/model/lobby.ts";
 import type {Game} from "@/model/game.ts";
-import {useJoinLobby, useLeaveLobby} from "@/hooks/lobby/useLobby.ts";
-import {useState} from "react";
+import {useJoinLobby} from "@/hooks/lobby/useLobby.ts";
 import {Error} from "@/components/shared/Error.tsx";
 import {IsAlreadyPartOfLobbiesDialog} from "@/components/lobby/dialog/IsAlreadyPartOfLobbiesDialog.tsx";
 import {useNavigate} from "react-router";
 import {Loading} from "@/components/shared/Loading.tsx";
 import {useGetLobbyInvitesOfLobby} from "@/hooks/lobby/useLobbyInvite.ts";
-import {useGetOwnedGame} from "@/hooks/ownedGames/useLibrary.ts";
 
 interface IsNotPartOfLobbyProps {
     lobby: Lobby;
@@ -22,29 +20,27 @@ export function IsNotPartOfLobby({
                                  }: IsNotPartOfLobbyProps) {
 
     const navigate = useNavigate();
-    const {join, isError: isErrorJoinLobby, isPending, lobbiesIsPartOf, isPartOfALobby, isPartOfLobbyIsLoading } = useJoinLobby()
 
-    const {hasGame, isLoadingOwnedGame} = useGetOwnedGame(game.gameId)
+    const {
+        isError: isErrorJoinLobby,
+        isPending,
+        lobbiesIsPartOf,
+        isJoinLobbyLoading,
+        joinLobby,
+        setIsOpenPartOfLobby,
+        isOpenIsPartOfLobby,
+        leaveLobby,
+        hasGame
+    } = useJoinLobby(lobby)
+
     const {hasLobbyInvites, isError, isLoading} = useGetLobbyInvitesOfLobby(lobby.id)
-    const [isOpen, setIsOpen] = useState(false)
 
-    function joinLobby() {
-        if (isPartOfALobby) {
-            setIsOpen(true);
-            return;
-        }
-        join(lobby.id)
-    }
 
-    const {isError: isErrorLeave, isPending: isLoadingLeave, leaveLobbyMutate}= useLeaveLobby(false, () => {
-        join(lobby.id)
-    })
-
-    if (isErrorLeave || isErrorJoinLobby || isError) {
+    if (isErrorJoinLobby || isError) {
         return <Error/>
     }
 
-    if (isLoadingLeave || isPartOfLobbyIsLoading || isLoading || isLoadingOwnedGame) {
+    if (isJoinLobbyLoading || isLoading) {
         return <Loading/>
     }
     const isPrivate = lobby.privateLobby
@@ -111,14 +107,14 @@ export function IsNotPartOfLobby({
             </div>
             <IsAlreadyPartOfLobbiesDialog
                 leaveLobbies={() => {
-                    setIsOpen(false);
+                    setIsOpenPartOfLobby(false);
                     lobbiesIsPartOf?.forEach((lobby) => {
-                        leaveLobbyMutate(lobby.id);
+                        leaveLobby(lobby.id);
                     })
                 }}
-                onCancel={() => setIsOpen(false)}
-                setOpen={setIsOpen}
-                open={isOpen}
+                onCancel={() => setIsOpenPartOfLobby(false)}
+                setOpen={setIsOpenPartOfLobby}
+                open={isOpenIsPartOfLobby}
             />
         </div>
     );

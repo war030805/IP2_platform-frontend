@@ -1,57 +1,76 @@
 import {useParams} from "react-router";
-import {useJoinLobby, useLeaveLobby} from "@/hooks/lobby/useLobby.ts";
-import {useEffect, useRef, useState} from "react";
+import {useJoinLobby, useLobbyGetLobby} from "@/hooks/lobby/useLobby.ts";
+import {useEffect, useRef} from "react";
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {Error} from "@/components/shared/Error.tsx";
 import {IsAlreadyPartOfLobbiesDialog} from "@/components/lobby/dialog/IsAlreadyPartOfLobbiesDialog.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
+import {DoesNotOwnGameDialog} from "@/components/lobby/dialog/DoesNotOwnGameDialog.tsx";
 
 export function LobbyAcceptLobbyInviteRedirectPage() {
     const {isAuthenticated, redirectUnauthenticated} = useAuth()
     const {lobbyId} = useParams();
 
-    const {join: joinLobby, isError:isErrorJoinLobby, lobbiesIsPartOf, isPartOfALobby } = useJoinLobby()
+    const {isError: isErrorLobby, lobby} = useLobbyGetLobby(lobbyId ? lobbyId : "");
 
-    const [isOpen, setIsOpen] = useState(false)
+    const {
+        isError: isErrorJoinLobby,
+        isPending,
+        lobbiesIsPartOf,
+        isJoinLobbyLoading,
+        setIsOpenPartOfLobby,
+        isOpenIsPartOfLobby,
+        leaveLobby,
+        isPartOfALobby,
+        joinMutate,
+        isOpenDoesNotOwnGame,
+        setIsOpenDoesNotOwnGame,
+    } = useJoinLobby(lobby)
+
 
     const hasJoinedRef = useRef(false);
-
-    const {isError: isErrorLeave, leaveLobbyMutate}= useLeaveLobby(false, () => {
-        hasJoinedRef.current = true;
-        joinLobby(lobbyId?? "")
-    })
-
 
 
     useEffect(() => {
         if (!lobbyId) return;
         if (hasJoinedRef.current) return;   // al een keer gedaan
         if (isPartOfALobby) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            setIsOpen(true);
+            setIsOpenPartOfLobby(true);
             return;
         }
 
         hasJoinedRef.current = true;
-        joinLobby(lobbyId);
-    }, [lobbyId, joinLobby, isPartOfALobby]);
+        joinMutate(lobbyId ?? "");
+    }, [lobbyId, isPartOfALobby, setIsOpenPartOfLobby, joinMutate]);
 
-    if (isErrorJoinLobby || isErrorLeave) {
+    if (isErrorJoinLobby || isErrorLobby) {
         return <Error name={"Could not join lobby"}/>;
     }
 
-    if(!isAuthenticated) redirectUnauthenticated()
+    if (isPending || isJoinLobbyLoading) {
+        return <Loading/>;
+    }
+
+    if (!isAuthenticated) redirectUnauthenticated()
 
     return (
-        <IsAlreadyPartOfLobbiesDialog
-            leaveLobbies={() => {
-                setIsOpen(false);
-                lobbiesIsPartOf?.forEach((lobby) => {
-                    leaveLobbyMutate(lobby.id);
-                })
-            }}
-            onCancel={() => setIsOpen(false)}
-            setOpen={setIsOpen}
-            open={isOpen}
-        />
+        <>
+            <IsAlreadyPartOfLobbiesDialog
+                leaveLobbies={() => {
+                    setIsOpenPartOfLobby(false);
+                    lobbiesIsPartOf?.forEach((lobby) => {
+                        leaveLobby(lobby.id);
+                    })
+                }}
+                onCancel={() => setIsOpenPartOfLobby(false)}
+                setOpen={setIsOpenPartOfLobby}
+                open={isOpenIsPartOfLobby}
+            />
+            <DoesNotOwnGameDialog
+                gameId={lobby?.gameId?? ""}
+                open={isOpenDoesNotOwnGame}
+                setOpen={setIsOpenDoesNotOwnGame}
+            />
+        </>
     )
 }
