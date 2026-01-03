@@ -34,7 +34,7 @@ export function useProfileStatistics(userId: string | undefined) {
         queryKey: ['statistics', userId],
         queryFn: () => getProfileStatistics(userId)
     })
-    console.log(profileStatistics)
+
     return {
         isLoading,
         isError,

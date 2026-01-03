@@ -232,7 +232,7 @@ export function ProfileUpdateFormPage() {
                                     <FormLabel>Statistics</FormLabel>
                                     <FormControl>
                                         <select
-                                            className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                            className="w-full rounded-md border border-gray-700 bg-white text-black p-2"
                                             {...field}
                                         >
                                             <option value="PUBLIC">Public</option>
@@ -255,7 +255,7 @@ export function ProfileUpdateFormPage() {
                                     <FormLabel>Achievements</FormLabel>
                                     <FormControl>
                                         <select
-                                            className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                            className="w-full rounded-md border border-gray-700 bg-white text-black p-2"
                                             {...field}
                                         >
                                             <option value="PUBLIC">Public</option>
@@ -278,7 +278,7 @@ export function ProfileUpdateFormPage() {
                                     <FormLabel>Progress</FormLabel>
                                     <FormControl>
                                         <select
-                                            className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                            className="w-full rounded-md border border-gray-700 bg-white text-black p-2"
                                             {...field}
                                         >
                                             <option value="PUBLIC">Public</option>
