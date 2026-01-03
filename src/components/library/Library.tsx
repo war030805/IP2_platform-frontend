@@ -1,10 +1,11 @@
 import {PurchaseOverlay} from "@/components/store/PurchaseOverlay.tsx";
-import {Clock, Play, Trophy} from "lucide-react";
+import {BarChart2, Clock, Play, Trophy} from "lucide-react";
 import {useLibrary} from "@/hooks/ownedGames/useLibrary.ts";
 import {Loading} from "@/components/shared/Loading.tsx";
 import {Error} from "@/components/shared/Error.tsx";
 import {GameCard} from "@/components/library/GameCard.tsx";
 import {useStatisticSummary} from "@/hooks/statistics/useStatistics.ts";
+import {useNavigate} from "react-router";
 
 interface LibraryProps {
     showOverlay: boolean;
@@ -20,7 +21,7 @@ export function Library({
                             setHasGames= () => {}
                         }: LibraryProps) {
 
-
+    const navigate = useNavigate();
     const { isLoading, isError, statisticSummary } = useStatisticSummary()
     const {ownedGames} = useLibrary((hasGames) => setHasGames(hasGames));
 
@@ -36,12 +37,20 @@ export function Library({
         <div>
             {showOverlay && <PurchaseOverlay success={success} onClose={() => setClosed(true)}/>}
 
-            <h1 className="text-2xl font-bold">
-                My Library
-            </h1>
-            <p className="mt-3 text-gray-500">
-                Your collection of games
-            </p>
+            <div className="flex justify-between items-end">
+                <div>
+                    <h1 className="text-2xl font-bold">My Library</h1>
+                    <p className="mt-3 text-gray-500">Your collection of games</p>
+                </div>
+
+                <button
+                    onClick={() => navigate('/statistics')}
+                    className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg border border-slate-600 transition-all text-sm font-medium"
+                >
+                    <BarChart2 size={18} className="text-blue-400" />
+                    View Detailed Stats
+                </button>
+            </div>
             <div className="mt-6 flex gap-4">
                 <div className="flex flex-1 gap-3 bg-[var(--card)] p-5 rounded-lg border-1 border-slate-700 ">
                     <div className="flex items-center justify-center size-[3em] rounded-lg bg-[rgb(28,57,142,0.5)]">

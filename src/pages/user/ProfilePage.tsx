@@ -10,6 +10,8 @@ import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {useAllUserAchievements} from "@/hooks/user/useUserAchievement.ts";
 import {Error} from "@/components/shared/Error.tsx";
 import {Loading} from "@/components/shared/Loading.tsx";
+import {useProfileStatistics} from "@/hooks/statistics/useStatistics.ts";
+import {ProfileStatsWidget} from "@/components/user/ProfileStatisticWidget.tsx";
 
 export function ProfilePage() {
     const {isAuthenticated,userId, redirectUnauthenticated} = useAuth();
@@ -21,12 +23,13 @@ export function ProfilePage() {
     const isOwnProfile = safeId === userId;
 
     const {isLoadingAllAchievements, isErrorAllAchievements, userAchievements} = useAllUserAchievements(safeId)
+    const { profileStatistics, isLoading: isLoadingProfileStats, isError: isErrorProfileStats } = useProfileStatistics(safeId);
 
     const {isFriend = false, isLoading: friendLoading} = useIsFriendship(safeId);
 
     if(!isAuthenticated) redirectUnauthenticated();
-    if (isErrorAllAchievements) return <Error name="Could not load achievements"/>
-    if (!id || userLoading || friendLoading || !user || isLoadingAllAchievements) return <Loading name="Loading profile..."/>;
+    if (isErrorAllAchievements || isErrorProfileStats) return <Error name="Could not load achievements"/>
+    if (!id || userLoading || friendLoading || !user || isLoadingAllAchievements || isLoadingProfileStats) return <Loading name="Loading profile..."/>;
 
     const canViewAchievements = canViewSection(
         isOwnProfile,
@@ -34,9 +37,19 @@ export function ProfilePage() {
         user?.profileVisibilitySettings?.achievements
     );
 
+    const canViewStats = canViewSection(isOwnProfile, isFriend, user?.profileVisibilitySettings?.statistics);
+
     return (
         <div className="flex flex-col w-[100%]">
             <ProfileHeader userId={id} userAchievements={userAchievements ?? []}/>
+            {canViewStats && profileStatistics && (
+                <ProfileStatsWidget stats={profileStatistics} />
+            )}
+            {!canViewStats && (
+                <div className="mt-8">
+                    <PrivateNotice text="This user's statistics are private" />
+                </div>
+            )}
             {canViewAchievements && (
                 <>
                     <div className="mt-8 flex gap-3 font-bold">
