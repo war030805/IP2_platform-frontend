@@ -108,22 +108,48 @@ function PerformanceTable({ games, getGameName }: PerformanceTableProps) {
 function GameInspector({ stats, gameName }: GameInspectorProps) {
     if (!stats) return null;
 
+    const totalMatches = stats.wins + stats.losses + stats.draws;
+    const winRate = totalMatches > 0 ? ((stats.wins / totalMatches) * 100).toFixed(1) : "0";
+
     return (
         <div className="p-8 animate-in slide-in-from-bottom-2 fade-in duration-500">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div className="mb-8">
+                <h3 className="text-2xl font-bold text-white mb-1">{gameName}</h3>
+                <p className="text-blue-400 text-sm font-medium flex items-center gap-2 uppercase tracking-wider">
+                    <ActivityIcon size={14}/> Session Details
+                </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
                 <div className="space-y-6">
-                    <div>
-                        <h3 className="text-2xl font-bold text-white mb-1">{gameName}</h3>
-                        <p className="text-blue-400 text-sm font-medium flex items-center gap-2 uppercase tracking-wider">
-                            <ActivityIcon size={14}/> Session Details
-                        </p>
+                    <div className="bg-slate-950/40 p-5 rounded-xl border border-slate-800/50 space-y-4">
+                        <div className="flex justify-between items-center">
+                            <span className="text-slate-400 text-xs font-bold uppercase tracking-widest">Match Record</span>
+                            <span className="text-xs font-mono text-blue-400">{winRate}% Win Rate</span>
+                        </div>
+                        <div className="flex gap-2">
+                            <div className="flex-1 bg-green-500/10 border border-green-500/20 p-2 rounded-lg text-center">
+                                <p className="text-[10px] text-green-500 font-bold uppercase">Wins</p>
+                                <p className="text-xl font-black text-white">{stats.wins}</p>
+                            </div>
+                            <div className="flex-1 bg-red-500/10 border border-red-500/20 p-2 rounded-lg text-center">
+                                <p className="text-[10px] text-red-500 font-bold uppercase">Losses</p>
+                                <p className="text-xl font-black text-white">{stats.losses}</p>
+                            </div>
+                            <div className="flex-1 bg-slate-800/30 border border-slate-700/50 p-2 rounded-lg text-center">
+                                <p className="text-[10px] text-slate-500 font-bold uppercase">Draws</p>
+                                <p className="text-xl font-black text-white">{stats.draws}</p>
+                            </div>
+                        </div>
                     </div>
-                    <div className="space-y-4">
+
+                    <div className="space-y-4 pt-2">
                         <div className="flex justify-between items-end text-slate-400 text-sm uppercase font-medium">
                             <span>Mastery</span>
                             <span className="text-4xl font-black text-blue-500">{stats.completion}%</span>
                         </div>
-                        <div className="h-4 w-full bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                        <div className="h-3 w-full bg-slate-800 rounded-full overflow-hidden border border-slate-700">
                             <div
                                 className="h-full bg-gradient-to-r from-blue-600 to-cyan-400 transition-all duration-700"
                                 style={{ width: `${stats.completion}%` }}
@@ -131,12 +157,14 @@ function GameInspector({ stats, gameName }: GameInspectorProps) {
                         </div>
                     </div>
                 </div>
+
                 <div className="grid grid-cols-2 gap-4">
                     <DetailBox label="Hours Played" value={`${stats.hoursPlayed.toFixed(1)}h`} icon={<Clock size={16}/>} />
-                    <DetailBox label="Trophies" value={`${stats.unlockedAchievements}/${stats.totalAchievements}`} icon={<Trophy size={16}/>} />
+                    <DetailBox label="Achievements" value={`${stats.unlockedAchievements}/${stats.totalAchievements}`} icon={<Trophy size={16}/>} />
+
                     <div className="col-span-2 bg-slate-950/50 p-4 rounded-xl border border-slate-800">
-                        <p className="text-slate-500 text-xs mb-1 font-semibold uppercase tracking-wider">Latest Activity</p>
-                        <p className="text-white font-medium italic">
+                        <p className="text-slate-500 text-[10px] mb-1 font-semibold uppercase tracking-wider">Latest Activity</p>
+                        <p className="text-white text-sm font-medium italic">
                             {stats.lastPlayed && new Date(stats.lastPlayed).getTime() > 0 ? (
                                 new Date(stats.lastPlayed).toLocaleDateString('en-US', { dateStyle: 'full' })
                             ) : (

@@ -35,7 +35,7 @@ export function HighlightsSidebar({ statisticSummary }: HighlightsSidebarProps) 
                         <div className="h-full bg-gradient-to-r from-yellow-600 to-yellow-400" style={{ width: `${completionRate}%` }} />
                     </div>
                     <p className="text-xs text-slate-500 text-center italic">
-                        Unlocked {completionRate.toFixed(0)}% of all trophies.
+                        Unlocked {completionRate.toFixed(0)}% of all achievements.
                     </p>
                 </div>
             </div>

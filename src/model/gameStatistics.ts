@@ -26,6 +26,9 @@ export interface GameStatistic {
     hoursPlayed: number;
     totalAchievements: number;
     unlockedAchievements: number;
+    wins: number;
+    losses: number;
+    draws: number;
 }
 
 export interface GameWinLoss {
