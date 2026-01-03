@@ -20,7 +20,7 @@ export function useLobbyWatcher(
             const blocked = !gameWindow
 
             if (blocked) {
-                onFailedToOpenGame(); // géén setState hier
+                onFailedToOpenGame();
             } else {
                 hasOpenedGameRef.current = true;
             }

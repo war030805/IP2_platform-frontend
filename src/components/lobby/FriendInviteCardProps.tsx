@@ -9,12 +9,12 @@ interface FriendInviteCardProps {
 }
 
 export function FriendInviteCard({
-                              friendId,
-                              displayName,
-                              disabled,
-                              alreadyInLobby,
-                              onInvite,
-                          }: FriendInviteCardProps) {
+                                     friendId,
+                                     displayName,
+                                     disabled,
+                                     alreadyInLobby,
+                                     onInvite,
+                                 }: FriendInviteCardProps) {
     const initials = displayName.substring(0, 2).toUpperCase();
 
     return (
@@ -43,7 +43,7 @@ export function FriendInviteCard({
                 disabled={disabled}
                 onClick={() => onInvite(friendId)}
             >
-                <UserPlus size={12} />
+                <UserPlus size={12}/>
                 Invite
             </button>
         </div>
