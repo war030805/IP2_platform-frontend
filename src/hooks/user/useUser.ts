@@ -1,13 +1,13 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {
-    getAllUsers,
+    getAllUsers, getNotifications,
     getUserById,
     patchProfileVisibility,
     postUser,
     putUser,
     updateUserStatus
 } from "@/services/userService.ts";
-import type {ProfileVisibility, User, UserStatus} from "@/model/user.ts";
+import type {Notification, ProfileVisibility, User, UserStatus} from "@/model/user.ts";
 import {useCallback} from "react";
 
 
@@ -92,4 +92,22 @@ export function useUpdateProfileVisibility(userId: string) {
     });
 
     return { updateProfileVisibility, isPending, isError, error };
+}
+
+export function useNotifications() {
+    const {
+        isLoading,
+        isError,
+        data: notifications
+    } = useQuery<Notification[]>({
+        queryKey: ['notifications'],
+        queryFn: getNotifications,
+        retry: false
+    });
+
+    return {
+        isLoading,
+        isError,
+        notifications
+    };
 }

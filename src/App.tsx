@@ -30,6 +30,7 @@ import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {FriendChatPage} from "@/pages/chat/FriendChatPage.tsx";
 import {StoreGameDetailPage} from "@/pages/store/StoreGameDetailPage.tsx";
 import {UnauthenticatedPage} from "@/pages/user/UnauthenticatedPage.tsx";
+import NotificationPage from "@/pages/notifications/NotificationPage.tsx";
 
 const queryClient = new QueryClient({
         defaultOptions: {
@@ -91,6 +92,7 @@ function AppContent() {
                             <Route path="/friends" element={<FriendsPage/>}></Route>
                             <Route path="/chat" element={<FriendChatPage/>}></Route>
                             <Route path="/customization-shop" element={<CustomizationShop/>}></Route>
+                            <Route path="/notifications" element={<NotificationPage/>}></Route>
                             <Route path="/game-detail" element={<GameDetailPage/>}/>
                             <Route path="/lobby/:lobbyId" element={<LobbyPage/>} />
                             <Route path="/lobby/invite/:lobbyId" element={<LobbyAcceptLobbyInviteRedirectPage/>} />

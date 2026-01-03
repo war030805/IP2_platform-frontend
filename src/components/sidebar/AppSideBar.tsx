@@ -5,15 +5,18 @@ import {
     SidebarGroup,
     SidebarMenu,
 } from "@/components/ui/sidebar.tsx";
-import {Coins, Library, MessageSquare, ShoppingBag, User, Users} from "lucide-react";
+import {Bell, Coins, Library, MessageSquare, ShoppingBag, User, Users} from "lucide-react";
 import {SidebarItem} from "@/components/sidebar/SidebarItem.tsx";
 
 import {useAuth} from "@/hooks/auth/useAuth.ts";
 import {useFriendRequests} from "@/hooks/friends/useFriendRequests.ts";
+import {useNotifications} from "@/hooks/user/useUser.ts";
 
 export function AppSideBar() {
     const { userId } = useAuth();
     const { friendRequests, isLoading, isError } = useFriendRequests();
+    const { notifications, isLoading: nLoading, isError: nError } = useNotifications();
+
 
     let friendRequestIndicator: string | number | null = null;
 
@@ -23,6 +26,16 @@ export function AppSideBar() {
         friendRequestIndicator = "...";
     } else if (friendRequests && friendRequests.length > 0) {
         friendRequestIndicator = friendRequests.length;
+    }
+
+    let notificationIndicator: string | number | null = null;
+
+    if (nError) {
+        notificationIndicator = "ERROR";
+    } else if (nLoading) {
+        notificationIndicator = "...";
+    } else if (notifications && notifications.length > 0) {
+        notificationIndicator = notifications.length;
     }
 
     return (
@@ -42,6 +55,7 @@ export function AppSideBar() {
                             />
                             <SidebarItem icon={<MessageSquare />} title="Chat" navigateTo="/chat" />
                             <SidebarItem icon={<Coins />} title="Customization Shop" navigateTo="/customization-shop" />
+                            <SidebarItem icon={<Bell />} title="Notifications" navigateTo="/notifications" badge={notificationIndicator} />
                         </SidebarMenu>
                     </SidebarContent>
                 </SidebarGroup>
