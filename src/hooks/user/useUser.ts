@@ -4,7 +4,7 @@ import {
     getUserById,
     patchProfileVisibility,
     postUser,
-    putUser,
+    putUser, readAllNotifications,
     updateUserStatus
 } from "@/services/userService.ts";
 import type {Notification, ProfileVisibility, User, UserStatus} from "@/model/user.ts";
@@ -110,4 +110,20 @@ export function useNotifications() {
         isError,
         notifications
     };
+}
+
+export function useReadAllNotifications() {
+    const queryClient = useQueryClient();
+
+    const { mutate: markAllAsRead, isPending, isError, error } = useMutation({
+        mutationFn: readAllNotifications,
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        },
+        onError: (error) => {
+            console.error("Failed to mark all notifications as read", error);
+        },
+    });
+
+    return { markAllAsRead, isPending, isError, error };
 }

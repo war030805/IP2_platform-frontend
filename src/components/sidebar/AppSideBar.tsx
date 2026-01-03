@@ -35,7 +35,8 @@ export function AppSideBar() {
     } else if (nLoading) {
         notificationIndicator = "...";
     } else if (notifications && notifications.length > 0) {
-        notificationIndicator = notifications.length;
+        const unreadCount = notifications.filter(n => !n.isRead).length;
+        notificationIndicator = unreadCount > 0 ? unreadCount : null;
     }
 
     return (

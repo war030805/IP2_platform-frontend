@@ -109,3 +109,11 @@ export async function getNotifications(){
 
     return data;
 }
+
+export async function readAllNotifications(){
+    await axios.put("/api/users/notifications/readAll", null, {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`,
+        },
+    });
+}
