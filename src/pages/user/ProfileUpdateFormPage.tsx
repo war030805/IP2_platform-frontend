@@ -30,6 +30,7 @@ const formSchema = z.object({
     statistics: z.enum(["PRIVATE", "FRIENDS_ONLY", "PUBLIC"] as ProfileVisibility[]),
     achievements: z.enum(["PRIVATE", "FRIENDS_ONLY", "PUBLIC"] as ProfileVisibility[]),
     progress: z.enum(["PRIVATE", "FRIENDS_ONLY", "PUBLIC"] as ProfileVisibility[]),
+    notifications: z.enum(["NONE", "EMAIL", "PLATFORM"])
 })
 
 export function ProfileUpdateFormPage() {
@@ -57,6 +58,7 @@ export function ProfileUpdateFormPage() {
             statistics: user?.profileVisibilitySettings?.statistics ?? "PRIVATE",
             achievements: user?.profileVisibilitySettings?.achievements ?? "PRIVATE",
             progress: user?.profileVisibilitySettings?.progress ?? "PRIVATE",
+            notifications: user?.notificationPreference ?? "EMAIL"
         }
     })
 
@@ -98,7 +100,8 @@ export function ProfileUpdateFormPage() {
             level: values.level,
             status: values.status,
             lastSeen: values.lastSeen,
-            totalPoints: values.totalPoints
+            totalPoints: values.totalPoints,
+            notificationPreference: values.notifications
         }
 
         updateUser(userToUpdate)
@@ -232,7 +235,7 @@ export function ProfileUpdateFormPage() {
                                     <FormLabel>Statistics</FormLabel>
                                     <FormControl>
                                         <select
-                                            className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                            className="w-full rounded-md border border-gray-700 bg-background p-2 text-black"
                                             {...field}
                                         >
                                             <option value="PUBLIC">Public</option>
@@ -255,7 +258,7 @@ export function ProfileUpdateFormPage() {
                                     <FormLabel>Achievements</FormLabel>
                                     <FormControl>
                                         <select
-                                            className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                            className="w-full rounded-md border border-gray-700 bg-background p-2 text-black"
                                             {...field}
                                         >
                                             <option value="PUBLIC">Public</option>
@@ -278,7 +281,7 @@ export function ProfileUpdateFormPage() {
                                     <FormLabel>Progress</FormLabel>
                                     <FormControl>
                                         <select
-                                            className="w-full rounded-md border border-gray-700 bg-background p-2"
+                                            className="w-full rounded-md border border-gray-700 bg-background p-2 text-black"
                                             {...field}
                                         >
                                             <option value="PUBLIC">Public</option>
@@ -294,6 +297,35 @@ export function ProfileUpdateFormPage() {
                             )}
                         />
                     </div>
+
+                    <div className="space-y-10 mt-6 bg-card rounded-xl border-1 border-gray-700 p-9">
+                        <p className="font-bold">Notification Preferences</p>
+
+                        <FormField
+                            control={form.control}
+                            name="notifications"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Notifications</FormLabel>
+                                    <FormControl>
+                                        <select
+                                            className="w-full rounded-md border border-gray-700 bg-background p-2 text-black"
+                                            {...field}
+                                        >
+                                            <option value="NONE">No notifications</option>
+                                            <option value="EMAIL">Via email</option>
+                                            <option value="PLATFORM">On platform</option>
+                                        </select>
+                                    </FormControl>
+                                    <FormDescription>
+                                        Choose how you want to receive notifications about your profile, events, or updates.
+                                    </FormDescription>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </div>
+
                     <div className="mt-6 flex justify-end gap-4">
                         <Button type="button"
                                 className="font-bold text-black bg-white hover:text-black hover:bg-white hover:scale-105 transition duration-300 cursor-pointer"

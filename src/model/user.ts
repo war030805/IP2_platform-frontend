@@ -12,7 +12,8 @@ export interface User {
         statistics: ProfileVisibility;
         achievements: ProfileVisibility;
         progress: ProfileVisibility;
-    }
+    },
+    notificationPreference?: "NONE"| "EMAIL"|"PLATFORM"
 }
 
 export type UserStatus = "ONLINE" | "OFFLINE";
