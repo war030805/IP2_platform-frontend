@@ -117,3 +117,11 @@ export async function readAllNotifications(){
         },
     });
 }
+
+export async function deleteAllNotifications(): Promise<void> {
+    await axios.delete("/api/users/notifications/deleteAll",{
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    });
+}

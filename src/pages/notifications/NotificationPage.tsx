@@ -1,7 +1,7 @@
-import {Bell, Trophy, Users, Gamepad, SettingsIcon, Check} from "lucide-react";
+import {Bell, Trophy, Users, Gamepad, SettingsIcon, Check, Trash2} from "lucide-react";
 import {Card} from "@/components/ui/card.tsx";
 import {ScrollArea} from "@/components/ui/scroll-area.tsx";
-import {useNotifications, useReadAllNotifications} from "@/hooks/user/useUser.ts";
+import {useDeleteAllNotifications, useNotifications, useReadAllNotifications} from "@/hooks/user/useUser.ts";
 import type {Notification} from "@/model/user.ts";
 import {Badge} from "@/components/ui/badge.tsx";
 import {Button} from "@/components/ui/button.tsx";
@@ -10,6 +10,7 @@ export default function NotificationPage() {
     const {notifications = [], isLoading, isError} = useNotifications();
     const { markAllAsRead, isPending } = useReadAllNotifications();
 
+    const deleteAll = useDeleteAllNotifications();
 
     const unreadCount = notifications.filter(n => !n.isRead).length;
 
@@ -44,6 +45,10 @@ export default function NotificationPage() {
         );
     }
 
+    const handleClearAll = () => {
+        deleteAll.mutate();
+    };
+
     const formatDate = (isoString: string) => {
         const date = new Date(isoString);
         const now = new Date();
@@ -75,7 +80,7 @@ export default function NotificationPage() {
             </div>
 
             <div className="flex gap-2">
-                {/*{unreadCount > 0 && (*/}
+                {unreadCount > 0 && (
                 <Button
                     variant="outline"
                     onClick={() => markAllAsRead()}
@@ -84,7 +89,13 @@ export default function NotificationPage() {
                     <Check className="w-4 h-4 mr-2" />
                     {isPending ? "Marking..." : "Mark all as read"}
                 </Button>
-                {/*)}*/}
+                )}
+                {notifications.length > 0 && (
+                    <Button variant="outline" onClick={handleClearAll}>
+                        <Trash2 className="w-4 h-4 mr-2" />
+                        Clear all
+                    </Button>
+                )}
             </div>
 
             {notifications.length === 0 ? (

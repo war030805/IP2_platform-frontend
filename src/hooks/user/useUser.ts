@@ -1,5 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {
+    deleteAllNotifications,
     getAllUsers, getNotifications,
     getUserById,
     patchProfileVisibility,
@@ -126,4 +127,18 @@ export function useReadAllNotifications() {
     });
 
     return { markAllAsRead, isPending, isError, error };
+}
+
+export function useDeleteAllNotifications() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: deleteAllNotifications,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        },
+        onError: (error) => {
+            console.error("Failed to delete all notifications", error);
+        },
+    });
 }
