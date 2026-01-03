@@ -1,10 +1,10 @@
-import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {type QueryClient, useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {type Lobby, type LobbyPrivacySetter} from "@/model/lobby.ts";
 import {
     addBot,
     createLobby,
     getAllLobbiesByGameId,
-    getLobbyById, isPlayerPartOfLobby,
+    getLobbyById, isPartOfLobby, isPlayerPartOfLobby,
     joinLobby,
     leaveLobby, removeBot,
     setLobbyPrivacy
@@ -35,27 +35,20 @@ export function useJoinLobby() {
     const {mutate: join, isPending, isError, error} = useMutation({
         mutationFn: (lobbyId: string) => joinLobby(lobbyId),
         onSuccess: (data) => {
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby", data.gameId]}
-            )
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby",data.id]}
-            )
+            resetLobbyKeys(queryClient,data)
             navigate(`/lobby/${data.id}`)
 
-            queryClient.invalidateQueries({
-                queryKey: ["isPartOfLobby"],
-            })
         },
     });
 
     return {
         join,
-        isPending: isPartOfLobbyIsLoading || isPending,
+        isPending: isPending,
         isError: isPartOfLobbyIsError || isError,
         error,
         lobbiesIsPartOf: lobbies,
-        isPartOfALobby: lobbies?.length!==0
+        isPartOfALobby: lobbies?.length!==0,
+        isPartOfLobbyIsLoading
     }
 }
 
@@ -83,9 +76,7 @@ export function useMakeLobby() {
     const {mutate: createLobbyMutate, isPending, isError, error} = useMutation({
         mutationFn: (gameId: string) => createLobby(gameId),
         onSuccess: (data) => {
-            queryClient.invalidateQueries({
-                queryKey: ["isPartOfLobby"],
-            })
+            resetLobbyKeys(queryClient,data.data)
             navigate(`/lobby/${data.data.id}`)
         },
     });
@@ -112,19 +103,8 @@ export function useLeaveLobby(navigateToGame: boolean= true, onSuccessExtra: (lo
             if (navigateToGame) {
                 navigate(`/game-detail?id=${data.data.gameId}`)
             }
+            resetLobbyKeys(queryClient,data.data)
 
-
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby", data.data.gameId]}
-            )
-
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby", data.data.id]}
-            )
-
-            queryClient.invalidateQueries({
-                queryKey: ["isPartOfLobby"],
-            })
             onSuccessExtra(data.data)
         },
     });
@@ -143,14 +123,7 @@ export function useSetLobbyPrivacy() {
     const {mutate: setLobbyPrivacyMutate, isPending: isPendingSetLobbyPrivacy, isError: isErrorSetLobbyPrivacy, error} = useMutation({
         mutationFn: (lobbyPrivacySetter: LobbyPrivacySetter) => setLobbyPrivacy(lobbyPrivacySetter),
         onSuccess: (data) => {
-
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby", data.data.gameId]}
-            )
-
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby", data.data.id]}
-            )
+            resetLobbyKeys(queryClient,data.data)
         },
     });
 
@@ -167,9 +140,7 @@ export function useAddBot() {
     const {mutate: addBotMutate, isPending, isError, error} = useMutation({
         mutationFn: (lobbyId: string) => addBot(lobbyId),
         onSuccess: (data) => {
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby", data.data.gameId]}
-            )
+            resetLobbyKeys(queryClient,data.data)
         },
     });
 
@@ -186,9 +157,7 @@ export function useRemoveBot() {
     const {mutate: addBotMutate, isPending, isError, error} = useMutation({
         mutationFn: (lobbyId: string) => removeBot(lobbyId),
         onSuccess: (data) => {
-            queryClient.invalidateQueries(
-                {queryKey: ["lobby", data.data.gameId]}
-            )
+            resetLobbyKeys(queryClient,data.data)
         },
     });
 
@@ -211,4 +180,37 @@ export function useIsPartOfALobby() {
         isPartOfLobbyIsError: isError,
         lobbies
     };
+}
+
+export function useIsPartOfLobby(lobbyId: string) {
+    const {isLoading, isError, data: is} = useQuery<boolean>({
+        queryKey:["isPartOfLobby", lobbyId],
+        queryFn: () => isPartOfLobby(lobbyId),
+        refetchInterval: 60000
+    });
+
+    return {
+        isPartOfLobbyIsLoading: isLoading,
+        isPartOfLobbyIsError: isError,
+        isPartOfLobby:is
+    };
+}
+
+
+
+export function resetLobbyKeys(queryClient: QueryClient, lobby: Lobby) {
+    queryClient.invalidateQueries(
+        {queryKey: ["lobby", lobby.gameId]}
+    )
+    queryClient.invalidateQueries(
+        {queryKey: ["lobby", lobby.id]}
+    )
+
+    queryClient.invalidateQueries({
+        queryKey: ["isPartOfLobby"],
+    })
+
+    queryClient.invalidateQueries({
+        queryKey: ["isPartOfLobby", lobby.id],
+    })
 }

@@ -16,6 +16,7 @@ export interface StatisticSummary {
     totalHoursPlayedAllGames: number;
     averageHoursPlayed: number;
     totalDaysPlayed: number;
+    highestWinLossGame: GameWinLoss | null;
 }
 
 export interface GameStatistic {
@@ -25,4 +26,20 @@ export interface GameStatistic {
     hoursPlayed: number;
     totalAchievements: number;
     unlockedAchievements: number;
+    wins: number;
+    losses: number;
+    draws: number;
+}
+
+export interface GameWinLoss {
+    gameId: string;
+    gameName: string;
+    winLossRatio: number;
+}
+
+export interface ProfileStatistic {
+    totalPlaytime: number;
+    mostPlayedGameId: string | null;
+    completion: number;
+    totalGames: number;
 }
