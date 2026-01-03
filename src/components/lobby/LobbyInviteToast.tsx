@@ -1,6 +1,9 @@
 import {Gamepad2, Users, X} from "lucide-react";
-import {useEffect} from "react";
-import {useJoinLobby} from "@/hooks/lobby/useLobby.ts";
+import {useEffect, useState} from "react";
+import {useJoinLobby, useLeaveLobby} from "@/hooks/lobby/useLobby.ts";
+import {IsAlreadyPartOfLobbiesDialog} from "@/components/lobby/dialog/IsAlreadyPartOfLobbiesDialog.tsx";
+import {Error} from "@/components/shared/Error.tsx";
+import {Loading} from "@/components/shared/Loading.tsx";
 
 interface LobbyInviteToastProps {
     id: string;
@@ -22,6 +25,12 @@ export function  LobbyInviteToast({
                                      offset = 0,
                                  }: LobbyInviteToastProps) {
 
+    const [isOpen, setIsOpen] = useState(false)
+    const {join: joinLobby, isError: isErrorJoinLobby, isPending, lobbiesIsPartOf, isPartOfALobby } = useJoinLobby()
+    const {isError: isErrorLeave, isPending: isLoadingLeave, leaveLobbyMutate}= useLeaveLobby(false, () => {
+        joinLobby(lobbyId)
+    })
+
     useEffect(() => {
         const timeout = setTimeout(() => {
             onClose(id);
@@ -30,19 +39,23 @@ export function  LobbyInviteToast({
         return () => clearTimeout(timeout);
     }, [durationMs, onClose, id]);
 
-    const {join: joinLobby, isError: isErrorJoinLobby, isPending } = useJoinLobby()
+
 
     const handleClick = () => {
+        if (isPartOfALobby) {
+            setIsOpen(true)
+            return
+        }
         joinLobby(lobbyId);
         onClose(id);
     };
 
-    if (isErrorJoinLobby) {
-        return <div>error</div>
+    if (isErrorJoinLobby || isErrorLeave) {
+        return <Error/>
     }
 
-    if (isPending) {
-        return <div>loading...</div>
+    if (isPending || isLoadingLeave) {
+        return <Loading/>
     }
     // verticale offset voor stacking (elke toast iets lager)
     const top = 24 + offset * 80; // px, 24px = 1.5 * 16, 80px per extra toast
@@ -85,12 +98,23 @@ export function  LobbyInviteToast({
             <button
                 className="self-start text-gray-500 hover:text-gray-300"
                 onClick={(e) => {
-                    e.stopPropagation(); // niet naar lobby navigeren
+                    e.stopPropagation();
                     onClose(id);
                 }}
             >
                 <X className="w-4 h-4"/>
             </button>
+            <IsAlreadyPartOfLobbiesDialog
+                leaveLobbies={() => {
+                    setIsOpen(false);
+                    lobbiesIsPartOf?.forEach((lobby) => {
+                        leaveLobbyMutate(lobby.id);
+                    })
+                }}
+                onCancel={() => setIsOpen(false)}
+                setOpen={setIsOpen}
+                open={isOpen}
+            />
         </div>
     );
 }

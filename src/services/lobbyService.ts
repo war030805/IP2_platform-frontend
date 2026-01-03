@@ -134,3 +134,12 @@ export async function removeBot(lobbyId: string) {
         }
     )
 }
+
+export async function isPlayerPartOfLobby() {
+    const {data: lobbies} = await axios.get<Lobby[]>(`/api/lobby/partOfLobby`, {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
+    return lobbies
+}

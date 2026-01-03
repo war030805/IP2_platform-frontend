@@ -3,10 +3,10 @@ import {AlertCircle} from "lucide-react";
 import {Button} from "@/components/ui/button.tsx";
 
 interface ErrorProps {
-    name: string
+    name?: string
 }
 
-export function Error({ name }: ErrorProps) {
+export function Error({ name= "error" }: ErrorProps) {
     return (
         <div className="flex flex-col items-center justify-center h-[60vh]">
             <Card className="p-6 max-w-sm text-center">

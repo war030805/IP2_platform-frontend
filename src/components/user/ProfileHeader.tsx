@@ -106,7 +106,7 @@ export function ProfileHeader({userId: profileOwnerId, userAchievements}: Profil
 
                             <div className="flex-1 bg-card p-3 rounded-md shadow-md">
                                 <p className="text-sm text-gray-500">Achievements</p>
-                                <p className="text-yellow-500">{`${completedAchievements}/${userAchievements.length}`}</p>
+                                <p className="text-yellow-500">{completedAchievements}</p>
                             </div>
 
                             <div className="flex-1 bg-card p-3 rounded-md shadow-md">
