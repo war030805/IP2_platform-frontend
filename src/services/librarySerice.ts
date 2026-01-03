@@ -11,3 +11,12 @@ export async function getOwnedGamesByUserId(){
     })
     return ownedGames
 }
+
+export async function getOwnedGamesByUserIdAndGameId(gameId: string) {
+    const {data: ownedGames} = await axios.get<OwnedGameViewModel>(`/api/owned-games/${gameId}`,{
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
+    return ownedGames
+}

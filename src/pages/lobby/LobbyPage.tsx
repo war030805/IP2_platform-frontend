@@ -1,5 +1,5 @@
 import {useParams} from "react-router";
-import {useLeaveLobby, useLobbyGetLobby, useSetLobbyPrivacy} from "@/hooks/lobby/useLobby.ts";
+import {useIsPartOfLobby, useLeaveLobby, useLobbyGetLobby, useSetLobbyPrivacy} from "@/hooks/lobby/useLobby.ts";
 import {useState} from "react";
 import {useStartGame} from "@/hooks/game/useStartGame.ts";
 import {useGame} from "@/hooks/game/useGame.ts";
@@ -10,6 +10,7 @@ import {Error} from "@/components/shared/Error.tsx";
 import {useLobbyWatcher} from "@/hooks/lobby/useLobbyWatcher.ts";
 import {GameLinkOverlay} from "@/components/lobby/overlay/GameLinkOverlay.tsx";
 import {Loading} from "@/components/shared/Loading.tsx";
+import {IsNotPartOfLobby} from "@/components/lobby/IsNotPartOfLobby.tsx";
 
 export function LobbyPage() {
     const {isAuthenticated, redirectUnauthenticated} = useAuth()
@@ -18,6 +19,8 @@ export function LobbyPage() {
     const {isError: isErrorLobby, lobby, isLoading:isLoadingLobby} = useLobbyGetLobby(lobbyId? lobbyId : "");
 
     const {isLoading: isLoadingGame, isError: isErrorGame, game} = useGame(lobby?.gameId? lobby.gameId : "");
+
+    const {isPartOfLobby, isPartOfLobbyIsLoading, isPartOfLobbyIsError} = useIsPartOfLobby(lobbyId?? "")
 
     const {startGame, isError: isErrorStartGame, isPending: isPendingStartGame}=useStartGame()
 
@@ -32,13 +35,13 @@ export function LobbyPage() {
 
     
 
-    if (isLoadingLobby || isLoadingGame) {
+    if (isLoadingLobby || isLoadingGame || isPartOfLobbyIsLoading) {
         return <Loading name={"loading"}/>
     }
 
     if(!isAuthenticated) redirectUnauthenticated();
 
-    if (isErrorLobby || isErrorStartGame || isErrorGame || isErrorLeaveLobby || isErrorSetLobbyPrivacy) {
+    if (isErrorLobby || isErrorStartGame || isErrorGame || isErrorLeaveLobby || isErrorSetLobbyPrivacy || isPartOfLobbyIsError) {
         return <Error name={"An unexpected error occured"}/>;
     }
 
@@ -60,25 +63,34 @@ export function LobbyPage() {
 
     return (
         <div className="relative">
-            <div className="flex gap-6">
-                <MainLobbyPage
+            {isPartOfLobby && (
+                <div className="flex gap-6">
+                    <MainLobbyPage
+                        lobby={lobby}
+                        game={game}
+                        startGame={startGame}
+                        isPendingStartGame={isPendingStartGame}
+                        isPendingLeaveLobby={isPendingLeaveLobby}
+                        leaveLobby={leaveLobbyMutate}
+                        setLobbyPrivacy={onSetLobbyPrivacy}
+                        isPendingSetPrivacy={isPendingSetLobbyPrivacy}
+                    />
+                    <LobbyChatPanel lobby={lobby}/>
+                    {openGameLinkOverlay && (
+                        <GameLinkOverlay
+                            gameUrl={lobby.toGameUrl}
+                            onClose={() => setOpenGameLinkOverlay(false)}
+                        />)
+                    }
+                </div>
+            )}
+
+            {!isPartOfLobby && (
+                <IsNotPartOfLobby
                     lobby={lobby}
                     game={game}
-                    startGame={startGame}
-                    isPendingStartGame={isPendingStartGame}
-                    isPendingLeaveLobby={isPendingLeaveLobby}
-                    leaveLobby={leaveLobbyMutate}
-                    setLobbyPrivacy={onSetLobbyPrivacy}
-                    isPendingSetPrivacy={isPendingSetLobbyPrivacy}
                 />
-                <LobbyChatPanel lobby={lobby}/>
-                {openGameLinkOverlay && (
-                    <GameLinkOverlay
-                        gameUrl={lobby.toGameUrl}
-                        onClose={() => setOpenGameLinkOverlay(false)}
-                    />)
-                }
-            </div>
+            )}
         </div>
 
     );

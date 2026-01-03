@@ -143,3 +143,23 @@ export async function isPlayerPartOfLobby() {
     })
     return lobbies
 }
+
+
+export async function isPartOfLobby(lobbyId: string) {
+    const {data: partOfLobby} = await axios.get<boolean>(`/api/lobby/${lobbyId}/isPartOfLobby`, {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    })
+    return partOfLobby
+}
+
+export async function getLobbyInvitesOfLobby(lobbyId: string) {
+    const {data: lobbyInvites} = await axios.get<LobbyInvite[]>(`/api/lobby-invite/${lobbyId}/lobbyInvites`,
+        {
+            headers: {
+                Authorization: `Bearer ${keycloak.token}`
+            }
+        })
+    return lobbyInvites
+}

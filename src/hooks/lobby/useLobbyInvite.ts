@@ -1,5 +1,10 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
-import {getLobbyInvitesInLast10Seconds, sendLobbyInvite, setInviteSeen} from "@/services/lobbyService.ts";
+import {
+    getLobbyInvitesInLast10Seconds,
+    getLobbyInvitesOfLobby,
+    sendLobbyInvite,
+    setInviteSeen
+} from "@/services/lobbyService.ts";
 import type {LobbyInviteSend} from "@/model/lobbyInviteSend.ts";
 import type {LobbyInvite} from "@/model/lobbyInvite.ts";
 
@@ -49,5 +54,21 @@ export function useSetLobbySeen() {
         isPending,
         isError,
         error,
+    }
+}
+
+
+export function useGetLobbyInvitesOfLobby(lobbyId: string) {
+    const {isLoading, isError, data: lobbyInvites} = useQuery<LobbyInvite[]>({
+        queryKey:["lobbyInvites"],
+        queryFn: () => getLobbyInvitesOfLobby(lobbyId),
+        refetchInterval: 10000,
+    });
+
+    return {
+        isLoading,
+        isError,
+        lobbyInvites,
+        hasLobbyInvites: lobbyInvites?.length!==0
     }
 }

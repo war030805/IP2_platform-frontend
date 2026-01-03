@@ -16,7 +16,7 @@ export interface LobbyProps {
 export function LobbyCard({ lobby }: LobbyProps) {
     const {isLoading: isLoadingGame, isError: isErrorGame, game} = useGame(lobby.gameId);
     const {isLoading: isLoadingUser, isError: isErrorUser, user} = useUser(lobby.hostId);
-    const {join, isError:isErrorJoinLobby, isPending, lobbiesIsPartOf } = useJoinLobby()
+    const {join, isError:isErrorJoinLobby, isPending, lobbiesIsPartOf, isPartOfLobbyIsLoading } = useJoinLobby()
     const [isOpen, setIsOpen] = useState(false)
 
     function joinLobby(lobbyId: string) {
@@ -41,7 +41,7 @@ export function LobbyCard({ lobby }: LobbyProps) {
     if (isError) {
         return <Error name={"error"} />
     }
-    if (isLoading) {
+    if (isLoading || isPartOfLobbyIsLoading) {
         return <Loading name={"loading"} />;
     }
 
