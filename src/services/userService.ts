@@ -1,6 +1,6 @@
 import axios from "axios";
 import keycloak from "@/auth/keycloak.ts";
-import type {User, UserStatus,ProfileVisibility} from "@/model/user.ts";
+import type {User, UserStatus, ProfileVisibility, Notification} from "@/model/user.ts";
 import type {userAchievement} from "@/model/userAchievement.ts";
 
 export async function getUserById(id: string){
@@ -98,4 +98,30 @@ export async function getAllUserAchievements(askedId: string | null) {
         }
     );
     return data;
+}
+
+export async function getNotifications(){
+    const { data } = await axios.get<Notification[]>('/api/users/notifications', {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    });
+
+    return data;
+}
+
+export async function readAllNotifications(){
+    await axios.put("/api/users/notifications/readAll", null, {
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`,
+        },
+    });
+}
+
+export async function deleteAllNotifications(): Promise<void> {
+    await axios.delete("/api/users/notifications/deleteAll",{
+        headers: {
+            Authorization: `Bearer ${keycloak.token}`
+        }
+    });
 }

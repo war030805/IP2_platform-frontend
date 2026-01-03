@@ -1,13 +1,14 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {
-    getAllUsers,
+    deleteAllNotifications,
+    getAllUsers, getNotifications,
     getUserById,
     patchProfileVisibility,
     postUser,
-    putUser,
+    putUser, readAllNotifications,
     updateUserStatus
 } from "@/services/userService.ts";
-import type {ProfileVisibility, User, UserStatus} from "@/model/user.ts";
+import type {Notification, ProfileVisibility, User, UserStatus} from "@/model/user.ts";
 import {useCallback} from "react";
 
 
@@ -92,4 +93,52 @@ export function useUpdateProfileVisibility(userId: string) {
     });
 
     return { updateProfileVisibility, isPending, isError, error };
+}
+
+export function useNotifications() {
+    const {
+        isLoading,
+        isError,
+        data: notifications
+    } = useQuery<Notification[]>({
+        queryKey: ['notifications'],
+        queryFn: getNotifications,
+        retry: false
+    });
+
+    return {
+        isLoading,
+        isError,
+        notifications
+    };
+}
+
+export function useReadAllNotifications() {
+    const queryClient = useQueryClient();
+
+    const { mutate: markAllAsRead, isPending, isError, error } = useMutation({
+        mutationFn: readAllNotifications,
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        },
+        onError: (error) => {
+            console.error("Failed to mark all notifications as read", error);
+        },
+    });
+
+    return { markAllAsRead, isPending, isError, error };
+}
+
+export function useDeleteAllNotifications() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: deleteAllNotifications,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        },
+        onError: (error) => {
+            console.error("Failed to delete all notifications", error);
+        },
+    });
 }

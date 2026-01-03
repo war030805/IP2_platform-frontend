@@ -12,7 +12,8 @@ export interface User {
         statistics: ProfileVisibility;
         achievements: ProfileVisibility;
         progress: ProfileVisibility;
-    }
+    },
+    notificationPreference?: "NONE"| "EMAIL"|"PLATFORM",
 }
 
 export type UserStatus = "ONLINE" | "OFFLINE";
@@ -23,6 +24,14 @@ export interface UserId {
 }
 
 export type ProfileVisibility = "PRIVATE" | "FRIENDS_ONLY" | "PUBLIC";
+
+export interface Notification {
+    notificationId: string,
+    message: string,
+    sentAt: string,
+    type: "FRIEND" | "ACHIEVEMENT" | "GAME" | "SYSTEM"
+    isRead: boolean;
+}
 
 export function canViewSection(
     isOwnProfile: boolean,
