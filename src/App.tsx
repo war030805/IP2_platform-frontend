@@ -68,7 +68,7 @@ function AppContent() {
                 displayName: "",
                 email: userEmail ?? "",
                 bio: "Hello I am a new user!",
-                notificationPreference: "NONE",
+                notificationPreference: "NONE"
             };
 
             addUser(newUser);
