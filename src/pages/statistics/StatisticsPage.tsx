@@ -31,7 +31,6 @@ export function StatisticsPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-8">
-                    {/* Algemene uren/dagen kaarten */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <StatCard
                             icon={<Clock className="text-purple-400" />}
@@ -47,7 +46,6 @@ export function StatisticsPage() {
                         />
                     </div>
 
-                    {/* De dynamische container (Tabel of Inspector) */}
                     <GamePerformance
                         statisticSummary={statisticSummary}
                         selectedGameId={selectedGameId}
@@ -56,7 +54,6 @@ export function StatisticsPage() {
                     />
                 </div>
 
-                {/* Rechter zijbalk */}
                 <HighlightsSidebar statisticSummary={statisticSummary} />
             </div>
         </div>
