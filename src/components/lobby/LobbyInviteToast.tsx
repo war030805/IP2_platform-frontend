@@ -21,7 +21,7 @@ export function  LobbyInviteToast({
                                      gameName,
                                      lobbyId,
                                      onClose,
-                                     durationMs = 20000,
+                                     durationMs = 5000,
                                      offset = 0,
                                  }: LobbyInviteToastProps) {
 

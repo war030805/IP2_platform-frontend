@@ -23,10 +23,14 @@ export function DoesNotOwnGameDialog({
     }
 
     return (
-        <Dialog open={open} onOpenChange={(open) => setOpen(!open)}>
+        <Dialog
+            open={open} onOpenChange={(open2) => setOpen(open2)}
+        >
             <DialogTrigger asChild>{}</DialogTrigger>
             <Portal>
-                <DialogContent>
+                <DialogContent
+                    onClick={(e) => e.stopPropagation()}
+                >
                     <div className="w-full">
                         <div className="flex items-start gap-3">
                             <div className="mt-1">
@@ -34,8 +38,6 @@ export function DoesNotOwnGameDialog({
                             </div>
 
                             <div className="flex-1">
-                                <h2 className="text-lg font-semibold">You’re already in a lobby</h2>
-
                                 <p className="mt-2 text-sm text-muted-foreground">
                                     To join this lobby, you must buy the game first
                                 </p>
