@@ -16,7 +16,6 @@ export function LobbyInvites() {
                     gameName={invite.gameName}
                     lobbyId={invite.lobbyId}
                     offset={index}
-                    durationMs={5000}
                     onClose={setLobbySeen}
                 />
             ))}

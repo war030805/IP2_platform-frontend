@@ -34,10 +34,11 @@ export function useLibrary(
     }
 }
 
-export function useGetOwnedGame(gameId: string) {
+export function useGetOwnedGame(gameId: string, retry?: number) {
     const {isLoading, isError, data: ownedGame} = useQuery({
         queryKey: ['owned-games', gameId],
         queryFn: () => getOwnedGamesByUserIdAndGameId(gameId),
+        retry: retry?? 3
     })
 
     return {

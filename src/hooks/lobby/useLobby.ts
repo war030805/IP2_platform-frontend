@@ -4,12 +4,17 @@ import {
     addBot,
     createLobby,
     getAllLobbiesByGameId,
-    getLobbyById, isPartOfLobby, isPlayerPartOfLobby,
+    getLobbyById,
+    isPartOfLobby,
+    isPlayerPartOfLobby,
     joinLobby,
-    leaveLobby, removeBot,
+    leaveLobby,
+    removeBot,
     setLobbyPrivacy
 } from "@/services/lobbyService.ts";
 import {useNavigate} from "react-router";
+import {useGetOwnedGame} from "@/hooks/ownedGames/useLibrary.ts";
+import {useState} from "react";
 
 export function useLobbyByGameId(gameId: string | null) {
     const {isLoading, isError, data: lobbies} = useQuery<Lobby[]>({
@@ -25,30 +30,65 @@ export function useLobbyByGameId(gameId: string | null) {
     }
 }
 
-export function useJoinLobby() {
+export function useJoinLobby(lobby: Lobby | undefined) {
     const queryClient = useQueryClient()
 
     const navigate = useNavigate();
 
     const {isPartOfLobbyIsLoading, isPartOfLobbyIsError, lobbies} = useIsPartOfALobby();
 
-    const {mutate: join, isPending, isError, error} = useMutation({
+    const {isLoadingOwnedGame, hasGame} = useGetOwnedGame(lobby? lobby.gameId : "",1)
+
+    const [isOpenIsPartOfLobby, setIsOpenPartOfLobby] = useState(false)
+    const [isOpenDoesNotOwnGame, setIsOpenDoesNotOwnGame] = useState(false)
+
+    const isPartOfALobby= lobbies?.length!==0
+
+
+
+    const {mutate: joinMutate, isPending, isError, error} = useMutation({
         mutationFn: (lobbyId: string) => joinLobby(lobbyId),
         onSuccess: (data) => {
             resetLobbyKeys(queryClient,data)
             navigate(`/lobby/${data.id}`)
-
         },
     });
 
+    const lobbyId= lobby?.id?? ""
+    function join() {
+        if (!hasGame) {
+            setIsOpenDoesNotOwnGame(true);
+            return;
+        }
+
+        if (isPartOfALobby) {
+            setIsOpenPartOfLobby(true);
+            return;
+        }
+        joinMutate(lobbyId)
+    }
+
+
+
+    const {isError: isErrorLeave, isPending: isLoadingLeave, leaveLobbyMutate}= useLeaveLobby(false, () => {
+        join()
+    })
+
     return {
-        join,
+        joinMutate,
         isPending: isPending,
-        isError: isPartOfLobbyIsError || isError,
+        isError: isPartOfLobbyIsError || isError || isErrorLeave,
         error,
         lobbiesIsPartOf: lobbies,
-        isPartOfALobby: lobbies?.length!==0,
-        isPartOfLobbyIsLoading
+        isPartOfALobby,
+        isJoinLobbyLoading: isPartOfLobbyIsLoading || isLoadingOwnedGame || isLoadingLeave,
+        hasGame,
+        isOpenIsPartOfLobby,
+        leaveLobby: leaveLobbyMutate,
+        joinLobby: join,
+        setIsOpenPartOfLobby,
+        setIsOpenDoesNotOwnGame,
+        isOpenDoesNotOwnGame
     }
 }
 
