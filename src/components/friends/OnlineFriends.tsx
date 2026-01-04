@@ -1,7 +1,7 @@
 import {Card} from "@/components/ui/card.tsx";
 import {Button} from "@/components/ui/button.tsx";
 import {Badge} from "@/components/ui/badge.tsx";
-import {Gamepad2, MessageSquare, Trash2, User} from "lucide-react";
+import {ChartColumnStacked, Gamepad2, MessageSquare, Trash2, User} from "lucide-react";
 import {type Friend, getStatusColor} from "@/model/friend.ts";
 import {ConfirmRemoveFriendModal} from "@/components/friends/modal/RemoveFriendModal.tsx";
 import {useRemoveFriendModal} from "@/hooks/friends/useRemoveFriendModal.ts";
@@ -10,9 +10,12 @@ import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 
 interface OnlineFriendsProps {
     friends: Friend[];
+    setShowComparison: (b: boolean) => void;
+    setSelectedFriendCompare: (s: string) => void;
+    setSelectedFriendName: (s: string) => void;
 }
 
-export function OnlineFriends({friends}: OnlineFriendsProps) {
+export function OnlineFriends({friends, setShowComparison, setSelectedFriendCompare, setSelectedFriendName}: OnlineFriendsProps) {
     const {
         removeOpen,
         selectedFriend,
@@ -76,6 +79,18 @@ export function OnlineFriends({friends}: OnlineFriendsProps) {
                                     title="View Profile"
                                 >
                                     <User className="w-4 h-4" />
+                                </Button>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                        setShowComparison(true);
+                                        setSelectedFriendCompare(friend.id.id);
+                                        setSelectedFriendName(friend.name);
+                                    }}
+                                    title="View Profile"
+                                >
+                                    <ChartColumnStacked className="w-4 h-4" />
                                 </Button>
                                 <Button
                                     size="sm"

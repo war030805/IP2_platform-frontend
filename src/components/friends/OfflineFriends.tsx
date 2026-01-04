@@ -1,6 +1,6 @@
 import {Card} from "@/components/ui/card.tsx";
 import {Button} from "@/components/ui/button.tsx";
-import {MessageSquare, Trash2, User} from "lucide-react";
+import {ChartColumnStacked, MessageSquare, Trash2, User} from "lucide-react";
 import {type Friend, getStatusColor} from "@/model/friend.ts";
 import {ConfirmRemoveFriendModal} from "@/components/friends/modal/RemoveFriendModal.tsx";
 import {useRemoveFriendModal} from "@/hooks/friends/useRemoveFriendModal.ts";
@@ -9,9 +9,13 @@ import {ProfilePicture} from "@/components/user/ProfilePicture.tsx";
 
 interface OfflineFriendsProps {
     friends: Friend[];
+    setShowComparison: (b: boolean) => void;
+    setSelectedFriendCompare: (s: string) => void;
+    setSelectedFriendName: (s: string) => void;
 }
 
-export function OfflineFriends({friends}: OfflineFriendsProps) {
+
+export function OfflineFriends({friends, setShowComparison, setSelectedFriendCompare, setSelectedFriendName}: OfflineFriendsProps) {
     const {
         removeOpen,
         selectedFriend,
@@ -64,6 +68,18 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
                             </Button>
                             <Button
                                 size="sm"
+                                variant="outline"
+                                onClick={() => {
+                                    setShowComparison(true);
+                                    setSelectedFriendCompare(friend.id.id);
+                                    setSelectedFriendName(friend.name);
+                                }}
+                                title="View Profile"
+                            >
+                                <ChartColumnStacked className="w-4 h-4" />
+                            </Button>
+                            <Button
+                                size="sm"
                                 variant="ghost"
                                 onClick={() => navigate(`/chat?friendId=${friend.friendShipId.id}`)}
                             >
@@ -92,5 +108,8 @@ export function OfflineFriends({friends}: OfflineFriendsProps) {
                     />
                 )}
             </div>
-        </div>)
+
+
+        </div>
+    )
 }
