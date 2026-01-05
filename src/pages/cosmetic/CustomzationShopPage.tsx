@@ -72,7 +72,7 @@ export default function CustomizationShop() {
                         }`}
                         onClick={() => setTab(t)}
                     >
-                        {t === 'ALL' ? 'Alles' : t.charAt(0) + t.slice(1).toLowerCase() + 's'}
+                        {t === 'ALL' ? 'All' : t.charAt(0) + t.slice(1).toLowerCase() + 's'}
                     </button>
                 ))}
             </div>
