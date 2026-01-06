@@ -122,7 +122,7 @@ export function GameDetailPage() {
                         <p className="text-sm text-gray-400">Hours Played</p>
                     </div>
                     <div className="flex-1 flex items-center">
-                        <p className="text-2xl font-semibold">{statistics?.totalHoursPlayed}</p>
+                        <p className="text-2xl font-semibold">{statistics?.totalHoursPlayed.toFixed(2) ?? 0.00}</p>
                     </div>
                 </div>
 

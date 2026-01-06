@@ -70,7 +70,7 @@ export function Library({
                     </div>
                     <div>
                         <p className="text-gray-400">Hours Played</p>
-                        <p className="font-bold">{statisticSummary?.totalHoursPlayed}</p>
+                        <p className="font-bold">{statisticSummary?.totalHoursPlayed?.toFixed(2) ?? "0.00"}</p>
                     </div>
                 </div>
 
