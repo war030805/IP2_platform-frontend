@@ -15,7 +15,7 @@ export function Topbar() {
         <header className="h-[4em] bg-[var(--sidebar)] border-b border-sidebar-border flex items-center justify-between p-4">
             <div className="flex items-center">
                 <Gamepad2 size={32} className="text-[#983ee5] mr-1 " />
-                <div className="text-sm">GameVerse</div>
+                <div className="text-sm">Vapor</div>
             </div>
 
             <div className="flex items-center gap-4 relative">
