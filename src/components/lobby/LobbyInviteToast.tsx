@@ -107,7 +107,7 @@ export function  LobbyInviteToast({
                     Lobby invite
                 </p>
                 <p className="text-sm font-semibold">
-                    {inviterName} nodigt je uit
+                    {inviterName} invites you
                 </p>
                 <p className="text-xs text-gray-400">
                     voor <span className="font-medium text-purple-300">{gameName}</span>
